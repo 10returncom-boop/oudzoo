@@ -794,6 +794,7 @@ def render_index():
     <main>
       <h2 id="cats" data-reveal>沉香知識百科</h2>
       <div class="cat-grid">{cat_cards}</div>
+      <p class="fig-note">分類卡照片取自 Wikimedia Commons（CC0／公眾領域／CC BY／CC BY-SA），作者與授權詳見 <a href="credits.html">圖片授權與來源</a>。</p>
       <div class="sec-head home-latest-head">
         <h2 id="latest">最新文章</h2>
         <a class="latest-more" href="articles/index.html">看全部文章 →</a>
