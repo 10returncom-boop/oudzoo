@@ -100,3 +100,26 @@ except ImportError:
 
 for _m in _MODULES:
     ALL_SECS.update(_m)
+
+try:
+    from bodies_deep import SECS as _DEEP
+    _MODULES.append(_DEEP)
+except ImportError:
+    pass
+
+
+# 深度版最後覆蓋（確保蓋掉同名舊版）
+try:
+    from bodies_deep import SECS as _DEEP
+    ALL_SECS.update(_DEEP)
+except ImportError:
+    pass
+
+# 深度改寫批次（每批一個模組，全部在檔尾覆蓋）
+for _mod in ("bodies_deep_appraisal",):
+    try:
+        _m = __import__(_mod, fromlist=["SECS"])
+        ALL_SECS.update(_m.SECS)
+    except ImportError:
+        pass
+
