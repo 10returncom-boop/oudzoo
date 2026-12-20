@@ -116,7 +116,7 @@ except ImportError:
     pass
 
 # 深度改寫批次（每批一個模組，全部在檔尾覆蓋）
-for _mod in ("bodies_deep_appraisal",):
+for _mod in ("bodies_deep_appraisal", "bodies_deep_quality", "bodies_deep_quality2", "bodies_deep_qa"):
     try:
         _m = __import__(_mod, fromlist=["SECS"])
         ALL_SECS.update(_m.SECS)
