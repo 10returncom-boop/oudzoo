@@ -497,3 +497,9 @@ a[href*="/shop/"],a[href$="/shop"],[href*="shop/index.html"]{display:none!import
   .article .stock-fig { margin: 20px 0 26px; }
   .article .stock-fig img { border-radius: 10px; }
 }
+
+/* ===== 章節節奏：縮小節間空白（原 h2 margin-top 2.3em 造成 60px 空隙）===== */
+.article h2 { margin-top: 1.55em; margin-bottom: .62em; }
+.article section + section { margin-top: 0; }
+.article section { padding-bottom: .2em; }
+.article .stock-fig { margin: 22px 0 26px; }

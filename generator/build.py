@@ -84,7 +84,7 @@ def knowledge_table(pre=""):
             f'{drop}{head}<div class="k-body" id="k-rows">{rows}</div></div>')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "20261220R"  # 資源版本：改 CSS/JS 後務必升版，避免瀏覽器吃到舊檔
+VER = "20261220S"  # 資源版本：改 CSS/JS 後務必升版，避免瀏覽器吃到舊檔
 ARTICLES_OUT = os.path.join(ROOT, "articles")
 CATEGORY_OUT = os.path.join(ROOT, "category")
 TAGS_OUT = os.path.join(ROOT, "tags")
