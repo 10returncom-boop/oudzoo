@@ -116,10 +116,19 @@ except ImportError:
     pass
 
 # 深度改寫批次（每批一個模組，全部在檔尾覆蓋）
-for _mod in ("bodies_deep_appraisal", "bodies_deep_quality", "bodies_deep_quality2", "bodies_deep_qa", "bodies_deep_formA", "bodies_deep_formB", "bodies_deep_formC", "bodies_deep_wayA", "bodies_deep_wayB", "bodies_deep_faq_form", "bodies_deep_faq_form2", "bodies_deep_faq_way", "bodies_deep_industryA", "bodies_deep_industryB", "bodies_deep_law", "bodies_deep_indlaw2"):
+for _mod in ("bodies_deep_appraisal", "bodies_deep_quality", "bodies_deep_quality2", "bodies_deep_qa", "bodies_deep_formA", "bodies_deep_formB", "bodies_deep_formC", "bodies_deep_wayA", "bodies_deep_wayB", "bodies_deep_faq_form", "bodies_deep_faq_form2", "bodies_deep_faq_way", "bodies_deep_industryA", "bodies_deep_industryB", "bodies_deep_law", "bodies_deep_indlaw2", "bodies_deep_culture", "bodies_deep_formation", "bodies_deep_overview", "bodies_deep_botany", "bodies_deep_originA", "bodies_deep_originB", "bodies_deep_originC"):
     try:
         _m = __import__(_mod, fromlist=["SECS"])
         ALL_SECS.update(_m.SECS)
     except ImportError:
         pass
 
+
+# 厚度補充（追加節，不覆蓋原節）
+for _mod in ("bodies_deep_thickenA", "bodies_deep_thickenB"):
+    try:
+        _m = __import__(_mod, fromlist=["EXTRA"])
+        for _k, _v in _m.EXTRA.items():
+            ALL_SECS[_k] = ALL_SECS.get(_k, []) + _v
+    except ImportError:
+        pass
