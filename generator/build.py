@@ -499,14 +499,26 @@ _STOCK_BY_GROUP = {
     "history": "wood-specimen", "culture": "burn", "culture2": "burn",
 }
 
-def stock_figure(a, pre="../"):
-    c = None
+def art_credit(a):
+    """回傳某篇文章對應的圖片授權資料（先查逐篇對應，再退回分類對應）。"""
     k2 = _STOCK_BY_SLUG.get(a.get("slug"))
     if k2 and k2 in _CRED2:
-        c = _CRED2[k2]
+        return _CRED2[k2]
+    key = _STOCK_BY_GROUP.get(a.get("g"), "wood-specimen")
+    return _CREDITS.get(key)
+
+
+def art_thumb(a, pre=""):
+    """文章卡片縮圖（沿用文章內配圖）。"""
+    c = art_credit(a)
     if not c:
-        key = _STOCK_BY_GROUP.get(a.get("g"), "wood-specimen")
-        c = _CREDITS.get(key)
+        return ""
+    return (f'<span class="card-thumb"><img src="{pre}{c["file"].lstrip("/")}" '
+            f'alt="{e(c["caption"])}" loading="lazy" width="800" height="500"></span>')
+
+
+def stock_figure(a, pre="../"):
+    c = art_credit(a)
     if not c:
         return ""
     lic = c["license"]
@@ -607,7 +619,9 @@ def render_category(c, per_page=24):
     for pg in range(pages):
         page_arts = arts[pg*per_page:(pg+1)*per_page]
         cards = "".join(
-            f'<a class="card" href="{pre}articles/{a["slug"]}.html"><div class="c-cat">{e(a["grp"])}</div>'
+            f'<a class="card art-card" href="{pre}articles/{a["slug"]}.html">'
+            + art_thumb(a, pre)
+            + f'<div class="c-cat">{e(a["grp"])}</div>'
             f'<div class="c-title">{e(a["t"])}</div><div class="c-sum">{e(a["s"][:56])}…</div>'
             + ('<span class="wip-mark">建置中</span>' if a.get("wip") else '')
             + f'<button class="fav-btn-card" data-slug="{a["slug"]}" data-title="{e(a["t"])}">☆</button></a>'
@@ -681,7 +695,8 @@ def render_blog():
         chips.append(f'<a class="blog-chip" href="#cat-{c["slug"]}">{e(c["name"])} {len(arts)}</a>')
         cards = "".join(
             f'<a class="blog-card" href="{pre}articles/{a["slug"]}.html">'
-            f'<span class="b-cat">{e(a["catName"])} · {e(a["grp"])}</span>'
+            + art_thumb(a, pre)
+            + f'<span class="b-cat">{e(a["catName"])} · {e(a["grp"])}</span>'
             f'<span class="b-title">{e(a["t"])}</span>'
             f'<span class="b-sum">{e(a["s"][:86])}…</span>'
             f'<span class="b-meta"><span>{article_word_count(a):,} 字</span>'
@@ -754,7 +769,8 @@ def render_index():
     latest = sorted(articles, key=lambda a: a["slug"])[-6:]
     latest_html = "".join(
         f'<a class="lg-card" href="articles/{a["slug"]}.html" data-reveal data-delay="{i % 3}">'
-        f'<div class="c-cat">{e(a["catName"])}</div>'
+        + art_thumb(a)
+        + f'<div class="c-cat">{e(a["catName"])}</div>'
         f'<div class="c-title">{e(a["t"])}</div><div class="c-sum">{e(a["s"][:72])}…</div>'
         f'<span class="car-more">閱讀全文 →</span></a>' for i, a in enumerate(reversed(latest)))
     tag_cnt = Counter(t for a in articles for t in a["tags"])
