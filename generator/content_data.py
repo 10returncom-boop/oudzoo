@@ -6413,6 +6413,15 @@ for _a2 in A:
         _a2["secs"] = _BODY_SECS[_a2["slug"]]
         _a2["wip"] = False
 
+# ===== 長版概述（bodies_leads.py）=====
+try:
+    from bodies_leads import LEADS as _LEADS
+except Exception:
+    _LEADS = {}
+for _a3 in A:
+    if _a3["slug"] in _LEADS:
+        _a3["s"] = _LEADS[_a3["slug"]]
+
 # ===== 代表文章（全文）與建置中條目統計 =====
 FULL_SLUGS = {
     "what-is-agarwood", "resin-formation", "why-precious", "agarwood-species",

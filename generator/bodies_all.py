@@ -124,11 +124,15 @@ for _mod in ("bodies_deep_appraisal", "bodies_deep_quality", "bodies_deep_qualit
         pass
 
 
-# 厚度補充（追加節，不覆蓋原節）
+# 厚度補充（追加節，不覆蓋原節；若有「小結」則插入其前）
 for _mod in ("bodies_deep_thickenA", "bodies_deep_thickenB"):
     try:
         _m = __import__(_mod, fromlist=["EXTRA"])
         for _k, _v in _m.EXTRA.items():
-            ALL_SECS[_k] = ALL_SECS.get(_k, []) + _v
+            _cur = list(ALL_SECS.get(_k, []))
+            if _cur and (_cur[-1].get("sid") in ("takeaway", "summary")):
+                ALL_SECS[_k] = _cur[:-1] + list(_v) + [_cur[-1]]
+            else:
+                ALL_SECS[_k] = _cur + list(_v)
     except ImportError:
         pass

@@ -84,7 +84,7 @@ def knowledge_table(pre=""):
             f'{drop}{head}<div class="k-body" id="k-rows">{rows}</div></div>')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "20261220Q"  # 資源版本：改 CSS/JS 後務必升版，避免瀏覽器吃到舊檔
+VER = "20261220R"  # 資源版本：改 CSS/JS 後務必升版，避免瀏覽器吃到舊檔
 ARTICLES_OUT = os.path.join(ROOT, "articles")
 CATEGORY_OUT = os.path.join(ROOT, "category")
 TAGS_OUT = os.path.join(ROOT, "tags")
@@ -404,10 +404,52 @@ def article_sections(a):
         secs.append(("overview", "概述", f"<p class='lead'>{e(a['s'])}</p>"))
     return secs
 
+# ===== 授權圖片（Wikimedia Commons：CC0 / CC BY / CC BY-SA）=====
+try:
+    import json as _json
+    _CREDITS = {c["file"].split("/")[-1].rsplit(".", 1)[0]: c for c in
+                _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stock_credits.json"), encoding="utf-8"))}
+except Exception:
+    _CREDITS = {}
+
+_STOCK_BY_GROUP = {
+    "base": "resin-infected", "resin": "resin-infected", "state": "resin-infected",
+    "bury": "kyara", "special": "resin-infected", "system": "wood-specimen",
+    "thymel": "tree-sinensis", "species": "tree-malaccensis", "habitat": "sapling",
+    "value": "kyara", "qinan": "kyara", "sinking": "kyara", "oil": "oil",
+    "raw": "wood-specimen", "beads": "wood-specimen", "keep": "wood-specimen",
+    "vietnam": "tree-crassna", "china": "tree-sinensis", "indochina": "tree-crassna",
+    "indonesia": "tree-malaccensis", "malaysia": "tree-malaccensis", "others": "tree-leaves",
+    "incense": "burn", "method": "burn", "kodo": "burn", "craft": "wood-specimen",
+    "apply": "burn", "fake": "resin-infected", "identify": "tree-leaves",
+    "buy": "wood-specimen", "market": "kyara", "industry": "wood-specimen",
+    "law": "tree-sinensis", "conserve": "sapling",
+    "history": "wood-specimen", "culture": "burn", "culture2": "burn",
+}
+
+def stock_figure(a):
+    key = _STOCK_BY_GROUP.get(a.get("g"), "wood-specimen")
+    c = _CREDITS.get(key)
+    if not c:
+        return ""
+    lic = c["license"]
+    artist = (c["artist"] or "Wikimedia Commons").strip() or "Wikimedia Commons"
+    if len(artist) > 60:
+        artist = artist[:58] + "…"
+    return (f'<figure class="stock-fig"><img src="{c["file"]}" alt="{e(c["caption"])}" loading="lazy" '
+            f'width="1400" height="933">'
+            f'<figcaption>{e(c["caption"])}<span class="credit">圖／{e(artist)}，'
+            f'<a href="{c["source"]}" target="_blank" rel="noopener nofollow">{e(lic)}</a>，'
+            f'經 Wikimedia Commons</span></figcaption></figure>')
+
 def render_article(a):
     pre = "../"
     cat = cat_by_id[a["c"]]
     secs = article_sections(a)
+    if secs and secs[0][0] == "overview":
+        _fig = stock_figure(a)
+        if _fig:
+            secs[0] = (secs[0][0], secs[0][1], secs[0][2] + _fig)
     toc = "".join(f'<li><a href="#{sid}">{e(title)}</a></li>' for sid, title, _ in secs)
     body = "".join(f'<section id="{sid}"><h2>{e(title)}</h2>{content}</section>' for sid, title, content in secs)
     pills = f'<span class="pill grp">{e(a["grp"])}</span>'
