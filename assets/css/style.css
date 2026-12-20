@@ -484,7 +484,8 @@ a[href*="/shop/"],a[href$="/shop"],[href*="shop/index.html"]{display:none!import
 /* ===== 授權圖片（Wikimedia Commons） ===== */
 .article .stock-fig { margin: 26px 0 34px; }
 .article .stock-fig img {
-  display: block; width: 100%; height: auto; border-radius: var(--radius);
+  display: block; width: 100%; height: auto; max-height: 460px; object-fit: cover;
+  border-radius: var(--radius);
   border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(48,28,10,.10);
   background: var(--sub);
 }

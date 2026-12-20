@@ -84,7 +84,7 @@ def knowledge_table(pre=""):
             f'{drop}{head}<div class="k-body" id="k-rows">{rows}</div></div>')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "20261221A"  # 資源版本：改 CSS/JS 後務必升版，避免瀏覽器吃到舊檔
+VER = "20261221B"  # 資源版本：改 CSS/JS 後務必升版，避免瀏覽器吃到舊檔
 ARTICLES_OUT = os.path.join(ROOT, "articles")
 CATEGORY_OUT = os.path.join(ROOT, "category")
 TAGS_OUT = os.path.join(ROOT, "tags")
@@ -413,6 +413,77 @@ try:
 except Exception:
     _CREDITS = {}
 
+_STOCK_BY_SLUG = {
+    "what-is-agarwood": "kyara", "agarwood-not-wood": "resin",
+    "agarwood-vs-sandalwood": "chips-tray", "agarwood-name": "tree-print",
+    "resin-formation": "trunk-split", "injury-resin": "crassna",
+    "fungus-resin": "trunk-cut", "resin-time": "resin",
+    "why-precious": "kyara", "agarwood-status": "museum-tj",
+    "thymelaeaceae": "leaves", "aquilaria-genus": "leaves-plate",
+    "gyrinops-genus": "malaccensis", "aquilaria-malaccensis": "malaccensis",
+    "aquilaria-crassna": "crassna", "aquilaria-sinensis": "sinensis",
+    "aquilaria-filaria": "leaves-plate", "aquilaria-hirta": "id-forest",
+    "aquilaria-beccariana": "fruits", "agarwood-species": "fruits",
+    "tree-habitat": "woods-visit", "endangered-tree": "sapling",
+    "live-resin": "trunk-cut", "ripe-resin": "resin", "fallen-tree": "trunk-split",
+    "water-sink": "thin-slice2", "soil-sink": "trunk-split", "sand-sink": "museum-lot",
+    "resin-kinds": "id-stand", "insect-hole": "trunk-cut", "artificial-resin": "forest-visit",
+    "hui-an-system": "vn-wood", "star-island-system": "my-shop", "two-systems": "my-box",
+    "vietnam-agarwood": "vn-wood", "nha-trang": "vn-lot-a",
+    "fusen-red-soil": "museum-lot", "hue-agarwood": "vn-lot-b",
+    "quang-binh": "nhatrang-tower", "khang-hoa": "vn-museum",
+    "hainan-agarwood": "sinensis", "guangdong-agarwood": "sinensis-plate",
+    "yunnan-agarwood": "leaves-plate", "taiwan-agarwood": "sinensis-plate",
+    "cambodia-agarwood": "crassna", "laos-agarwood": "crassna",
+    "myanmar-agarwood": "malaccensis", "thailand-agarwood": "th-chiangmai",
+    "indonesia-agarwood": "id-forest", "kalimantan": "id-stand",
+    "daraq-agarwood": "auction-lot", "manilau": "chips-tray", "aceh": "id-forest",
+    "ilian-papua": "woods-visit", "malaysia-east": "my-board-a", "malaysia-west": "my-board-b",
+    "brunei": "bn-sign", "india-agarwood": "in-sanchi", "bangladesh-agarwood": "in-kerala",
+    "qi-nan-overview": "kyara", "white-qi-nan": "museum-lot", "green-qi-nan": "grade-board",
+    "purple-qi-nan": "carving", "yellow-qi-nan": "thin-slice", "black-qi-nan": "museum-specimen",
+    "sinking-grade": "thin-slice", "nine-parts-sink": "carving", "floating-grade": "chips-tray",
+    "oil-content": "museum-specimen", "oil-line": "thin-slice2",
+    "raw-wood": "chips-tray", "bead-material": "auction-lot", "fragments": "chips-tray",
+    "agarwood-beads": "beads-mala", "buddha-beads": "beads-workshop",
+    "agarwood-powder": "powder", "incense-stick": "incense-pot",
+    "coil-cone": "incense-mud", "incense-pill": "kodo-tray",
+    "incense-seal": "kodo-set", "incense-brand": "maki-a",
+    "carving-agarwood": "carving", "agarwood-slice": "thin-slice",
+    "agarwood-oil": "distill", "agarwood-paste": "oil-bottle",
+    "appreciation-ways": "kodo-set", "indirect-heating": "kodo-tray",
+    "electric-heating": "kodo-ritual", "direct-burn": "flame", "smell-raw": "chips-tray",
+    "incense-seat": "kodo-seat", "kodo-ritual": "kodo-seat",
+    "song-incense": "kodo-scroll", "japan-kodo": "maki-b",
+    "religious-incense": "rope-incense", "incense-health": "powder",
+    "home-incense": "incense-pot", "tea-incense": "leaves",
+    "how-to-identify": "grade-board", "look-grain": "thin-slice2",
+    "smell-identify": "auction-lot", "water-test": "soak", "burn-test": "flame",
+    "oil-judge": "kyara", "grade-identify": "grade-board",
+    "fake-agarwood": "thin-slice", "pressed-oil": "thin-slice2", "medicine-sink": "museum-specimen",
+    "origin-fake": "auction-lot", "agarwood-price": "auction-lot",
+    "auction-market": "auction-hk", "collection-investment": "carving",
+    "buy-guide": "my-box", "certificate": "grade-board", "beginner-guide": "vn-wood",
+    "storage": "my-box", "curing": "museum-specimen", "appraiser": "auction-hk",
+    "cites-conservation": "forest-visit", "endangered": "sapling", "sustainable": "woods-visit",
+    "trade-regulation": "my-box", "export-rule": "vn-wood",
+    "agarwood-history": "tree-print", "silk-road": "hk-shop", "royal-agarwood": "maki-c",
+    "agarwood-tcm": "museum-specimen", "agarwood-literature": "tree-print",
+    "agarwood-zen": "kodo-seat", "modern-use": "oil-bottle",
+    "incense-civilization": "kodo-scroll", "middle-east-oud": "middle-east",
+    "oud-perfume": "distill", "agarwood-tea": "leaves",
+    "incense-sachet": "kodo-paper", "agarwood-pillow": "powder",
+    "agarwood-cultivation": "woods-visit", "gcms-analysis": "distill",
+    "grading-standards": "grade-board", "bead-size-count": "beads-mala",
+    "trade-contract": "auction-hk",
+}
+
+try:
+    _CRED2 = {c["key"]: c for c in
+              _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stock2_credits.json"), encoding="utf-8"))}
+except Exception:
+    _CRED2 = {}
+
 _STOCK_BY_GROUP = {
     "base": "resin-infected", "resin": "resin-infected", "state": "resin-infected",
     "bury": "kyara", "special": "resin-infected", "system": "wood-specimen",
@@ -429,8 +500,13 @@ _STOCK_BY_GROUP = {
 }
 
 def stock_figure(a, pre="../"):
-    key = _STOCK_BY_GROUP.get(a.get("g"), "wood-specimen")
-    c = _CREDITS.get(key)
+    c = None
+    k2 = _STOCK_BY_SLUG.get(a.get("slug"))
+    if k2 and k2 in _CRED2:
+        c = _CRED2[k2]
+    if not c:
+        key = _STOCK_BY_GROUP.get(a.get("g"), "wood-specimen")
+        c = _CREDITS.get(key)
     if not c:
         return ""
     lic = c["license"]
@@ -843,8 +919,14 @@ def render_credits():
         cats = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cat_credits.json"), encoding="utf-8"))
     except Exception:
         cats = []
+    try:
+        figs = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stock2_credits.json"), encoding="utf-8"))
+    except Exception:
+        figs = []
     rows = []
     for c in cats:
+        rows.append((c.get("file", ""), c.get("caption", ""), c.get("title", ""), c.get("artist", ""), c.get("license", ""), c.get("source", "")))
+    for c in figs:
         rows.append((c.get("file", ""), c.get("caption", ""), c.get("title", ""), c.get("artist", ""), c.get("license", ""), c.get("source", "")))
     for c in stocks:
         rows.append((c.get("file", ""), c.get("caption", ""), c.get("title", ""), c.get("artist", ""), c.get("license", ""), c.get("source", "")))
@@ -857,7 +939,7 @@ def render_credits():
     h += f"""<div class="layout" style="grid-template-columns:1fr">
       <main class="page-card">{breadcrumb(pre,[("圖片授權",None)])}
       <h1>圖片授權與來源</h1>
-      <p class="lead">本站照片全部取自 Wikimedia Commons，僅採用可商用的授權：CC0、公眾領域（Public domain）、CC BY 與 CC BY-SA。每張圖均標示作者、授權與原始頁面；分類卡圖經過等比裁切，依原授權釋出。若你也想使用這些照片，請依下表回到原始頁面確認授權條款。</p>
+      <p class="lead">本站照片全部取自 Wikimedia Commons，僅採用可商用的授權：CC0、公眾領域（Public domain）、CC BY 與 CC BY-SA。文章配圖依各篇主題逐張挑選（樹種、產區現地、博物館標本、拍賣、香道器具、加工與市場），每張圖均標示原始檔名、作者、授權與本站用途；分類卡圖經過等比裁切，依原授權釋出。若你也想使用這些照片，請依下表回到原始頁面確認授權條款。</p>
       <table style="width:100%;border-collapse:collapse;font-size:.9rem">
         <thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">原始檔案</th>
         <th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">作者</th>
