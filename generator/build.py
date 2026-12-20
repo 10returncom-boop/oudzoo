@@ -4,7 +4,7 @@
 架構：三層 Dropdown MegaMenu、Sidebar Tree、右下 FAB、中間 Frame 版面、
 麵包屑(BreadcrumbList)、TOC、日夜主題、Tag、全站搜尋、收藏、JSON-LD/SEO、
 sitemap.xml、robots.txt。代表文章為全文，其餘為「建置中」骨架頁。"""
-import os, json, html, math, datetime
+import os, json, html, math, datetime, re
 from collections import Counter, defaultdict
 import content_data as C
 
@@ -84,7 +84,7 @@ def knowledge_table(pre=""):
             f'{drop}{head}<div class="k-body" id="k-rows">{rows}</div></div>')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "20261220S"  # 資源版本：改 CSS/JS 後務必升版，避免瀏覽器吃到舊檔
+VER = "20261221A"  # 資源版本：改 CSS/JS 後務必升版，避免瀏覽器吃到舊檔
 ARTICLES_OUT = os.path.join(ROOT, "articles")
 CATEGORY_OUT = os.path.join(ROOT, "category")
 TAGS_OUT = os.path.join(ROOT, "tags")
@@ -361,6 +361,7 @@ FOOTER_TEXT = """<div class="foot-credit">規劃 ｜ 設計 ｜ 開發 ｜ 整�
 def site_footer(pre="", extra=""):
     # 頁尾的 sitemap 連結需依頁面深度補相對路徑（子目錄頁曾誤指 sitemap.xml）
     foot = FOOTER_TEXT.replace('href="sitemap.xml"', f'href="{pre}sitemap.xml"')
+    foot = foot.replace('網站地圖</a>', f'網站地圖</a> · <a href="{pre}credits.html">圖片授權與來源</a>')
     return f'<footer class="site-footer"><div class="frame-inner">{foot}{extra}</div></footer>'
 
 def article_sections(a):
@@ -819,6 +820,57 @@ def render_favorites():
     with open(os.path.join(ROOT, "favorites.html"), "w", encoding="utf-8") as f:
         f.write(h)
 
+def clean_artist(s):
+    """清理 Commons extmetadata 的 artist 欄：去重、去 HTML 標籤與網址。"""
+    s = re.sub(r"<[^>]+>", " ", s or "")
+    s = re.sub(r"https?://\S+", " ", s)
+    s = s.strip()
+    # "Unknown authorUnknown author" 這類重複字串
+    n = len(s)
+    if n > 6 and n % 2 == 0 and s[: n // 2] == s[n // 2:]:
+        s = s[: n // 2]
+    return re.sub(r"\s{2,}", " ", s).strip(" ,;")
+
+
+def render_credits():
+    """圖片授權與來源頁（CC BY / CC BY-SA 的姓名標示頁）。"""
+    pre = ""
+    try:
+        stocks = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stock_credits.json"), encoding="utf-8"))
+    except Exception:
+        stocks = []
+    try:
+        cats = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cat_credits.json"), encoding="utf-8"))
+    except Exception:
+        cats = []
+    rows = []
+    for c in cats:
+        rows.append((c.get("file", ""), c.get("caption", ""), c.get("title", ""), c.get("artist", ""), c.get("license", ""), c.get("source", "")))
+    for c in stocks:
+        rows.append((c.get("file", ""), c.get("caption", ""), c.get("title", ""), c.get("artist", ""), c.get("license", ""), c.get("source", "")))
+    trs = "".join(
+        f"<tr><td><a href=\"{e(src)}\" target=\"_blank\" rel=\"noopener nofollow\">{e(title)}</a></td>"
+        f"<td>{e(clean_artist(art))}</td><td>{e(lic)}</td><td>{e(cap)}</td></tr>"
+        for _f, cap, title, art, lic, src in rows)
+    schema = breadcrumb_schema(pre, [("圖片授權", None)], None)
+    h = head("圖片授權與來源", "本站使用的照片來源、作者與授權標示，全部取自 Wikimedia Commons 的可商用授權（CC0、公眾領域、CC BY、CC BY-SA）。", pre, "credits.html", schema) + header_html(pre)
+    h += f"""<div class="layout" style="grid-template-columns:1fr">
+      <main class="page-card">{breadcrumb(pre,[("圖片授權",None)])}
+      <h1>圖片授權與來源</h1>
+      <p class="lead">本站照片全部取自 Wikimedia Commons，僅採用可商用的授權：CC0、公眾領域（Public domain）、CC BY 與 CC BY-SA。每張圖均標示作者、授權與原始頁面；分類卡圖經過等比裁切，依原授權釋出。若你也想使用這些照片，請依下表回到原始頁面確認授權條款。</p>
+      <table style="width:100%;border-collapse:collapse;font-size:.9rem">
+        <thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">原始檔案</th>
+        <th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">作者</th>
+        <th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">授權</th>
+        <th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">本站用途</th></tr></thead>
+        <tbody>{trs}</tbody>
+      </table>
+      <p style="margin-top:18px;font-size:.85rem;color:var(--text-soft)">本站文字内容為 Oudzoo 世界沉香百科整理，圖片權利歸原作者；如有標示錯誤，請來信更正。</p>
+      </main></div>"""
+    h += site_footer(pre) + fab_html(pre) + scripts(pre)
+    with open(os.path.join(ROOT, "credits.html"), "w", encoding="utf-8") as f:
+        f.write(h)
+
 def render_sitemap():
     urls = [SITE["url"] + "/", SITE["url"] + "/az.html", SITE["url"] + "/search.html",
             SITE["url"] + "/favorites.html", SITE["url"] + "/tags/index.html",
@@ -881,7 +933,7 @@ def collect_urls():
 def main():
     dump_data()
     render_favicon()
-    render_index(); render_az(); render_tags(); render_search(); render_favorites()
+    render_index(); render_az(); render_tags(); render_search(); render_favorites(); render_credits()
     render_sitemap(); render_robots()
     render_category_index(); render_articles_index(); render_blog()
     for c in C.CATEGORIES: render_category(c)
