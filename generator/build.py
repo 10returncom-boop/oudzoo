@@ -427,7 +427,7 @@ _STOCK_BY_GROUP = {
     "history": "wood-specimen", "culture": "burn", "culture2": "burn",
 }
 
-def stock_figure(a):
+def stock_figure(a, pre="../"):
     key = _STOCK_BY_GROUP.get(a.get("g"), "wood-specimen")
     c = _CREDITS.get(key)
     if not c:
@@ -436,7 +436,7 @@ def stock_figure(a):
     artist = (c["artist"] or "Wikimedia Commons").strip() or "Wikimedia Commons"
     if len(artist) > 60:
         artist = artist[:58] + "…"
-    return (f'<figure class="stock-fig"><img src="{c["file"]}" alt="{e(c["caption"])}" loading="lazy" '
+    return (f'<figure class="stock-fig"><img src="{pre}{c["file"].lstrip("/")}" alt="{e(c["caption"])}" loading="lazy" '
             f'width="1400" height="933">'
             f'<figcaption>{e(c["caption"])}<span class="credit">圖／{e(artist)}，'
             f'<a href="{c["source"]}" target="_blank" rel="noopener nofollow">{e(lic)}</a>，'
@@ -447,7 +447,7 @@ def render_article(a):
     cat = cat_by_id[a["c"]]
     secs = article_sections(a)
     if secs and secs[0][0] == "overview":
-        _fig = stock_figure(a)
+        _fig = stock_figure(a, pre)
         if _fig:
             secs[0] = (secs[0][0], secs[0][1], secs[0][2] + _fig)
     toc = "".join(f'<li><a href="#{sid}">{e(title)}</a></li>' for sid, title, _ in secs)
