@@ -1,0 +1,4 @@
+# 部署暫存與備份
+_deploy/
+.assetsignore.bak
+_shots/

@@ -4,12 +4,22 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Oudzoo 沉香專門｜線上選物</title>
-<meta name="robots" content="noindex,nofollow" />
-<meta name="description" content="Oudzoo 沉香專門線上選物：商品分類、購物車、詢價單與訂單查詢，一次在同一頁完成。" />
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="Oudzoo 沉香專門線上選物：沉香手串、雕件、精油與香品分類選購，支援購物車、詢價單、線上付款與訂單查詢，一次在同一頁完成。" />
 <meta property="og:title" content="Oudzoo 沉香專門｜線上選物" />
-<meta property="og:description" content="Oudzoo 沉香專門線上選物：商品分類、購物車、詢價單與訂單查詢，一次在同一頁完成。" />
+<meta property="og:description" content="Oudzoo 沉香專門線上選物：沉香手串、雕件、精油與香品分類選購，支援購物車、詢價單、線上付款與訂單查詢。" />
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Oudzoo 沉香專門｜線上選物" />
 <meta property="og:url" content="https://oudzoo.com/shop/" />
+<meta property="og:image" content="https://oudzoo.com/assets/og/og_shop.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Oudzoo 沉香專門｜線上選物" />
+<meta property="og:locale" content="zh_TW" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Oudzoo 沉香專門｜線上選物" />
+<meta name="twitter:description" content="沉香商品分類、購物車、詢價單與訂單查詢，一次在同一頁完成。" />
+<meta name="twitter:image" content="https://oudzoo.com/assets/og/og_shop.jpg" />
 <link rel="canonical" href="https://oudzoo.com/shop/" />
 <link rel="icon" href="products/favicon.svg" />
 <style>
@@ -130,9 +140,25 @@ footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200p
 @media(max-width:600px){.fab{right:10px;bottom:10px}.fab a{padding:7px 11px;font-size:12px}}
 .banner{aspect-ratio:1200/525;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff}
 .banner img{width:100%;height:100%;object-fit:cover;display:block}
+  .banner-fallback{display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+    font-family:var(--serif);font-size:1.1rem;color:#6b4a24;letter-spacing:.08em;
+    background:linear-gradient(135deg,#f6efe0,#e8dcc4 55%,#f6efe0)}
+.test-banner{margin:12px auto 0;padding:10px 16px;border-radius:var(--radius);background:#fdf0df;color:var(--warn);border:1px solid #f3d9b6;font-size:14px;text-align:center;font-weight:600}
+.gate-err{color:var(--danger);font-size:13px;margin:8px 0 0;display:none}
+.gate-err.on{display:block}
+/* 進入商店前：整頁只顯示登入卡，商品與購物車一律隱藏（避免看到購物車內容） */
+#gate{position:fixed;inset:0;background:#f2f4f2;display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}
+#gate.hide{display:none}
+#gate .dialog{width:100%;max-width:min(380px,calc(100vw - 32px));box-shadow:0 10px 40px rgba(20,37,31,.12)}
+.gate-err{color:var(--danger);font-size:13px;margin:8px 0 0;display:none}
+.gate-err.on{display:block}
+body.gate-locked{overflow:hidden;background:#f2f4f2}
+body.gate-locked #app,body.gate-locked header.site,body.gate-locked footer.site,
+body.gate-locked #fab,body.gate-locked .toast,body.gate-locked .test-banner,
+body.gate-locked #overlay{display:none!important}
 </style>
 </head>
-<body>
+<body class="gate-locked">
 <header class="site">
   <div class="wrap bar">
     <a class="logo" href="#/" id="siteLogo">ShopKit</a>
@@ -146,6 +172,18 @@ footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200p
     </nav>
   </div>
 </header>
+<div class="wrap"><div class="test-banner">測試示範站 · 商品皆為草稿展示，僅供功能測試，請勿實際下單</div></div>
+<div id="gate">
+  <div class="dialog">
+    <h2 style="margin-top:0">會員登入</h2>
+    <p class="muted" style="font-size:14px">本館為測試示範站，請輸入會員密碼進入選物。</p>
+    <form id="gateForm" autocomplete="off">
+      <input type="password" id="gatePass" placeholder="請輸入密碼" aria-label="會員密碼" />
+      <p class="gate-err" id="gateErr">密碼不正確，請再試一次</p>
+      <button class="btn" type="submit" style="width:100%;margin-top:12px">進入商店</button>
+    </form>
+  </div>
+</div>
 <div id="app"></div>
 <div class="toast" id="toast"></div>
 <div class="overlay" id="overlay">
@@ -159,7 +197,7 @@ footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200p
   </div>
 </div>
 <div class="fab" id="fab">
-  <a id="fabLine" href="https://line.me/ti/p/g-FTLSqJAR" target="_blank" rel="noopener" title="用 LINE 聯絡我們" aria-label="用 LINE 聯絡我們">
+  <a id="fabLine" href="https://line.me/ti/p/331.today" target="_blank" rel="noopener" title="用 LINE 聯絡我們" aria-label="用 LINE 聯絡我們">
     <span>LINE</span>
   </a>
 </div>
@@ -209,6 +247,191 @@ var DB = {"catalog":{"source":"excel:商品批次上架_master_18站.xlsx（oudz
   // 本機用 file:// 打開時不可能有 /api，所以只在 http(s) 下啟用 Pages 端點
   var IS_HTTP = location.protocol === "http:" || location.protocol === "https:";
   var ORDER_ENDPOINT = CONFIG.emailEndpoint || (CONFIG.pagesApi && IS_HTTP ? "/shop/api/order" : "");
+
+/* ============================================================
+ * ECPay 金流注入段（由 install-shop-pay.ps1 自動插入 shop/index.html）
+ * 位置：緊接在 var ORDER_ENDPOINT = ...; 之後（同一個 IIFE 作用域）
+ * 目的：覆寫 checkoutStepHtml / submitOrder 兩個函式綁定，
+ *       讓「第 3 步」出現付款方式選單，送出時改走 /shop/api/checkout → 綠界。
+ * 特性：不依賴任何商品資料，所有站台可用同一段；沒接金流時可整段移除。
+ * ============================================================ */
+var PAY_ENDPOINT = (CONFIG && CONFIG.payEndpoint) || "/shop/api/checkout";
+var PAY_LOOKUP = LOOKUP_ENDPOINT;
+var PAY_TS_KEY = (CONFIG && CONFIG.turnstileKey) || "";
+var PAY_METHODS = [
+  { id: "credit", name: "信用卡", desc: "線上刷卡，含 3D 驗證" },
+  { id: "atm", name: "ATM 轉帳", desc: "送出後取得虛擬帳號，至 ATM 或網路銀行轉帳" },
+  { id: "cvs", name: "超商代碼", desc: "送出後取得繳費代碼，至超商多媒體機台繳費" }
+];
+var __paySel = (function () {
+  try { return localStorage.getItem("__sk_pay_method") || "credit"; } catch (e) { return "credit"; }
+})();
+function __paySet(id) {
+  __paySel = id;
+  try { localStorage.setItem("__sk_pay_method", id); } catch (e) {}
+}
+function __payStyle() {
+  if (document.getElementById("__paycss")) return;
+  var st = document.createElement("style");
+  st.id = "__paycss";
+  st.textContent =
+    ".paycard{margin-top:18px}.paycard h3{margin:0 0 10px;font-size:15px}" +
+    ".payopt{display:flex;gap:10px;align-items:flex-start;border:1px solid #e2d7c5;border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;background:#fff}" +
+    ".payopt.on{border-color:#8a6a3b;background:#fbf6ec}.payopt input{margin-top:3px}" +
+    ".payopt b{display:block;font-size:14px}.payopt small{font-size:12px;color:#6b5a44}" +
+    ".paynote{font-size:12px;color:#6b5a44;margin-top:6px}";
+  document.head.appendChild(st);
+}
+function __payCardHtml() {
+  var rows = PAY_METHODS.map(function (m) {
+    return '<label class="payopt" data-pay="' + m.id + '" style="' + (m.id === __paySel ? "border-color:#8a6a3b;background:#fbf6ec" : "") + '">' +
+      '<input type="radio" name="__paymethod" value="' + m.id + '"' + (m.id === __paySel ? " checked" : "") + " />" +
+      "<span><b>" + m.name + "</b><small>" + m.desc + "</small></span></label>";
+  }).join("");
+  return '<div class="card paycard" id="payCard"><h3>付款方式</h3>' + rows +
+    '<div class="paynote">送出後會轉導到綠界安全付款頁；金額由伺服器重新計算，實際應付以付款頁為準。</div>' +
+    (PAY_TS_KEY ? '<div id="payTs"></div>' : "") + "</div>";
+}
+var __origCheckoutStepHtml = checkoutStepHtml;
+checkoutStepHtml = function () {
+  var html = __origCheckoutStepHtml.apply(this, arguments);
+  if (state.step !== 3 || String(html).indexOf("payCard") >= 0) return html;
+  __payStyle();
+  return html + __payCardHtml();
+};
+document.addEventListener("change", function (e) {
+  if (e.target && e.target.name === "__paymethod") __paySet(e.target.value);
+});
+document.addEventListener("click", function (e) {
+  var lab = e.target && e.target.closest ? e.target.closest("[data-pay]") : null;
+  if (!lab) return;
+  __paySet(lab.getAttribute("data-pay"));
+  document.querySelectorAll("[data-pay]").forEach(function (el) {
+    var on = el.getAttribute("data-pay") === __paySel;
+    el.style.borderColor = on ? "#8a6a3b" : "#e2d7c5";
+    el.style.background = on ? "#fbf6ec" : "#fff";
+    var r = el.querySelector("input");
+    if (r) r.checked = on;
+  });
+});
+
+var __origSubmitOrder = submitOrder;
+submitOrder = function () {
+  var f = state.form;
+  for (var s = 1; s <= 2; s++) {
+    if (!validateStep(s)) { state.step = s; render(); return; }
+  }
+  var lines = cartLines();
+  if (!lines.length) return;
+  var t = computeTotals(lines, coupon, f.shipMethod, f.county, f.district);
+
+  // 詢價單（整車 0 元）維持原本「寄信詢價」流程
+  if (t.inquiry || !t.total) return __origSubmitOrder.apply(this, arguments);
+
+  var digital = !!t.digital;
+  var cvs = !digital && f.shipMethod === "cvs_pickup";
+  var addr = digital ? "線上開通（不寄送）"
+    : cvs ? ((f.cvsBrand || "7-ELEVEN") + " " + f.county + f.district + "｜" + f.storeName + "（" + f.storeId + "）")
+    : ((f.zip || "") + " " + f.county + f.district + " " + (f.address || "")).trim();
+
+  var payload = {
+    orderNo: newOrderNo(),
+    paymentMethod: __paySel,
+    items: lines.map(function (l) { return { sku: l.sku, qty: l.qty, optionLabel: l.optionLabel }; }),
+    receiver: { name: f.name, phone: f.phone, email: f.email, line: f.line || "" },
+    ship: {
+      method: digital ? "digital" : f.shipMethod,
+      county: f.county || "", district: f.district || "", zip: f.zip || "",
+      address: f.address || "", cvsBrand: f.cvsBrand || "",
+      storeName: f.storeName || "", storeId: f.storeId || "",
+      addressText: addr,
+      shipMethodName: digital ? "線上開通（不寄送）" : (cvs ? ("超商取貨（" + (f.cvsBrand || "7-ELEVEN") + "）") : t.method.name)
+    },
+    coupon: coupon || "",
+    note: f.note || "",
+    invoiceText: typeof invoiceText === "function" ? invoiceText() : "",
+    turnstileToken: (document.querySelector('[name="cf-turnstile-response"]') || {}).value || ""
+  };
+
+  var btn = document.getElementById("submitOrder");
+  if (btn) { btn.disabled = true; btn.textContent = "建立付款單…"; }
+
+  fetch(PAY_ENDPOINT, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(payload)
+  })
+    .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
+    .then(function (o) {
+      var j = o.j || {};
+      if (!j.ok) throw new Error(j.error || ("HTTP " + o.status));
+      if (j.inquiry) { if (btn) { btn.disabled = false; btn.textContent = "送出訂單"; } toast("已送出詢價需求"); return; }
+      if (j.alreadyPaid) { if (btn) { btn.disabled = false; btn.textContent = "送出訂單"; } toast("此訂單已完成付款"); return; }
+
+      putOrder({
+        orderNo: j.orderNo,
+        createdAt: new Date().toLocaleString("zh-TW"),
+        status: "pending",
+        statusLabel: "待付款",
+        inquiry: false,
+        items: lines.map(function (l) { return { sku: l.sku, name: l.name, optionLabel: l.optionLabel, qty: l.qty, price: l.price }; }),
+        totals: { subtotal: t.subtotal, discount: t.discount, shipping: t.shipping, tax: t.tax, total: j.amount },
+        coupon: coupon || "",
+        receiver: { name: f.name, phone: f.phone, email: f.email, line: f.line || "" },
+        shipMethod: digital ? "digital" : f.shipMethod,
+        shipMethodName: digital ? "線上開通（不寄送）" : (cvs ? ("超商取貨（" + (f.cvsBrand || "7-ELEVEN") + "）") : t.method.name),
+        addressText: addr,
+        storeName: f.storeName || "", storeId: f.storeId || "",
+        paymentMethod: __paySel, paid: false
+      });
+
+      var form = document.createElement("form");
+      form.method = "POST";
+      form.action = j.action;
+      form.style.display = "none";
+      Object.keys(j.params || {}).forEach(function (k) {
+        var i = document.createElement("input");
+        i.type = "hidden"; i.name = k; i.value = j.params[k];
+        form.appendChild(i);
+      });
+      document.body.appendChild(form);
+      form.submit();
+    })
+    .catch(function (err) {
+      if (btn) { btn.disabled = false; btn.textContent = "送出訂單"; }
+      toast("建立付款單失敗：" + err.message + "（可改用 Email 訂購）");
+    });
+};
+
+// 由綠界返回（?pay=訂單編號）時，自動向 D1 同步最新狀態
+(function () {
+  var m = /[?&]pay=([^&]+)/.exec(location.search);
+  if (!m) return;
+  var no = decodeURIComponent(m[1]).toUpperCase();
+  var list = orders();
+  var rec = null;
+  for (var i = 0; i < list.length; i++) if (String(list[i].orderNo).toUpperCase() === no) { rec = list[i]; break; }
+  if (!rec || !rec.receiver || !rec.receiver.email) return;
+  fetch(PAY_LOOKUP + "/" + encodeURIComponent(no) + "?email=" + encodeURIComponent(rec.receiver.email))
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (!j.ok) return;
+      var o = j.order;
+      rec.status = o.status; rec.statusLabel = o.statusLabel;
+      rec.totals = o.totals; rec.shipping = o.shipping || rec.shipping;
+      if (o.payment) rec.payment = o.payment;
+      putOrder(rec);
+      if (o.status === "paid") toast("付款完成，已為您保留商品");
+      else if (o.status === "await_atm") toast("ATM 虛擬帳號：" + (o.payment.vaAccount || "") + "，請於期限內轉帳");
+      else if (o.status === "await_cvs") toast("超商繳費代碼：" + (o.payment.paymentNo || "") + "，請至超商繳費");
+      else if (o.status === "failed") toast("付款未完成：" + (o.payment.rtnMsg || "交易失敗"));
+      else toast("訂單狀態：" + (o.statusLabel || o.status));
+      render();
+    })
+    .catch(function () {});
+})();
+
+
   var LOOKUP_ENDPOINT = CONFIG.lookupEndpoint || (CONFIG.pagesApi && IS_HTTP ? "/shop/api/orders" : "");
   /* ================================================ */
 
@@ -220,7 +443,7 @@ var DB = {"catalog":{"source":"excel:商品批次上架_master_18站.xlsx（oudz
 
   var ORDER_EMAIL = CONFIG.orderEmail || S.shop.supportEmail;
   // 店家聯絡方式（右下角固定區與頁尾共用；改這裡一次改全站）
-  var CONTACT = { email: ORDER_EMAIL, tel: "0968-222201", telHref: "+886968222201", line: "https://line.me/ti/p/g-FTLSqJAR" };
+  var CONTACT = { email: ORDER_EMAIL, tel: "0968-222201", telHref: "+886968222201", line: "https://line.me/ti/p/331.today" };
   var SHOP_NAME = CONFIG.shopName || S.shop.name;
 
   var K_CART = "shopkit.static.cart.v1";
@@ -463,6 +686,13 @@ var DB = {"catalog":{"source":"excel:商品批次上架_master_18站.xlsx（oudz
     return '<img src="' + im.src + '" alt="' + esc(im.alt || p.name) + '" loading="lazy" />';
   }
 
+  function bannerHtml(name, src) {
+    if (!src || src === "null" || src === "undefined") {
+      return '<div class="banner"><span class="banner-fallback">' + esc(name) + "</span></div>";
+    }
+    return '<div class="banner"><img src="' + src + '" alt="' + esc(name) + '" /></div>';
+  }
+
   function productCard(p) {
     var min = Math.min.apply(null, p.variants.map(function (v) { return v.price; }));
     var stock = p.variants.reduce(function (a, v) { return a + v.stock; }, 0);
@@ -517,7 +747,7 @@ var DB = {"catalog":{"source":"excel:商品批次上架_master_18站.xlsx（oudz
       '<section class="section"><div class="grid">' +
       banners.map(function (b) {
         return '<a class="card" style="overflow:hidden" href="#/category/' + b.slug + '">' +
-          '<div class="banner"><img src="' + b.banner + '" alt="' + esc(b.name) + '" /></div>' +
+          bannerHtml(b.name, b.banner) +
           '<div style="padding:12px 14px"><b>' + esc(b.name) + '</b><div class="small muted">' + esc(b.desc) + "</div></div></a>";
       }).join("") +
       "</div></section>" +
@@ -537,7 +767,7 @@ var DB = {"catalog":{"source":"excel:商品批次上架_master_18站.xlsx（oudz
           '<div class="grid">' + c.children.map(function (ch) {
             var items = PRODUCTS.filter(function (p) { return p.category === ch.slug; });
             return '<a class="card" style="overflow:hidden" href="#/category/' + ch.slug + '">' +
-              '<div class="banner"><img src="' + ch.banner + '" alt="' + esc(ch.name) + '" /></div>' +
+              bannerHtml(ch.name, ch.banner) +
               '<div style="padding:12px 14px"><b>' + esc(ch.name) + '</b><div class="small muted">' + esc(ch.description) + "（" + items.length + " 件）</div></div></a>";
           }).join("") + "</div></section>";
       }).join("") + "</main>";
@@ -570,7 +800,7 @@ var DB = {"catalog":{"source":"excel:商品批次上架_master_18站.xlsx（oudz
       ? '<div class="grid" style="margin-top:18px">' + cat.parent.children.map(function (ch) {
         var n = PRODUCTS.filter(function (p) { return p.category === ch.slug; }).length;
         return '<a class="card" style="overflow:hidden" href="#/category/' + ch.slug + '">' +
-          '<div class="banner"><img src="' + ch.banner + '" alt="' + esc(ch.name) + '" /></div>' +
+          bannerHtml(ch.name, ch.banner) +
           '<div style="padding:12px 14px"><b>' + esc(ch.name) + '</b><div class="small muted">' + esc(ch.description) + "（" + n + " 件）</div></div></a>";
       }).join("") + "</div>"
       : "";
@@ -1526,9 +1756,37 @@ var DB = {"catalog":{"source":"excel:商品批次上架_master_18站.xlsx（oudz
   document.getElementById("ftSupport").textContent = "客服 " + CONTACT.tel + "・" + S.shop.supportHours + "・訂單信箱 " + ORDER_EMAIL;
   var fabLine = document.getElementById("fabLine");
   if (fabLine) fabLine.href = CONTACT.line;
-  window.addEventListener("hashchange", render);
+  var GATE_PASS = "123456";
+  var GATE_KEY = "shopGateUnlocked";
+  (function initGate(){
+    var gate = document.getElementById("gate");
+    var form = document.getElementById("gateForm");
+    var pass = document.getElementById("gatePass");
+    var err = document.getElementById("gateErr");
+    if (!gate || !form) { document.body.classList.remove("gate-locked"); return; }
+    if (localStorage.getItem(GATE_KEY) === "1") { gate.classList.add("hide"); document.body.classList.remove("gate-locked"); return; }
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      if (pass.value === GATE_PASS) {
+        localStorage.setItem(GATE_KEY, "1");
+        document.body.classList.remove("gate-locked");
+        gate.classList.add("hide");
+        render();
+      } else {
+        err.classList.add("on");
+        pass.value = "";
+        pass.focus();
+      }
+    });
+    pass.focus();
+  })();
+window.addEventListener("hashchange", render);
   render();
 })();
 </script>
+<script src="/shop/stores-loader.js" defer></script>
+
+<!-- PA-ENTRY:START -->
+<!-- PA-ENTRY:END -->
 </body>
 </html>

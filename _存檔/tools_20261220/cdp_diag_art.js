@@ -1,0 +1,22 @@
+const http=require("http");
+const req=(p,m="PUT")=>new Promise((res,rej)=>{const r=http.request({host:"127.0.0.1",port:9333,path:p,method:m},s=>{let d="";s.on("data",c=>d+=c);s.on("end",()=>res(d));});r.on("error",rej);r.end();});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+ const t=JSON.parse(await req("/json/new?about:blank"));
+ const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;const w=new Map();const errs=[];
+ ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&w.has(m.id)){w.get(m.id)(m);w.delete(m.id);}if(m.method==="Runtime.exceptionThrown")errs.push(m.params.exceptionDetails.text);};
+ const send=(method,params={})=>new Promise(r=>{const i=++id;w.set(i,r);ws.send(JSON.stringify({id:i,method,params}));});
+ await new Promise(r=>ws.onopen=r);
+ await send("Runtime.enable");await send("Page.enable");
+ await send("Emulation.setDeviceMetricsOverride",{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+ await send("Page.navigate",{url:"http://127.0.0.1:8099/articles/what-is-agarwood.html"});
+ await sleep(2500);
+ const ev=async e=>(await send("Runtime.evaluate",{expression:e,returnByValue:true,awaitPromise:true})).result?.result?.value;
+ console.log("body innerText len:", await ev("document.body.innerText.length"));
+ console.log("main html len:", await ev("(document.querySelector('main')||{}).innerHTML ? document.querySelector('main').innerHTML.length : -1"));
+ console.log("first h1:", await ev("(document.querySelector('h1')||{}).textContent"));
+ console.log("h1 rect:", JSON.stringify(await ev("(()=>{const el=document.querySelector('h1'); if(!el) return null; const b=el.getBoundingClientRect(); const cs=getComputedStyle(el); return {y:Math.round(b.y),h:Math.round(b.height),color:cs.color,display:cs.display,visibility:cs.visibility,opacity:cs.opacity};})()")));
+ console.log("main cs:", JSON.stringify(await ev("(()=>{const el=document.querySelector('main'); const cs=getComputedStyle(el); return {color:cs.color,bg:cs.backgroundColor,overflow:cs.overflow,opacity:cs.opacity};})()")));
+ console.log("errs:", errs);
+ ws.close();process.exit(0);
+})();

@@ -1,0 +1,21 @@
+const http=require("http");const fs=require("fs");
+const req=(p,m="PUT")=>new Promise((res,rej)=>{const r=http.request({host:"127.0.0.1",port:9333,path:p,method:m},s=>{let d="";s.on("data",c=>d+=c);s.on("end",()=>res(d));});r.on("error",rej);r.end();});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const [url,out,w,h]=[process.argv[2],process.argv[3],parseInt(process.argv[4]||"1440"),parseInt(process.argv[5]||"1150")];
+(async()=>{
+ const t=JSON.parse(await req("/json/new?about:blank"));
+ const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;const wm=new Map();
+ ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&wm.has(m.id)){wm.get(m.id)(m);wm.delete(m.id);}};
+ const send=(method,params={})=>new Promise(r=>{const i=++id;wm.set(i,r);ws.send(JSON.stringify({id:i,method,params}));});
+ await new Promise(r=>ws.onopen=r);
+ await send("Runtime.enable");await send("Page.enable");
+ await send("Emulation.setDeviceMetricsOverride",{width:w,height:h,deviceScaleFactor:1,mobile:w<600});
+ await send("Page.navigate",{url});
+ await sleep(2200);
+ const ev=async e=>(await send("Runtime.evaluate",{expression:e,returnByValue:true,awaitPromise:true})).result?.result?.value;
+ await ev("document.fonts.ready.then(()=>1)"); await sleep(1200);
+ const shot=await send("Page.captureScreenshot",{format:"png"});
+ fs.writeFileSync(out,Buffer.from(shot.result.data,"base64"));
+ console.log("ok",out);
+ ws.close();process.exit(0);
+})();

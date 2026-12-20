@@ -6398,6 +6398,21 @@ A = [
     }
 ]
 
+# ===== 2026-12-20 新增 10 篇完整條目（全文定義於 new_articles_20261220.py） =====
+from new_articles_20261220 import NEW as _NEW_20261220
+A += _NEW_20261220
+
+# ===== 全文正文（逐篇重寫，見 bodies_*.py）=====
+# 具有正式全文的條目：覆蓋舊的短版章節，並自動解除「建置中」標記
+try:
+    from bodies_all import ALL_SECS as _BODY_SECS
+except Exception:  # 尚未建立正文模組時不影響建置
+    _BODY_SECS = {}
+for _a2 in A:
+    if _a2["slug"] in _BODY_SECS:
+        _a2["secs"] = _BODY_SECS[_a2["slug"]]
+        _a2["wip"] = False
+
 # ===== 代表文章（全文）與建置中條目統計 =====
 FULL_SLUGS = {
     "what-is-agarwood", "resin-formation", "why-precious", "agarwood-species",

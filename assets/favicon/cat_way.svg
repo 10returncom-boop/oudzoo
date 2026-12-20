@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="沉香百科">
+  <rect width="64" height="64" rx="15" fill="#1d1710"/>
+  <rect x="1.2" y="1.2" width="61.6" height="61.6" rx="14" fill="none" stroke="#c47b3e" stroke-width="1" opacity=".55"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#c47b3e" stroke-width="1" opacity=".35"/>
+  <g transform="translate(16,16)" fill="none" stroke="#c47b3e" stroke-width="1.7"
+     stroke-linecap="round" stroke-linejoin="round" opacity=".95"><path d="M5 10 h14 v5 a2 2 0 0 1-2 2 H7 a2 2 0 0 1-2-2z M8 6 h8 M9 6 v4 M15 6 v4"/></g>
+</svg>

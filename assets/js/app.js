@@ -132,6 +132,30 @@
 
     document.querySelectorAll(".print-btn").forEach(b => b.addEventListener("click", () => window.print()));
 
+    /* ---- 分享列：複製連結 / 列印 ---- */
+    document.querySelectorAll("[data-copy]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const url = b.getAttribute("data-copy");
+        const done = () => {
+          const old = b.textContent;
+          b.textContent = "✓ 已複製連結";
+          b.classList.add("copied");
+          setTimeout(function () { b.textContent = old; b.classList.remove("copied"); }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done).catch(fallback);
+        } else { fallback(); }
+        function fallback() {
+          const ta = document.createElement("textarea");
+          ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) {}
+          ta.remove();
+        }
+      });
+    });
+    document.querySelectorAll("[data-print]").forEach(b => b.addEventListener("click", () => window.print()));
+
     Fav.syncHeader();
     document.querySelectorAll(".fav-toggle, .fav-btn-card").forEach(b =>
       b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); Fav.toggle(this); }));

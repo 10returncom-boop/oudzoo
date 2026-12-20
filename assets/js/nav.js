@@ -7,7 +7,10 @@
       tree.querySelectorAll(".tree-row").forEach(function (row) {
         row.addEventListener("click", function (e) {
           const li = row.parentElement;
-          if (li.querySelector(":scope > ul")) { e.preventDefault(); li.classList.toggle("open"); }
+          if (!li.querySelector(":scope > ul")) return; // 沒有子清單：照常前往連結
+          const onTwisty = e.target.closest(".twisty");
+          // 箭頭或非連結列（群組名稱）→ 只展開／收合；點分類名稱本身 → 前往分類頁
+          if (onTwisty || row.tagName !== "A") { e.preventDefault(); li.classList.toggle("open"); }
         });
       });
       const cur = tree.querySelector("a.current");

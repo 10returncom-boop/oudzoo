@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>商店後台管理系統｜訂單・金流・物流・對帳</title>
+<meta name="description" content="331 站群商店後台：訂單查詢、金流開關、物流出貨、逾期清理與 CSV 對帳匯出，僅限授權人員登入使用，不對外開放。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon/admin.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oudzoo 商店後台">
+<meta property="og:title" content="商店後台管理系統｜訂單・金流・物流・對帳">
+<meta property="og:description" content="331 站群商店後台：訂單查詢、金流開關、物流出貨、逾期清理與 CSV 對帳匯出，僅限授權人員使用。">
+<meta property="og:url" content="https://oudzoo.com/admin/">
+<meta property="og:image" content="https://oudzoo.com/assets/og/og_admin.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="商店後台管理系統">
+<meta property="og:locale" content="zh_TW">
+<style>
+:root{
+  --bg:#f4f6fa; --panel:#ffffff; --ink:#0f1b2d; --ink2:#42506b; --line:#dfe5ef;
+  --brand:#0f1b2d; --accent:#e9b949; --ok:#12805c; --warn:#b26a00; --bad:#b42318;
+  --radius:14px; --shadow:0 1px 2px rgba(15,27,45,.06), 0 8px 24px rgba(15,27,45,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+  font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+button,input,select,textarea{font-family:inherit;font-size:inherit}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;
+  color:var(--ink);padding:9px 14px;border-radius:10px;cursor:pointer;transition:.15s;
+  font-weight:600;white-space:nowrap;
+}
+.btn:hover{border-color:#b9c4d6;transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn-primary:hover{background:#1b2c46;border-color:#1b2c46}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:#3a2b00}
+.btn-danger{background:#fff;border-color:#f0c2bc;color:var(--bad)}
+.btn-sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.input,select,textarea{
+  width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);
+}
+.input:focus,select:focus,textarea:focus{outline:2px solid #cfe0ff;border-color:#8fb6f5}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.muted{color:var(--ink2)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.8}
+.tag-ok{background:#e6f6ef;color:var(--ok)}
+.tag-warn{background:#fff3e0;color:var(--warn)}
+.tag-bad{background:#fdecea;color:var(--bad)}
+.tag-idle{background:#eef1f6;color:#5b6a83}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+
+/* ---------- 登入層 ---------- */
+#gate{
+  position:fixed;inset:0;background:linear-gradient(160deg,#0f1b2d,#1d3457);
+  display:flex;align-items:center;justify-content:center;padding:24px;z-index:50;
+}
+#gate .box{background:#fff;border-radius:18px;padding:28px;width:100%;max-width:420px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+#gate h1{font-size:20px;margin:0 0 6px}
+#gate p{margin:0 0 18px;color:var(--ink2);font-size:14px}
+#gate .hint{margin-top:14px;font-size:12.5px;color:var(--ink2);background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+
+/* ---------- 版面 ---------- */
+header.top{
+  position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.top-inner{max-width:1280px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
+.logo .dot{width:10px;height:10px;border-radius:3px;background:var(--accent);display:inline-block}
+.site{font-size:13px;color:var(--ink2)}
+.spacer{flex:1}
+main{max-width:1280px;margin:0 auto;padding:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:8px 14px;border-radius:10px;border:1px solid transparent;background:#fff;cursor:pointer;font-weight:700;color:var(--ink2)}
+.tab.on{background:var(--brand);color:#fff}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.kpi{padding:16px 18px}
+.kpi .label{font-size:12.5px;color:var(--ink2);font-weight:600}
+.kpi .value{font-size:26px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12px;color:var(--ink2)}
+
+section.hide{display:none}
+
+/* ---------- 訂單表 ---------- */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;padding:14px 16px}
+.toolbar > div{min-width:150px}
+.toolbar label{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:13.5px}
+th{font-size:12.5px;color:var(--ink2);text-transform:none;background:#fbfcfe;position:sticky;top:0}
+tr.row{cursor:pointer}
+tr.row:hover{background:#f7faff}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.empty{padding:36px;text-align:center;color:var(--ink2)}
+
+/* ---------- 詳情 ---------- */
+.detail-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid var(--line)}
+.detail-body{padding:16px 18px;display:grid;gap:18px}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;font-size:13.5px}
+.kv b{color:var(--ink2);font-weight:700}
+.items{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.items .it{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.items .it:last-child{border-bottom:0}
+.totals{display:flex;justify-content:space-between;font-weight:800;padding:10px 12px;background:#fbfcfe;border-top:1px solid var(--line)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- 金流卡 ---------- */
+.gws{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.gw{padding:16px 18px;display:grid;gap:10px}
+.gw h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gw .row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.switch{position:relative;width:52px;height:28px;flex:0 0 auto}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#dbe2ec;border-radius:999px;transition:.2s;cursor:pointer}
+.slider::before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch input:checked + .slider{background:var(--ok)}
+.switch input:checked + .slider::before{transform:translateX(24px)}
+.switch input:disabled + .slider{opacity:.45;cursor:not-allowed}
+
+/* ---------- 提示 ---------- */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:grid;gap:8px}
+.toast{background:#0f1b2d;color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.bad{background:#7c1d12}
+.toast.ok{background:#0d5c43}
+@media (max-width:700px){
+  .kv{grid-template-columns:1fr}
+  th:nth-child(3),td:nth-child(3),th:nth-child(5),td:nth-child(5){display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 登入層：只有輸入管理權杖才進得去；權杖存在 sessionStorage，關掉瀏覽器即失效 -->
+<div id="gate">
+  <div class="box">
+    <h1>商店後台登入</h1>
+    <p>請輸入本站的管理權杖（ADMIN_TOKEN）。</p>
+    <input class="input mono" id="tokenInput" type="password" placeholder="貼上管理權杖" autocomplete="off" spellcheck="false">
+    <div style="height:12px"></div>
+    <button class="btn btn-primary" id="loginBtn" style="width:100%;justify-content:center">進入後台</button>
+    <div class="hint">
+      這是<b>後端權杖</b>，不是網站密碼；本站 API 全部驗這把。<br>
+      忘記的話，到 Cloudflare Pages 專案 → Settings → Environment variables 查 <span class="mono">ADMIN_TOKEN</span>。
+    </div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="logo"><span class="dot"></span> 商店後台</div>
+    <span class="site mono" id="siteLabel">—</span>
+    <span id="saleBadge" class="tag tag-idle">讀取中</span>
+    <div class="spacer"></div>
+    <button class="btn btn-sm" id="refreshBtn">重新整理</button>
+    <button class="btn btn-sm" id="logoutBtn">登出</button>
+  </div>
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="tab on" data-tab="dash">儀表板</button>
+    <button class="tab" data-tab="orders">訂單管理</button>
+    <button class="tab" data-tab="gateways">金流設定</button>
+    <button class="tab" data-tab="maint">逾期與維護</button>
+  </div>
+
+  <!-- 儀表板 -->
+  <section id="tab-dash">
+    <div class="grid kpis" id="kpis"></div>
+    <div style="height:14px"></div>
+    <div class="card">
+      <div class="detail-head"><strong>最近訂單</strong><span class="muted" style="font-size:13px">點一列看詳情</span></div>
+      <div id="recentWrap"><div class="empty">載入中…</div></div>
+    </div>
+  </section>
+
+  <!-- 訂單管理 -->
+  <section id="tab-orders" class="hide">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <label>訂單狀態</label>
+          <select id="fStatus">
+            <option value="">全部</option>
+            <option value="pending">待付款</option>
+            <option value="await_atm">待 ATM 轉帳</option>
+            <option value="await_cvs">待超商繳費</option>
+            <option value="paid">已付款</option>
+            <option value="shipped">已出貨</option>
+            <option value="delivered">已送達</option>
+            <option value="cancelled">已取消</option>
+            <option value="refunded">已退款</option>
+            <option value="inquiry">待報價</option>
+          </select>
+        </div>
+        <div>
+          <label>起始日期</label>
+          <input class="input" id="fSince" type="date">
+        </div>
+        <div>
+          <label>筆數上限</label>
+          <select id="fLimit">
+            <option>50</option><option selected>100</option><option>200</option><option>500</option>
+          </select>
+        </div>
+        <div style="min-width:200px;flex:1">
+          <label>搜尋（單號／姓名／手機／門市）</label>
+          <input class="input" id="fQ" placeholder="例：SK261112 或 0912">
+        </div>
+        <button class="btn btn-primary" id="queryBtn">查詢</button>
+        <button class="btn" id="csvBtn">匯出 CSV</button>
+      </div>
+      <div id="ordersWrap"><div class="empty">載入中…</div></div>
+    </div>
+  </section>
+
+  <!-- 金流設定 -->
+  <section id="tab-gateways" class="hide">
+    <div class="card" style="padding:16px 18px;margin-bottom:14px">
+      <strong>各金流獨立開關</strong>
+      <div class="muted" style="font-size:13px;margin-top:6px">
+        開關存在 D1，關掉後該金流不會出現在結帳頁，即使前端按鈕還在也建不了單。模式（test／live）各自獨立，互不影響。
+        標示「僅骨架」的金流還沒有商戶金鑰，硬開也會被後端以 501 擋下。
+      </div>
+    </div>
+    <div class="grid gws" id="gwWrap"></div>
+  </section>
+
+  <!-- 逾期與維護 -->
+  <section id="tab-maint" class="hide">
+    <div class="card">
+      <div class="detail-head">
+        <strong>逾期未付款清理</strong>
+        <div class="spacer"></div>
+        <button class="btn btn-accent" id="runMaintBtn">立即執行清理</button>
+      </div>
+      <div style="padding:14px 18px" class="muted">
+        ATM／超商取號後超過繳費期限仍未付款的訂單會被改成「已取消」並寫入事件。
+        Pages Functions 沒有排程器，建議用外部排程每 15 分鐘打一次這支 API。
+      </div>
+      <div id="maintWrap"><div class="empty">載入中…</div></div>
+    </div>
+  </section>
+
+  <!-- 詳情面板 -->
+  <div id="detailCard" class="card hide" style="margin-top:16px">
+    <div class="detail-head">
+      <strong id="dTitle">訂單詳情</strong>
+      <span id="dStatus" class="tag tag-idle">—</span>
+      <div class="spacer"></div>
+      <button class="btn btn-sm" id="dClose">關閉</button>
+    </div>
+    <div class="detail-body" id="dBody"></div>
+  </div>
+</main>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var API = '/shop/api';
+  var token = sessionStorage.getItem('shop_admin_token') || '';
+  var state = { orders: [], gateways: [], settings: null, detail: null };
+
+  /* ---------------- 小工具 ---------------- */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function money(n){
+    var v = Number(n || 0);
+    return v.toLocaleString('zh-TW');
+  }
+  function toast(msg, kind){
+    var d = document.createElement('div');
+    d.className = 'toast' + (kind ? ' ' + kind : '');
+    d.textContent = msg;
+    $('toast').appendChild(d);
+    setTimeout(function(){ d.remove(); }, 3800);
+  }
+  function fmtTime(s){
+    if (!s) return '—';
+    var d = new Date(s);
+    if (isNaN(d)) return String(s);
+    var p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function statusTag(status){
+    var map = {
+      paid:['已付款','tag-ok'], shipped:['已出貨','tag-ok'], delivered:['已送達','tag-ok'],
+      pending:['待付款','tag-warn'], await_atm:['待 ATM','tag-warn'], await_cvs:['待超商','tag-warn'],
+      inquiry:['待報價','tag-idle'], cancelled:['已取消','tag-bad'], refunded:['已退款','tag-idle'],
+      failed:['付款失敗','tag-bad']
+    };
+    var m = map[status] || [status || '—', 'tag-idle'];
+    return '<span class="tag ' + m[1] + '">' + esc(m[0]) + '</span>';
+  }
+
+  /* ---------------- API ---------------- */
+  function api(path, opt){
+    opt = opt || {};
+    var headers = {'Content-Type':'application/json'};
+    if (token) headers['x-admin-token'] = token;
+    return fetch(API + path, {
+      method: opt.method || 'GET',
+      headers: headers,
+      body: opt.body ? JSON.stringify(opt.body) : undefined,
+      cache: 'no-store'
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(j){
+        if (res.status === 401 || res.status === 503) {
+          if (res.status === 401) lockGate('權杖不正確或已失效，請重新輸入。');
+          throw new Error(j.error || ('HTTP ' + res.status));
+        }
+        if (!res.ok || j.ok === false) throw new Error(j.error || ('HTTP ' + res.status));
+        return j;
+      });
+    });
+  }
+
+  function lockGate(msg){
+    token = '';
+    sessionStorage.removeItem('shop_admin_token');
+    $('gate').style.display = 'flex';
+    if (msg) toast(msg, 'bad');
+  }
+
+  /* ---------------- 登入 ---------------- */
+  $('loginBtn').addEventListener('click', function(){
+    var v = $('tokenInput').value.trim();
+    if (!v) { toast('請先貼上管理權杖', 'bad'); return; }
+    token = v;
+    sessionStorage.setItem('shop_admin_token', v);
+    boot();
+  });
+  $('tokenInput').addEventListener('keydown', function(e){
+    if (e.key === 'Enter') $('loginBtn').click();
+  });
+  $('logoutBtn').addEventListener('click', function(){
+    lockGate('');
+    $('tokenInput').value = '';
+    $('gate').style.display = 'flex';
+  });
+
+  /* ---------------- 啟動 ---------------- */
+  function boot(){
+    loadSettings().then(function(){
+      $('gate').style.display = 'none';
+      return Promise.all([loadOrders(), loadMaint()]);
+    }).then(function(){
+      refreshRecent();
+    }).catch(function(e){
+      if (!token) return;
+      toast('載入失敗：' + e.message, 'bad');
+    });
+  }
+
+  function loadSettings(){
+    return api('/admin/settings').then(function(j){
+      state.settings = j;
+      $('siteLabel').textContent = location.host + '｜' + (j.baseUrl || '');
+      var b = $('saleBadge');
+      if (j.isSaleOpen) { b.className = 'tag tag-ok'; b.textContent = '販售中'; }
+      else { b.className = 'tag tag-bad'; b.textContent = '已暫停販售'; }
+      state.gateways = j.gateways || [];
+      renderGateways();
+    });
+  }
+
+  /* ---------------- 儀表板 ---------------- */
+  function loadOrders(){
+    var q = [];
+    var status = $('fStatus').value, since = $('fSince').value, limit = $('fLimit').value;
+    if (status) q.push('status=' + encodeURIComponent(status));
+    if (since) q.push('since=' + encodeURIComponent(since));
+    q.push('limit=' + encodeURIComponent(limit || 100));
+    return api('/admin/orders?' + q.join('&')).then(function(j){
+      state.orders = j.orders || [];
+      renderOrders(state.orders);
+      renderKpis(state.orders);
+    });
+  }
+
+  function renderKpis(list){
+    var count = list.length;
+    var total = 0, paidCnt = 0, waitCnt = 0, shipCnt = 0;
+    list.forEach(function(o){
+      total += Number(o.totals && o.totals.total || 0);
+      if (o.status === 'paid') paidCnt++;
+      if (o.status === 'pending' || o.status === 'await_atm' || o.status === 'await_cvs') waitCnt++;
+      if (o.status === 'shipped' || o.status === 'delivered') shipCnt++;
+    });
+    var kpis = [
+      ['本頁訂單數', count, '上限 ' + ($('fLimit').value || 100) + ' 筆'],
+      ['本頁金額合計', 'NT$' + money(total), '含未付款'],
+      ['已付款', paidCnt, '可出貨'],
+      ['待付款／待繳費', waitCnt, '留意繳費期限'],
+      ['已出貨／送達', shipCnt, '物流進行中']
+    ];
+    $('kpis').innerHTML = kpis.map(function(k){
+      return '<div class="card kpi"><div class="label">' + esc(k[0]) + '</div>' +
+             '<div class="value">' + esc(k[1]) + '</div><div class="sub">' + esc(k[2]) + '</div></div>';
+    }).join('');
+  }
+
+  function ordersTable(list, compact){
+    if (!list.length) return '<div class="empty">沒有符合條件的訂單</div>';
+    var head = '<tr><th>訂單號</th><th>建立時間</th><th>狀態</th>' +
+               (compact ? '' : '<th>收件人／門市</th>') +
+               '<th>付款</th><th>物流</th><th class="num">金額</th></tr>';
+    var rows = list.map(function(o){
+      var pay = (o.payment && o.payment.gateway ? o.payment.gateway : 'ecpay') + ' / ' + ((o.payment && o.payment.method) || '');
+      var ship = (o.shipping && o.shipping.statusLabel) || '未安排';
+      return '<tr class="row" data-no="' + esc(o.orderNo) + '">' +
+        '<td class="mono">' + esc(o.orderNo) + '</td>' +
+        '<td class="muted">' + esc(fmtTime(o.createdAt)) + '</td>' +
+        '<td>' + statusTag(o.status) + '</td>' +
+        (compact ? '' : '<td>' + esc(o.receiver && o.receiver.name || '') + '<div class="muted" style="font-size:12px">' + esc(o.addressText || '') + '</div></td>') +
+        '<td class="muted" style="font-size:12.5px">' + esc(pay) + '</td>' +
+        '<td class="muted" style="font-size:12.5px">' + esc(ship) + (o.logistics && o.logistics.no ? '<div class="mono" style="font-size:12px">' + esc(o.logistics.no) + '</div>' : '') + '</td>' +
+        '<td class="num">' + money(o.totals && o.totals.total) + '</td>' +
+      '</tr>';
+    }).join('');
+    return '<div style="overflow:auto"><table>' + head + rows + '</table></div>';
+  }
+
+  function renderOrders(list){
+    $('ordersWrap').innerHTML = ordersTable(list, false);
+    bindRows($('ordersWrap'));
+  }
+
+  function bindRows(wrap){
+    Array.prototype.forEach.call(wrap.querySelectorAll('tr.row'), function(tr){
+      tr.addEventListener('click', function(){ openDetail(tr.getAttribute('data-no')); });
+    });
+  }
+
+  function refreshRecent(){
+    api('/admin/orders?limit=8').then(function(j){
+      var list = j.orders || [];
+      $('recentWrap').innerHTML = ordersTable(list, true);
+      bindRows($('recentWrap'));
+    }).catch(function(e){
+      $('recentWrap').innerHTML = '<div class="empty">' + esc(e.message) + '</div>';
+    });
+  }
+
+  /* ---------------- 訂單詳情 ---------------- */
+  function openDetail(orderNo){
+    api('/admin/ship?orderNo=' + encodeURIComponent(orderNo)).then(function(j){
+      state.detail = j;
+      renderDetail(j.order, j.shipments || []);
+      $('detailCard').classList.remove('hide');
+      $('detailCard').scrollIntoView({behavior:'smooth', block:'start'});
+    }).catch(function(e){ toast('讀取詳情失敗：' + e.message, 'bad'); });
+  }
+
+  function renderDetail(o, shipments){
+    var r = {};
+    try { r = JSON.parse(o.receiver_json || '{}'); } catch (e) { r = {}; }
+    var items = [];
+    try { items = JSON.parse(o.items_json || '[]'); } catch (e) { items = []; }
+
+    $('dTitle').textContent = o.order_no;
+    $('dStatus').outerHTML = statusTag(o.status).replace('<span class="tag', '<span id="dStatus" class="tag');
+
+    var html = '';
+    html += '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">';
+    html += '<div class="kv">' +
+      '<b>建立時間</b><span>' + esc(fmtTime(o.created_at)) + '</span>' +
+      '<b>收件人</b><span>' + esc(r.name || '') + '</span>' +
+      '<b>手機</b><span class="mono">' + esc(r.phone || '') + '</span>' +
+      '<b>Email</b><span>' + esc(r.email || '') + '</span>' +
+      '<b>LINE</b><span>' + esc(r.line || '—') + '</span>' +
+      '<b>收件地址</b><span>' + esc(o.address_text || '') + '</span>' +
+      '<b>物流方式</b><span>' + esc(o.ship_method_name || o.ship_method || '') + '</span>' +
+      '<b>門市代號</b><span class="mono">' + esc(o.store_id || '—') + '</span>' +
+      '<b>客戶備註</b><span>' + esc(o.note || '—') + '</span>' +
+      '</div>';
+
+    html += '<div class="kv">' +
+      '<b>金流商</b><span>' + esc(o.gateway || 'ecpay') + '</span>' +
+      '<b>子付款</b><span>' + esc(o.sub_payment || o.payment_method || '') + '</span>' +
+      '<b>交易號</b><span class="mono">' + esc(o.provider_trade_no || o.ecpay_trade_no || '—') + '</span>' +
+      '<b>付款時間</b><span>' + esc(fmtTime(o.paid_at)) + '</span>' +
+      '<b>繳費期限</b><span>' + esc(fmtTime(o.expire_at || o.expire_date)) + '</span>' +
+      '<b>ATM 帳號</b><span class="mono">' + esc(o.va_account || '—') + '</span>' +
+      '<b>超商代碼</b><span class="mono">' + esc(o.payment_no || '—') + '</span>' +
+      '<b>手續費</b><span>' + esc((Number(o.fee_rate || 0) * 100).toFixed(2) + '% / NT$' + money(o.fee_amount)) + '</span>' +
+      '<b>物流單號</b><span class="mono">' + esc(o.logistics_no || '—') + '</span>' +
+      '<b>出貨時間</b><span>' + esc(fmtTime(o.shipped_at)) + '</span>' +
+      '<b>退貨</b><span>' + esc((o.return_status || '—') + ' ' + (o.return_no || '') + ' ' + (o.return_reason || '')) + '</span>' +
+      '<b>內部備註</b><span>' + esc(o.admin_note || '—') + '</span>' +
+      '</div></div>';
+
+    html += '<div class="items">' + (items.length ? items.map(function(it){
+      return '<div class="it"><div>' + esc(it.name) + (it.optionLabel ? '<span class="muted">／' + esc(it.optionLabel) + '</span>' : '') +
+             '<div class="muted mono" style="font-size:12px">' + esc(it.sku) + ' × ' + esc(it.qty) + '</div></div>' +
+             '<div class="num">NT$' + money(Number(it.price) * Number(it.qty)) + '</div></div>';
+    }).join('') : '<div class="it"><span class="muted">無明細</span></div>') +
+    '<div class="totals"><span>合計</span><span>NT$' + money(o.amount) + '</span></div></div>';
+
+    html += '<div class="actions" id="dActions"></div>';
+    if (shipments.length) {
+      html += '<div class="kv" style="grid-template-columns:120px 1fr">' +
+        '<b>物流紀錄</b><span>' + shipments.map(function(s){
+          return esc((s.provider || '') + '｜' + (s.status || '') + '｜' + (s.tracking_no || '') + '｜' + fmtTime(s.created_at)) + (s.error ? '｜錯誤：' + esc(s.error) : '');
+        }).join('<br>') + '</span></div>';
+    }
+
+    $('dBody').innerHTML = html;
+    renderActions(o);
+  }
+
+  function renderActions(o){
+    var canShip = ['paid'].indexOf(o.status) >= 0;
+    var canTrack = ['paid', 'shipped'].indexOf(o.status) >= 0;
+    var canDone = o.status === 'shipped';
+    var canCancel = ['pending', 'await_atm', 'await_cvs', 'paid', 'failed'].indexOf(o.status) >= 0;
+    var canRefund = ['paid', 'shipped', 'delivered'].indexOf(o.status) >= 0;
+    var canReturn = ['shipped', 'delivered'].indexOf(o.status) >= 0;
+
+    var btns = [];
+    btns.push('<button class="btn btn-sm btn-primary" data-act="create_label"' + (canShip ? '' : ' disabled') + '>建立物流單</button>');
+    btns.push('<button class="btn btn-sm" data-act="set_tracking"' + (canTrack ? '' : ' disabled') + '>回填物流單號</button>');
+    btns.push('<button class="btn btn-sm btn-accent" data-act="mark_shipped"' + (canShip || canTrack ? '' : ' disabled') + '>標記已出貨</button>');
+    btns.push('<button class="btn btn-sm" data-act="mark_delivered"' + (canDone ? '' : ' disabled') + '>標記已送達</button>');
+    btns.push('<button class="btn btn-sm" data-act="mark_returned"' + (canReturn ? '' : ' disabled') + '>登錄退貨</button>');
+    btns.push('<button class="btn btn-sm" data-act="note">寫備註</button>');
+    btns.push('<button class="btn btn-sm btn-danger" data-act="cancel_order"' + (canCancel ? '' : ' disabled') + '>取消訂單</button>');
+    btns.push('<button class="btn btn-sm btn-danger" data-act="refund_order"' + (canRefund ? '' : ' disabled') + '>退款（改帳面）</button>');
+
+    var wrap = $('dActions');
+    wrap.innerHTML = btns.join('');
+    Array.prototype.forEach.call(wrap.querySelectorAll('button[data-act]'), function(b){
+      b.addEventListener('click', function(){ doAction(o.order_no, b.getAttribute('data-act')); });
+    });
+  }
+
+  function doAction(orderNo, action){
+    var body = {orderNo: orderNo, action: action};
+    if (action === 'create_label') {
+      if (!confirm('要為 ' + orderNo + ' 建立物流單嗎？（未開通物流 API 時會記錄為人工模式）')) return;
+    } else if (action === 'set_tracking') {
+      var t = prompt('請輸入物流單號（可直接貼物流商給的追蹤號）');
+      if (!t) return;
+      body.trackingNo = t.trim();
+    } else if (action === 'mark_shipped') {
+      var t2 = prompt('物流單號（可留空，沿用既有單號）', state.detail && state.detail.order ? (state.detail.order.logistics_no || '') : '');
+      if (t2 === null) return;
+      body.trackingNo = t2.trim();
+      if (!confirm('標記已出貨後會寄出通知信（若已設 RESEND_API_KEY）。確定嗎？')) return;
+    } else if (action === 'mark_delivered') {
+      if (!confirm('確定標記 ' + orderNo + ' 已送達？')) return;
+    } else if (action === 'mark_returned') {
+      body.reason = prompt('退貨原因（例：尺寸不合／商品瑕疵）') || '';
+      body.returnNo = prompt('退貨單號（可留空）') || '';
+      body.logisticsCancel = confirm('物流商那邊的單也要一起取消嗎？（確定＝是）');
+    } else if (action === 'note') {
+      body.adminNote = prompt('內部備註（客戶看不到）') || '';
+      body.logisticsNote = prompt('物流備註（出貨給物流商看）') || '';
+      if (!body.adminNote && !body.logisticsNote) return;
+    } else if (action === 'cancel_order') {
+      body.reason = prompt('取消原因') || '';
+      body.logisticsCancel = confirm('若已建立物流單，是否已向物流商取消出貨？（確定＝已取消）');
+      if (!confirm('確定要取消 ' + orderNo + '？取消後無法復原。')) return;
+    } else if (action === 'refund_order') {
+      body.reason = prompt('退款原因') || '';
+      var amt = prompt('退款金額（留空＝全額 NT$' + (state.detail && state.detail.order ? state.detail.order.amount : '') + '）', '');
+      if (amt) body.amount = Number(amt) || 0;
+      if (!confirm('此動作只改帳面狀態，實際退款請到綠界後台操作。要繼續嗎？')) return;
+    }
+
+    api('/admin/ship', {method: 'POST', body: body}).then(function(j){
+      toast('已完成：' + action + (j.message ? '｜' + j.message : ''), 'ok');
+      openDetail(orderNo);
+      loadOrders();
+      refreshRecent();
+    }).catch(function(e){ toast('操作失敗：' + e.message, 'bad'); });
+  }
+
+  $('dClose').addEventListener('click', function(){
+    $('detailCard').classList.add('hide');
+  });
+
+  /* ---------------- 金流設定 ---------------- */
+  function renderGateways(){
+    var saleCard = '';
+    if (state.settings) {
+      var j = state.settings;
+      saleCard = '<div class="card gw"><h3>全域販售開關 ' +
+        '<span class="tag ' + (j.isSaleOpen ? 'tag-ok' : 'tag-bad') + '">' + (j.isSaleOpen ? 'ON' : 'OFF') + '</span></h3>' +
+        '<div class="muted" style="font-size:13px">關閉後結帳 API 一律回 503，任何金流都建不了單。</div>' +
+        '<div class="row"><span>對外販售</span><label class="switch"><input type="checkbox" id="saleToggle"' + (j.isSaleOpen ? ' checked' : '') + '><span class="slider"></span></label></div></div>';
+    }
+
+    var cards = state.gateways.map(function(g){
+      var kindTag = g.kind === 'cross' ? '<span class="tag tag-warn">跨境</span>' : '<span class="tag tag-idle">國內</span>';
+      var implTag = g.implemented ? '<span class="tag tag-ok">已實作</span>' : '<span class="tag tag-bad">僅骨架</span>';
+      var modeSel = '<select data-mode="' + esc(g.id) + '" style="width:130px"' + (g.implemented ? '' : ' disabled') + '>' +
+        '<option value="test"' + (g.mode === 'test' ? ' selected' : '') + '>測試 test</option>' +
+        '<option value="live"' + (g.mode === 'live' ? ' selected' : '') + '>正式 live</option></select>';
+      return '<div class="card gw">' +
+        '<h3>' + esc(g.name) + ' ' + kindTag + ' ' + implTag + '</h3>' +
+        '<div class="muted" style="font-size:12.5px">子付款：' + esc((g.subs || []).join('／')) + '　優先序&nbsp;' + esc(g.priority) + '</div>' +
+        '<div class="row"><span>開放結帳</span><label class="switch"><input type="checkbox" data-open="' + esc(g.id) + '"' +
+          (g.open ? ' checked' : '') + (g.implemented ? '' : ' disabled') + '><span class="slider"></span></label></div>' +
+        '<div class="row"><span>環境模式</span>' + modeSel + '</div>' +
+        (g.implemented ? '' : '<div class="muted" style="font-size:12.5px">尚未開通：缺商戶金鑰與 API 實作，開啟也會被 501 擋下。</div>') +
+      '</div>';
+    }).join('');
+
+    $('gwWrap').innerHTML = saleCard + cards;
+
+    var st = $('saleToggle');
+    if (st) st.addEventListener('change', function(){
+      api('/admin/settings', {method: 'POST', body: {isSaleOpen: st.checked}}).then(function(){
+        toast('販售開關已切換為 ' + (st.checked ? '開啟' : '關閉'), 'ok');
+        loadSettings();
+      }).catch(function(e){ toast('切換失敗：' + e.message, 'bad'); st.checked = !st.checked; });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('input[data-open]'), function(el){
+      el.addEventListener('change', function(){
+        var id = el.getAttribute('data-open');
+        var patch = {}; patch[id] = {open: el.checked};
+        api('/admin/settings', {method: 'POST', body: {gateways: patch}}).then(function(){
+          toast(('金流 ' + id + ' 已') + (el.checked ? '開啟' : '關閉'), 'ok');
+          loadSettings();
+        }).catch(function(e){ toast('切換失敗：' + e.message, 'bad'); el.checked = !el.checked; });
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('select[data-mode]'), function(el){
+      el.addEventListener('change', function(){
+        var id = el.getAttribute('data-mode');
+        var patch = {}; patch[id] = {mode: el.value};
+        if (el.value === 'live' && !confirm('切到正式模式會產生真實收款訂單，確定嗎？')) { el.value = 'test'; return; }
+        api('/admin/settings', {method: 'POST', body: {gateways: patch}}).then(function(){
+          toast('金流 ' + id + ' 模式改為 ' + el.value, 'ok');
+          loadSettings();
+        }).catch(function(e){ toast('切換失敗：' + e.message, 'bad'); });
+      });
+    });
+  }
+
+  /* ---------------- 逾期維護 ---------------- */
+  function loadMaint(){
+    return api('/admin/maintenance').then(function(j){
+      var list = j.upcoming || [];
+      if (!list.length) {
+        $('maintWrap').innerHTML = '<div class="empty">目前沒有已取號但未付款的訂單</div>';
+        return;
+      }
+      var rows = list.map(function(r){
+        return '<tr><td class="mono">' + esc(r.order_no) + '</td><td>' + statusTag(r.status) + '</td>' +
+               '<td class="muted">' + esc(r.gateway + ' / ' + r.sub_payment) + '</td>' +
+               '<td>' + esc(fmtTime(r.expire_at)) + '</td><td class="num">' + money(r.amount) + '</td></tr>';
+      }).join('');
+      $('maintWrap').innerHTML = '<div style="overflow:auto"><table><tr><th>訂單號</th><th>狀態</th><th>金流</th><th>繳費期限</th><th class="num">金額</th></tr>' + rows + '</table></div>';
+    }).catch(function(e){
+      $('maintWrap').innerHTML = '<div class="empty">' + esc(e.message) + '</div>';
+    });
+  }
+
+  $('runMaintBtn').addEventListener('click', function(){
+    if (!confirm('要掃描所有已取號的訂單，並把逾期未付款的改成已取消嗎？')) return;
+    api('/admin/maintenance', {method: 'POST', body: {}}).then(function(j){
+      toast('已執行：本次取消 ' + (j.expiredCount || 0) + ' 筆', 'ok');
+      loadMaint(); loadOrders(); refreshRecent();
+    }).catch(function(e){ toast('執行失敗：' + e.message, 'bad'); });
+  });
+
+  /* ---------------- 分頁與其他 ---------------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
+    t.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      ['dash','orders','gateways','maint'].forEach(function(k){
+        var s = $('tab-' + k);
+        if (s) s.classList.toggle('hide', k !== t.getAttribute('data-tab'));
+      });
+      if (t.getAttribute('data-tab') === 'orders') loadOrders();
+      if (t.getAttribute('data-tab') === 'gateways') loadSettings();
+      if (t.getAttribute('data-tab') === 'maint') loadMaint();
+    });
+  });
+
+  $('queryBtn').addEventListener('click', function(){
+    loadOrders().then(refreshRecent).catch(function(e){ toast(e.message, 'bad'); });
+  });
+  $('refreshBtn').addEventListener('click', function(){
+    loadSettings().then(function(){
+      loadOrders(); loadMaint(); refreshRecent();
+      toast('已重新整理', 'ok');
+    }).catch(function(e){ toast(e.message, 'bad'); });
+  });
+  $('fQ').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('queryBtn').click(); });
+
+  $('csvBtn').addEventListener('click', function(){
+    var q = [];
+    if ($('fStatus').value) q.push('status=' + encodeURIComponent($('fStatus').value));
+    if ($('fSince').value) q.push('since=' + encodeURIComponent($('fSince').value));
+    q.push('limit=' + encodeURIComponent($('fLimit').value || 100));
+    q.push('format=csv');
+    // CSV 需要權杖：用 fetch 取回 blob 再下載，避免把權杖塞進網址
+    fetch(API + '/admin/orders?' + q.join('&'), {headers: {'x-admin-token': token}, cache: 'no-store'})
+      .then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.blob();
+      })
+      .then(function(blob){
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'orders-' + new Date().toISOString().slice(0,10) + '.csv';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+        toast('CSV 已下載', 'ok');
+      })
+      .catch(function(e){ toast('匯出失敗：' + e.message, 'bad'); });
+  });
+
+  // 搜尋只在前端過濾目前這頁，避免後端再加參數
+  $('fQ').addEventListener('input', function(){
+    var kw = this.value.trim().toLowerCase();
+    if (!kw) { renderOrders(state.orders); return; }
+    var filtered = state.orders.filter(function(o){
+      var r = {};
+      try { r = JSON.parse(o.receiver_json || '{}'); } catch (e) {}
+      return [o.orderNo, (o.receiver && o.receiver.name) || '', r.phone || '', o.addressText || '', o.storeId || '']
+        .join(' ').toLowerCase().indexOf(kw) >= 0;
+    });
+    renderOrders(filtered);
+    renderKpis(filtered);
+  });
+
+  /* ---------------- 進場 ---------------- */
+  if (token) {
+    boot();
+  } else {
+    $('gate').style.display = 'flex';
+    setTimeout(function(){ $('tokenInput').focus(); }, 100);
+  }
+})();
+</script>
+
+<!-- PA-ENTRY:START -->
+<!-- PA-ENTRY:END -->
+</body>
+</html>

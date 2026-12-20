@@ -1,0 +1,17 @@
+functions
+shop/functions
+shop/_pay-inline.js
+
+# 開發/備份/非站台內容（不發佈）
+.git
+.wrangler
+.creative-design
+generator
+_存檔
+_shots
+___沉香知識百科_Agarwood-Encyclopedia
+_preflight_report.txt
+sitemap.xml.bak-*
+*.md
+*.ps1
+*.py

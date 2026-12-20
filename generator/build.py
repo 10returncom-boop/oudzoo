@@ -35,24 +35,6 @@ BRAND_SVG = """<svg viewBox="0 0 48 48" class="brand-mark" role="img" aria-label
   <circle cx="24" cy="8.6" r="1.7" fill="currentColor"/>
 </svg>"""
 
-# 分類線條圖示（古金 SVG，替代 emoji 提升質感）
-ICONS = {
-    "overview":  '<path d="M12 3 C18 8 18 15 12 21 C6 15 6 8 12 3z"/>',
-    "botany":    '<path d="M12 4 L8 9 M12 4 L16 9 M12 4 v12 M9 21 h6"/>',
-    "formation": '<path d="M12 4 L4 9 h16 z M12 9 L5 14 h14 z M12 14 L6 20 h12 z"/>',
-    "origin":    '<circle cx="12" cy="12" r="8"/><path d="M4 12 h16 M12 4 c3 3 3 13 0 16 M12 4 c-3 3-3 13 0 16"/>',
-    "quality":   '<path d="M6 5 h12 l3 6 -9 9 -9 -9z M4 11 h16"/>',
-    "form":      '<path d="M12 20 V8 M8 8 h8 M12 8 c-1-1-2-2-1-4 M13 8 c1-1 2-2 1-4"/>',
-    "way":       '<path d="M5 10 h14 v5 a2 2 0 0 1-2 2 H7 a2 2 0 0 1-2-2z M8 6 h8 M9 6 v4 M15 6 v4"/>',
-    "appraisal": '<circle cx="10" cy="10" r="6"/><path d="M15 15 L21 21"/>',
-    "industry":  '<path d="M3 18 L9 12 L13 15 L21 7 M21 7 h-4 M21 7 v4"/>',
-    "law":       '<path d="M12 3 l7 3 v6 c0 5-3 8-7 9-4-1-7-4-7-9 V6z"/>',
-    "culture":   '<path d="M12 6 c-2-2-6-2-8 0 v12 c2-2 6-2 8 0 c2-2 6-2 8 0 V6 c-2-2-6-2-8 0z"/>',
-}
-
-def cat_icon(cid):
-    return f'<svg class="cat-ic" viewBox="0 0 24 24" aria-hidden="true">{ICONS.get(cid, "")}</svg>'
-
 def cat_top_tags(cid, k=4):
     cnt = Counter(t for a in by_cat[cid] for t in a["tags"])
     return cnt.most_common(k)
@@ -93,7 +75,7 @@ def knowledge_table(pre=""):
         search_text = " ".join([c["name"], c["desc"], *[a["t"] for a in reps], *[t for t, _ in tags]])
         rows += f"""
 <div class="k-row" data-cat="{c["id"]}" data-name="{e(c["name"])}" data-art="{art_n}" data-tag="{tag_n}" data-search="{e(search_text.lower())}">
-  <div class="k-c"><div class="k-c-top">{cat_icon(c["id"])}<span class="k-name">{e(c["name"])}</span></div>
+  <div class="k-c"><div class="k-c-top"><span class="k-name">{e(c["name"])}</span></div>
     <div class="k-desc">{e(c["desc"])}</div></div>
   <div class="k-r">{rep_html}</div>
   <div class="k-t">{tag_html}</div>
@@ -102,12 +84,14 @@ def knowledge_table(pre=""):
             f'{drop}{head}<div class="k-body" id="k-rows">{rows}</div></div>')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VER = "20261220Q"  # 資源版本：改 CSS/JS 後務必升版，避免瀏覽器吃到舊檔
 ARTICLES_OUT = os.path.join(ROOT, "articles")
 CATEGORY_OUT = os.path.join(ROOT, "category")
 TAGS_OUT = os.path.join(ROOT, "tags")
 DATA_OUT = os.path.join(ROOT, "data")
+BLOG_OUT = os.path.join(ROOT, "blog")
 ASSETS_JS = os.path.join(ROOT, "assets", "js")
-for d in (ARTICLES_OUT, CATEGORY_OUT, TAGS_OUT, DATA_OUT):
+for d in (ARTICLES_OUT, CATEGORY_OUT, TAGS_OUT, DATA_OUT, BLOG_OUT):
     os.makedirs(d, exist_ok=True)
 
 cat_by_id = {c["id"]: c for c in C.CATEGORIES}
@@ -130,6 +114,61 @@ def cat_groups(cid):
     order = sorted(g.keys(), key=lambda k: (list(C.GROUPS.keys()).index(k) if k in C.GROUPS else 99, k))
     return [(k, g[k]) for k in order]
 
+def article_plain_text(a):
+    """把條目可讀正文組成純文字，用於字數與閱讀時間估算。"""
+    buf = [a.get("s", "")]
+    for sec in (a.get("secs") or []):
+        buf.append(sec.get("h", ""))
+        buf.extend(sec.get("paras") or [])
+        for sub in (sec.get("subs") or []):
+            buf.append(sub.get("h", ""))
+            buf.extend(sub.get("paras") or [])
+    for k in ("origin", "taste", "brew", "health", "form"):
+        v = a.get(k)
+        if v and v != "—":
+            buf.append(v)
+    return "".join(buf)
+
+
+def article_word_count(a):
+    return len("".join(ch for ch in article_plain_text(a) if not ch.isspace()))
+
+
+def reading_minutes(a):
+    return max(1, int(round(article_word_count(a) / 450.0)))
+
+
+def prevnext_html(a):
+    """同分類上一篇／下一篇（依 content_data 條目順序）。"""
+    arts = by_cat[a["c"]]
+    slugs = [o["slug"] for o in arts]
+    i = slugs.index(a["slug"])
+    prev = arts[i - 1] if i > 0 else None
+    nxt = arts[i + 1] if i + 1 < len(arts) else None
+    if not prev and not nxt:
+        return ""
+    left = (f'<a class="pn-item prev" href="{prev["slug"]}.html"><span class="pn-lab">← 上一篇</span>'
+            f'<span class="pn-title">{e(prev["t"])}</span></a>') if prev else '<span class="pn-item empty"></span>'
+    right = (f'<a class="pn-item next" href="{nxt["slug"]}.html"><span class="pn-lab">下一篇 →</span>'
+             f'<span class="pn-title">{e(nxt["t"])}</span></a>') if nxt else '<span class="pn-item empty"></span>'
+    return f'<nav class="prevnext no-print" aria-label="同分類前後篇">{left}{right}</nav>'
+
+
+def share_html(url, title):
+    """文章分享列：複製連結／LINE／Facebook／X／列印。"""
+    from urllib.parse import quote
+    u = quote(url, safe="")
+    t = quote(title, safe="")
+    return f"""<div class="share-row no-print" aria-label="分享本文">
+  <span class="share-lab">分享</span>
+  <button class="share-btn" data-copy="{e(url)}" title="複製本文連結">🔗 複製連結</button>
+  <a class="share-btn" href="https://social-plugins.line.me/lineit/share?url={u}" target="_blank" rel="noopener nofollow" title="分享到 LINE">LINE</a>
+  <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u={u}" target="_blank" rel="noopener nofollow" title="分享到 Facebook">Facebook</a>
+  <a class="share-btn" href="https://twitter.com/intent/tweet?url={u}&amp;text={t}" target="_blank" rel="noopener nofollow" title="分享到 X">X</a>
+  <button class="share-btn" data-print="1" title="列印或存成 PDF">🖨️ 列印</button>
+</div>"""
+
+
 def related(a, n=4):
     scored = []
     tags = set(a["tags"])
@@ -142,10 +181,12 @@ def related(a, n=4):
 
 def e(s): return html.escape(str(s))
 
-def head(title, desc, pre, path, schema=None):
+def head(title, desc, pre, path, schema=None, og_image=None, favicon=None):
     page_title = SITE["full"] if title == "首頁" else f"{title}｜{SITE['full']}"
     canon = SITE["url"] + "/" + path.lstrip("/")
-    og_img = SITE["url"] + "/assets/img/hero.webp"
+    og_path = og_image or "assets/img/hero.webp"
+    og_img = og_path if og_path.startswith("http") else SITE["url"] + "/" + og_path.lstrip("/")
+    icon = favicon or "assets/favicon.svg"
     # AEO/GEO：統一補 WebPage + speakable 結構資料
     nodes = list(schema) if isinstance(schema, list) else ([schema] if schema else [])
     nodes.insert(0, {"@type": "WebPage", "name": page_title, "url": canon,
@@ -164,14 +205,17 @@ def head(title, desc, pre, path, schema=None):
 <meta name="keywords" content="{e(SITE['kw'])}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{e(canon)}">
-<link rel="icon" type="image/svg+xml" href="{pre}assets/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="{pre}{icon}">
+<meta name="apple-mobile-web-app-title" content="{e(title)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{e(SITE['full'])}">
 <meta property="og:title" content="{e(page_title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{e(canon)}">
-<meta property="og:image" content="{og_img}">
-<meta property="og:image:alt" content="{e(SITE['name'])}">
+<meta property="og:image" content="{e(og_img)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(title)}｜{e(SITE['name'])}">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(page_title)}">
@@ -179,7 +223,7 @@ def head(title, desc, pre, path, schema=None):
 <meta name="twitter:image" content="{og_img}">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{pre}assets/css/style.css">
+<link rel="stylesheet" href="{pre}assets/css/style.css?v={VER}">
 <script type="application/ld+json">{json.dumps(nodes, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -227,6 +271,7 @@ def header_html(pre):
     </div>
   </div>
 </div>""")
+    items.append(f'<div class="nav-item nav-blog"><a class="nav-label" href="{pre}blog/">BLOG 專欄</a></div>')
     return f"""
 <header class="site-header">
   <button class="hamburger" aria-label="選單"><span></span><span></span><span></span></button>
@@ -262,6 +307,7 @@ def sidebar_html(pre, active_cat=None, active_slug=None):
   <a class="tree-row" href="{pre}category/{c["slug"]}.html"><span class="twisty">▶</span>{e(c["name"])}</a>
   <ul>{sub}</ul></li>""")
     out.append("</ul>")
+    out.append(f'<p class="side-link"><a href="{pre}blog/">📝 BLOG 專欄</a></p>')
     out.append(f'<p class="side-link"><a href="{pre}favorites.html">⭐ 我的收藏清單</a></p>')
     out.append(f'<p class="side-link"><a href="{pre}az.html">🔤 A–Z 索引</a></p>')
     out.append(f'<p class="side-link"><a href="{pre}tags/index.html">🏷️ 標籤總覽</a></p>')
@@ -288,12 +334,12 @@ def fab_html(pre):
 
 def scripts(pre):
     return f"""
-<script src="{pre}assets/js/config.js"></script>
-<script src="{pre}assets/js/site-data.js"></script>
-<script src="{pre}assets/js/api-adapter.js"></script>
-<script src="{pre}assets/js/nav.js"></script>
-<script src="{pre}assets/js/search.js"></script>
-<script src="{pre}assets/js/app.js"></script>
+<script src="{pre}assets/js/config.js?v={VER}"></script>
+<script src="{pre}assets/js/site-data.js?v={VER}"></script>
+<script src="{pre}assets/js/api-adapter.js?v={VER}"></script>
+<script src="{pre}assets/js/nav.js?v={VER}"></script>
+<script src="{pre}assets/js/search.js?v={VER}"></script>
+<script src="{pre}assets/js/app.js?v={VER}"></script>
 </div><!-- /frame -->
 </body></html>"""
 
@@ -313,7 +359,9 @@ FOOTER_TEXT = """<div class="foot-credit">規劃 ｜ 設計 ｜ 開發 ｜ 整�
 <div class="foot-meta">世界沉香百科 · 資料驅動靜態站 · <a href="sitemap.xml">網站地圖</a></div>"""
 
 def site_footer(pre="", extra=""):
-    return f'<footer class="site-footer"><div class="frame-inner">{FOOTER_TEXT}{extra}</div></footer>'
+    # 頁尾的 sitemap 連結需依頁面深度補相對路徑（子目錄頁曾誤指 sitemap.xml）
+    foot = FOOTER_TEXT.replace('href="sitemap.xml"', f'href="{pre}sitemap.xml"')
+    return f'<footer class="site-footer"><div class="frame-inner">{foot}{extra}</div></footer>'
 
 def article_sections(a):
     """回傳 [(sid, title, html), ...]；無全文欄位時回傳建置中區段。
@@ -371,16 +419,34 @@ def render_article(a):
         f'<a class="card" href="{pre}articles/{r["slug"]}.html"><div class="c-cat">{e(r["catName"])}</div>'
         f'<div class="c-title">{e(r["t"])}</div><div class="c-sum">{e(r["s"][:48])}…</div></a>' for r in rel)
     url = SITE["url"] + f"/articles/{a['slug']}.html"
+    words = article_word_count(a)
+    mins = reading_minutes(a)
+    # meta description：摘要過短時補上章節重點，避免各頁描述過於單薄
+    meta_desc = a["s"].strip()
+    if len(meta_desc) < 78:
+        extra = [t for _, t, _ in secs[1:4] if t]
+        meta_desc = meta_desc.rstrip("。.") + "。"
+        if extra:
+            meta_desc += "本文整理" + "、".join(extra) + "等重點，"
+        meta_desc += "由 Oudzoo 世界沉香百科彙整，附相關文章與主題標籤。"
     schema = breadcrumb_schema(pre, [(cat['name'], f"category/{cat['slug']}.html"), (a['t'], None)], [
         {"@type": "Article",
          "headline": a["t"], "description": a["s"],
          "mainEntityOfPage": url,
+         "inLanguage": "zh-Hant",
+         "articleSection": [cat["name"], a["grp"]],
+         "keywords": ", ".join(a["tags"]),
+         "wordCount": words,
+         "image": SITE["url"] + "/assets/img/hero.webp",
          "author": {"@type": "Organization", "name": SITE["name"]},
          "publisher": {"@type": "Organization", "name": SITE["name"]},
-         "datePublished": datetime.date.today().isoformat()}
+         "datePublished": datetime.date.today().isoformat(),
+         "dateModified": datetime.date.today().isoformat()}
     ])
     crumb = [(cat['name'], pre+'category/'+cat['slug']+'.html'), (a['t'], None)]
-    h = head(a["t"], a["s"], pre, f"articles/{a['slug']}.html", schema) + header_html(pre)
+    h = head(a["t"], meta_desc, pre, f"articles/{a['slug']}.html", schema,
+             og_image=f"assets/og/og_cat_{cat['slug']}.jpg",
+             favicon=f"assets/favicon/cat_{cat['slug']}.svg") + header_html(pre)
     h += '<div class="layout">'
     h += sidebar_html(pre, a["c"], a["slug"])
     h += f"""<main class="article">
@@ -389,8 +455,11 @@ def render_article(a):
     <h1>{e(a['t'])}</h1>
     <div class="meta-row">{pills}
       <button class="fav-toggle" data-slug="{a['slug']}" data-title="{e(a['t'])}">☆ 收藏</button>
+      <span class="read-meta">約 {words} 字 · 閱讀約 {mins} 分鐘</span>
     </div>
+    {share_html(url, a['t'])}
     {body}
+    {prevnext_html(a)}
     <div class="version-box no-print">
       <strong>🕘 版本紀錄</strong>
       <ul><li>v1.0 · {datetime.date.today().isoformat()} · 初版建立</li></ul>
@@ -442,12 +511,16 @@ def render_category(c, per_page=24):
              "itemListElement": [{"@type": "ListItem", "position": i+1,
                  "url": SITE["url"] + f"/articles/{a['slug']}.html"} for i, a in enumerate(arts)]}}
         ])
-        h = head(f"{c['name']}（第 {pg+1}/{pages} 頁）" if pages > 1 else c["name"], c["desc"], pre,
-                 f"category/{c['slug']}.html" if pg == 0 else f"category/{c['slug']}-p{pg+1}.html", schema) + header_html(pre)
+        cat_desc = (f"{c['name']}分類共收錄 {len(arts)} 篇沉香知識：{c['desc']}"
+                    f"由 Oudzoo 世界沉香百科系統整理，附主題標籤與相關文章。")
+        h = head(f"{c['name']}（第 {pg+1}/{pages} 頁）" if pages > 1 else c["name"], cat_desc, pre,
+                 f"category/{c['slug']}.html" if pg == 0 else f"category/{c['slug']}-p{pg+1}.html", schema,
+                 og_image=f"assets/og/og_cat_{c['slug']}.jpg",
+                 favicon=f"assets/favicon/cat_{c['slug']}.svg") + header_html(pre)
         h += '<div class="layout">' + sidebar_html(pre, c["id"])
         h += f"""<main class="page-card">
         {breadcrumb(pre, [(c['name'], None)])}
-        <h1>{cat_icon(c["id"])} {e(c['name'])}</h1>
+        <h1>{e(c['name'])}</h1>
         <p class="lead">{e(c['desc'])}</p>
         <div class="card-grid">{cards}</div>
         {pagi}
@@ -467,7 +540,9 @@ def render_category_index():
         f'<div class="c-title">{e(c["name"])}</div><div class="c-sum">{e(c["desc"])}</div>'
         f'</div></a>' for c in C.CATEGORIES)
     schema = breadcrumb_schema(pre, [("分類總覽", None)], None)
-    h = head("分類總覽", "世界沉香最齊全最詳細的分類樹", pre, "category/index.html", schema) + header_html(pre)
+    h = head("分類總覽", "沉香 11 大分類總覽：基礎、植物樹種、結香形成、產區品系、品級品質、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育與歷史文化，共 141 篇條目。",
+             pre, "category/index.html", schema,
+             og_image="assets/og/og_category.jpg", favicon="assets/favicon/category.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
       <main class="page-card">{breadcrumb(pre,[("分類總覽",None)])}
       <h1>全部分類</h1>
@@ -477,6 +552,47 @@ def render_category_index():
     with open(os.path.join(CATEGORY_OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(h)
 
+def render_blog():
+    """blog/index.html：BLOG 專欄。以分類分節列出全站文章，SEO 友善（純靜態、無需 JS）。"""
+    pre = "../"
+    chips = [f'<a class="blog-chip" href="#all">全部 {len(articles)} 篇</a>']
+    secs = []
+    for i, c in enumerate(C.CATEGORIES):
+        arts = sorted(by_cat[c["id"]], key=lambda a: a["t"])
+        chips.append(f'<a class="blog-chip" href="#cat-{c["slug"]}">{e(c["name"])} {len(arts)}</a>')
+        cards = "".join(
+            f'<a class="blog-card" href="{pre}articles/{a["slug"]}.html">'
+            f'<span class="b-cat">{e(a["catName"])} · {e(a["grp"])}</span>'
+            f'<span class="b-title">{e(a["t"])}</span>'
+            f'<span class="b-sum">{e(a["s"][:86])}…</span>'
+            f'<span class="b-meta"><span>{article_word_count(a):,} 字</span>'
+            f'<span>約 {reading_minutes(a)} 分鐘</span>'
+            f'<span>{len(a.get("secs") or [])} 章節</span></span></a>'
+            for a in arts)
+        secs.append(f"""<section class="blog-sec" id="cat-{c["slug"]}">
+      <div class="blog-sec-head"><h2><span class="b-no">CH.{str(i+1).zfill(2)}</span>{e(c["name"])}</h2>
+        <a class="b-more" href="{pre}category/{c["slug"]}.html">分類頁 ›</a></div>
+      <p class="blog-sec-desc">{e(c["desc"])}</p>
+      <div class="blog-grid">{cards}</div></section>""")
+    schema = breadcrumb_schema(pre, [("BLOG 專欄", None)], None)
+    h = head("BLOG 專欄",
+             f"Oudzoo 世界沉香百科 BLOG 專欄：{len(articles)} 篇完整章節，涵蓋沉香基礎、植物樹種、結香形成、產區品系、品級品質、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育與歷史文化。",
+             pre, "blog/", schema,
+             og_image="assets/og/og_articles.jpg", favicon="assets/favicon/articles.svg") + header_html(pre)
+    h += f"""<div class="layout" style="grid-template-columns:1fr">
+      <main class="page-card blog-page">{breadcrumb(pre,[("BLOG 專欄",None)])}
+      <h1>BLOG 專欄</h1>
+      <p class="lead">沉香不是一款商品，而是一整套從樹、菌、土、時間到火候的知識。這裡依分類整理全站 {len(articles)} 篇完整章節，
+      每篇都有目錄、段落與可查證的產區與術語說明，適合從第一篇順著讀，也適合帶著問題直接跳進去。</p>
+      <div class="blog-chips" id="all">{''.join(chips)}</div>
+      {''.join(secs)}
+      <p style="margin-top:30px"><a class="btn" href="{pre}articles/index.html">A–Z 全部條目</a>
+         &nbsp;<a class="btn ghost" href="{pre}category/index.html">分類總覽</a>
+         &nbsp;<a class="btn ghost" href="{pre}search.html">進階搜尋</a></p></main></div>"""
+    h += site_footer(pre) + fab_html(pre) + scripts(pre)
+    with open(os.path.join(BLOG_OUT, "index.html"), "w", encoding="utf-8") as f:
+        f.write(h)
+
 def render_articles_index():
     """articles/index.html：全站條目 A–Z 總覽。"""
     pre = "../"
@@ -484,7 +600,9 @@ def render_articles_index():
         f'<a class="az-item" href="{pre}articles/{a["slug"]}.html"><span class="az-t">{e(a["t"])}</span>'
         f'<span class="az-c">{e(a["catName"])} · {e(a["grp"])}</span></a>' for a in sorted(articles, key=lambda x: x["t"]))
     schema = breadcrumb_schema(pre, [("全部條目", None)], None)
-    h = head("全部條目", "全站沉香知識條目一覽", pre, "articles/index.html", schema) + header_html(pre)
+    h = head("全部條目", "世界沉香百科全部條目 A–Z 一覽，共 141 篇：依首字排序、標示分類與子主題，可快速跳轉沉香基礎、樹種、產區、品級、香品與辨偽等內容。",
+             pre, "articles/index.html", schema,
+             og_image="assets/og/og_articles.jpg", favicon="assets/favicon/articles.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
       <main class="page-card">{breadcrumb(pre,[("全部條目",None)])}
       <h1>📚 全部條目</h1>
@@ -509,44 +627,73 @@ def render_index():
     center = f'<g class="node"><circle cx="{cx:.0f}" cy="{cy:.0f}" r="50" fill="#6b4a24"/><text x="{cx:.0f}" y="{cy+4:.0f}" text-anchor="middle" fill="#fff">沉香</text></g>'
     graph = f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="知識圖譜">{links}{center}{dots}</svg>'
     cat_cards = "".join(
-        f'<a class="card cat-card" href="category/{c["slug"]}.html">'
+        f'<a class="card cat-card" href="category/{c["slug"]}.html" data-reveal data-delay="{i % 3}">'
         f'<div class="cat-img"><img src="{cat_img(c)}" alt="{e(c["name"])}" loading="lazy"></div>'
         f'<div class="c-body"><div class="c-kicker">分類 CH.{e(str(C.CATEGORIES.index(c)+1).zfill(2))}</div>'
         f'<div class="c-title">{e(c["name"])}</div></div></a>'
-        for c in C.CATEGORIES)
-    latest = sorted(articles, key=lambda a: a["slug"])[-9:]
+        for i, c in enumerate(C.CATEGORIES))
+    latest = sorted(articles, key=lambda a: a["slug"])[-6:]
     latest_html = "".join(
-        f'<a class="card" href="articles/{a["slug"]}.html"><div class="c-cat">{e(a["catName"])}</div>'
-        f'<div class="c-title">{e(a["t"])}</div><div class="c-sum">{e(a["s"][:50])}…</div></a>' for a in reversed(latest))
+        f'<a class="lg-card" href="articles/{a["slug"]}.html" data-reveal data-delay="{i % 3}">'
+        f'<div class="c-cat">{e(a["catName"])}</div>'
+        f'<div class="c-title">{e(a["t"])}</div><div class="c-sum">{e(a["s"][:72])}…</div>'
+        f'<span class="car-more">閱讀全文 →</span></a>' for i, a in enumerate(reversed(latest)))
+    tag_cnt = Counter(t for a in articles for t in a["tags"])
+    rot_words = [{"q": t} for t, _ in tag_cnt.most_common(8)]
+    rot_json = json.dumps(rot_words, ensure_ascii=False).replace("'", "&#39;")
+    rot_first = rot_words[0]["q"] if rot_words else "沉香"
+    from urllib.parse import quote as _q
     schema = [{"@type": "WebSite", "name": SITE["name"], "url": SITE["url"],
                "potentialAction": {"@type": "SearchAction",
                  "target": SITE["url"] + "/search.html?q={search_term_string}",
                  "query-input": "required name=search_term_string"}},
               {"@type": "Organization", "name": SITE["name"], "url": SITE["url"]}]
-    h = head("首頁", SITE["desc"], pre, "", schema) + header_html(pre)
-    h += f"""<div class="layout" style="grid-template-columns:1fr;">
-    <main>
-      <section class="hero">
-        <div class="hero-bg" style="background-image:url('assets/img/hero.webp')"></div>
-        <div class="hero-shade"></div>
-        <div class="hero-inner">
-          <div class="hero-kicker">{SITE['short']} · 世界最齊全最詳細的分類</div>
-          <h1>{SITE['name']}</h1>
-          <p class="lead">從樹脂到香韻——本站以「世界最齊全最詳細的分類」為目標，系統整理沉香基礎、植物樹種、結香形成、
+    h = head("首頁", SITE["desc"], pre, "", schema,
+             og_image="assets/og/og_home.jpg", favicon="assets/favicon/home.svg") + header_html(pre)
+    extra_head = (f'<link rel="preload" as="image" href="assets/img/hero-full-20261220.webp" fetchpriority="high">'
+                  f'<link rel="stylesheet" href="assets/css/home.css?v={VER}">')
+    h = h.replace('</head>', extra_head + '</head>')
+    h += f"""<section class="hero-full" aria-label="{e(SITE['name'])}">
+      <div class="hero-full-bg" style="background-image:url('assets/img/hero-full-20261220.webp')"></div>
+      <div class="hero-full-shade"></div>
+      <div class="smoke" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="hero-full-inner">
+        <div class="hero-kicker">{SITE['short']} · 世界最齊全最詳細的分類</div>
+        <h1>{SITE['name']}</h1>
+        <p class="lead">從樹脂到香韻——本站以「世界最齊全最詳細的分類」為目標，系統整理沉香基礎、植物樹種、結香形成、
         產區品系、品級品質、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育與歷史文化。</p>
-        </div>
-      </section>
-      <h2>沉香知識百科</h2>
+        <div class="hero-rotator"><span class="dot-live" aria-hidden="true"></span>
+          <span class="rot-label">此刻最多人查</span>
+          <a id="rotWord" href="search.html?q={_q(rot_first)}" data-words='{rot_json}'>{e(rot_first)}</a></div>
+        <div class="hero-actions"><a class="btn" href="#latest">閱讀最新文章</a>
+          <a class="btn ghost" href="category/index.html">全部分類</a>
+          <a class="btn ghost" href="search.html">進階搜尋</a></div>
+      </div>
+    </section>
+    <div class="layout layout--home">
+    {sidebar_html(pre)}
+    <main>
+      <h2 id="cats" data-reveal>沉香知識百科</h2>
       <div class="cat-grid">{cat_cards}</div>
+      <div class="sec-head home-latest-head">
+        <h2 id="latest">最新文章</h2>
+        <a class="latest-more" href="articles/index.html">看全部文章 →</a>
+      </div>
+      <div class="latest-grid">{latest_html}</div>
+      <section class="daily" id="dailyBox" data-reveal>
+        <div class="d-kicker">今日一香 · 隨機推薦</div>
+        <h3 id="dailyTitle">在世界沉香百科裡，隨機挑一篇開始讀</h3>
+        <p id="dailySum">按「換一篇」會從全站文章隨機抽一篇；每一篇都是完整章節，不是摘要。</p>
+        <div class="d-actions"><a class="btn" id="dailyLink" href="articles/index.html">看全部文章 →</a>
+          <button class="btn ghost" id="dailyShuffle" type="button">換一篇</button></div>
+      </section>
       {knowledge_table()}
-      <h2>最新條目</h2>
-      <div class="card-grid">{latest_html}</div>
       <p style="margin-top:24px"><a class="btn" href="search.html">進階搜尋／多面向篩選</a>
          &nbsp;<a class="btn ghost" href="az.html">A–Z 索引</a>
          &nbsp;<a class="btn ghost" href="favorites.html">我的收藏</a>
          &nbsp;<a class="btn ghost" href="category/index.html">全部分類</a></p>
     </main></div>"""
-    h += site_footer(pre) + fab_html(pre) + scripts(pre)
+    h += site_footer(pre) + fab_html(pre) + f'<script src="assets/js/home.js?v={VER}" defer></script>' + scripts(pre)
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(h)
 
@@ -560,7 +707,9 @@ def render_az():
         body += f'<div class="az-letter">{e(k)}</div>'
         body += "".join(f'<a href="articles/{a["slug"]}.html">{e(a["t"])} <small style="color:var(--text-soft)">（{e(a["catName"])}）</small></a>' for a in sorted(groups[k], key=lambda x:x["t"]))
     schema = breadcrumb_schema(pre, [("A–Z 索引", None)], None)
-    h = head("A–Z 索引", "全部沉香條目依首字排列", pre, "az.html", schema) + header_html(pre)
+    h = head("A–Z 索引", "世界沉香百科條目 A–Z 索引：141 篇條目依首字排序並標示分類與子主題，適合已知關鍵詞、想快速跳轉特定沉香條目時使用。",
+             pre, "az.html", schema,
+             og_image="assets/og/og_az.jpg", favicon="assets/favicon/az.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
       <main class="page-card">{breadcrumb(pre,[("A–Z 索引",None)])}
       <h1>🔤 條目索引</h1><div class="az-index">{body}</div></main></div>"""
@@ -574,7 +723,9 @@ def render_tags():
     cloud = "".join(f'<a class="pill tag" href="{pre}search.html?q={e(t)}">{e(t)} ({n})</a>'
                     for t, n in cnt.most_common())
     schema = breadcrumb_schema(pre, [("標籤", None)], None)
-    h = head("標籤總覽", "依標籤瀏覽跨分類沉香條目", pre, "tags/index.html", schema) + header_html(pre)
+    h = head("標籤總覽", "以標籤跨分類瀏覽沉香條目：奇楠、沉水、惠安系、星洲系、產區、辨偽、香道等 30 多組熱門主題一次串起，適合依興趣主題延伸閱讀。",
+             pre, "tags/index.html", schema,
+             og_image="assets/og/og_tags.jpg", favicon="assets/favicon/tags.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
       <main class="page-card">{breadcrumb(pre,[("標籤",None)])}
       <h1>🏷️ 標籤系統</h1><div class="tag-cloud">{cloud}</div></main></div>"""
@@ -584,13 +735,15 @@ def render_tags():
 
 def render_search():
     pre = ""
-    cat_opts = "".join(f'<label><input type="checkbox" data-cat value="{c["id"]}"> {c["icon"]} {e(c["name"])}</label>' for c in C.CATEGORIES)
+    cat_opts = "".join(f'<label><input type="checkbox" data-cat value="{c["id"]}"> {e(c["name"])}</label>' for c in C.CATEGORIES)
     grp_set = []
     for a in articles:
         if a["grp"] not in grp_set: grp_set.append(a["grp"])
     grp_opts = "".join(f'<label><input type="checkbox" data-grp value="{e(g)}"> {e(g)}</label>' for g in grp_set)
     schema = breadcrumb_schema(pre, [("搜尋", None)], None)
-    h = head("進階搜尋", "關鍵字＋分類＋子主題多面向篩選沉香", pre, "search.html", schema) + header_html(pre)
+    h = head("進階搜尋", "沉香知識進階搜尋：關鍵字可加空白同時比對多組詞，並可依 11 大分類與子主題交叉篩選，快速找到產區、品級、香品或辨偽相關條目。",
+             pre, "search.html", schema,
+             og_image="assets/og/og_search.jpg", favicon="assets/favicon/search.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
       <main class="page-card">{breadcrumb(pre,[("搜尋",None)])}
       <h1>🔍 進階搜尋</h1>
@@ -610,7 +763,9 @@ def render_search():
 def render_favorites():
     pre = ""
     schema = breadcrumb_schema(pre, [("我的收藏", None)], None)
-    h = head("我的收藏清單", "儲存在本機的沉香收藏清單", pre, "favorites.html", schema) + header_html(pre)
+    h = head("我的收藏清單", "收藏想讀的沉香條目，清單只儲存在此瀏覽器本機、不需登入也不上傳伺服器；想比較的條目先收藏，之後再回來細讀，可隨時取消或一次清空。",
+             pre, "favorites.html", schema,
+             og_image="assets/og/og_favorites.jpg", favicon="assets/favicon/favorites.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
       <main class="page-card">{breadcrumb(pre,[("我的收藏",None)])}
       <h1>⭐ 我的收藏清單</h1>
@@ -625,12 +780,14 @@ def render_favorites():
 def render_sitemap():
     urls = [SITE["url"] + "/", SITE["url"] + "/az.html", SITE["url"] + "/search.html",
             SITE["url"] + "/favorites.html", SITE["url"] + "/tags/index.html",
-            SITE["url"] + "/category/index.html", SITE["url"] + "/articles/index.html"]
+            SITE["url"] + "/category/index.html", SITE["url"] + "/articles/index.html",
+            SITE["url"] + "/blog/"]
     for c in C.CATEGORIES:
         urls.append(SITE["url"] + f"/category/{c['slug']}.html")
     for a in articles:
         urls.append(SITE["url"] + f"/articles/{a['slug']}.html")
-    body = "".join(f"  <url><loc>{u}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>\n" for u in urls)
+    today = datetime.date.today().isoformat()
+    body = "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n" for u in urls)
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {body}</urlset>
@@ -671,7 +828,8 @@ def collect_urls():
     """與 render_sitemap() 相同的 URL 清單，供 SEO 推送使用。"""
     urls = [SITE["url"] + "/", SITE["url"] + "/az.html", SITE["url"] + "/search.html",
             SITE["url"] + "/favorites.html", SITE["url"] + "/tags/index.html",
-            SITE["url"] + "/category/index.html", SITE["url"] + "/articles/index.html"]
+            SITE["url"] + "/category/index.html", SITE["url"] + "/articles/index.html",
+            SITE["url"] + "/blog/"]
     for c in C.CATEGORIES:
         urls.append(SITE["url"] + f"/category/{c['slug']}.html")
     for a in articles:
@@ -683,7 +841,7 @@ def main():
     render_favicon()
     render_index(); render_az(); render_tags(); render_search(); render_favorites()
     render_sitemap(); render_robots()
-    render_category_index(); render_articles_index()
+    render_category_index(); render_articles_index(); render_blog()
     for c in C.CATEGORIES: render_category(c)
     for a in articles: render_article(a)
     # SEO 主動推送：IndexNow（Bing/Yandex/Naver/Seznam）＋ 百度主動推送
@@ -692,7 +850,7 @@ def main():
         maybe_push(collect_urls(), ROOT)
     except Exception as ex:
         print(f"[SEO推送] 略過（不影響建置）：{ex}")
-    print(f"完成：{len(articles)} 條目頁 + {len(C.CATEGORIES)} 分類頁(含分頁) + 分類/條目索引 + 首頁/A-Z/標籤/搜尋/收藏/地圖")
+    print(f"完成：{len(articles)} 條目頁 + {len(C.CATEGORIES)} 分類頁(含分頁) + 分類/條目索引 + BLOG + 首頁/A-Z/標籤/搜尋/收藏/地圖")
 
 if __name__ == "__main__":
     main()
