@@ -84,7 +84,7 @@ def knowledge_table(pre=""):
             f'{drop}{head}<div class="k-body" id="k-rows">{rows}</div></div>')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "20261221B"  # 資源版本：改 CSS/JS 後務必升版，避免瀏覽器吃到舊檔
+VER = "20261221C"  # 資源版本：改 CSS/JS 後務必升版，避免瀏覽器吃到舊檔
 ARTICLES_OUT = os.path.join(ROOT, "articles")
 CATEGORY_OUT = os.path.join(ROOT, "category")
 TAGS_OUT = os.path.join(ROOT, "tags")
@@ -510,14 +510,14 @@ def stock_figure(a, pre="../"):
     if not c:
         return ""
     lic = c["license"]
-    artist = (c["artist"] or "Wikimedia Commons").strip() or "Wikimedia Commons"
-    if len(artist) > 60:
-        artist = artist[:58] + "…"
+    artist = clean_artist(c.get("artist") or "") or "Wikimedia Commons 貢獻者"
+    if len(artist) > 46:
+        artist = artist[:44] + "…"
     return (f'<figure class="stock-fig"><img src="{pre}{c["file"].lstrip("/")}" alt="{e(c["caption"])}" loading="lazy" '
             f'width="1400" height="933">'
             f'<figcaption>{e(c["caption"])}<span class="credit">圖／{e(artist)}，'
             f'<a href="{c["source"]}" target="_blank" rel="noopener nofollow">{e(lic)}</a>，'
-            f'經 Wikimedia Commons</span></figcaption></figure>')
+            f'經 Wikimedia Commons（本站僅裁切與縮放，未另加改作）</span></figcaption></figure>')
 
 def render_article(a):
     pre = "../"
@@ -897,15 +897,19 @@ def render_favorites():
         f.write(h)
 
 def clean_artist(s):
-    """清理 Commons extmetadata 的 artist 欄：去重、去 HTML 標籤與網址。"""
-    s = re.sub(r"<[^>]+>", " ", s or "")
+    """清理 Commons extmetadata 的 artist 欄：取連結顯示名、去 HTML、entity、網址與重複字串。"""
+    s = s or ""
+    s = re.sub(r"<a[^>]*>(.*?)</a>", lambda m: m.group(1), s, flags=re.S | re.I)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = html.unescape(s)
     s = re.sub(r"https?://\S+", " ", s)
-    s = s.strip()
-    # "Unknown authorUnknown author" 這類重複字串
+    s = re.sub(r"//commons\.wikimedia\.org\S*", " ", s)
+    s = re.sub(r"^\s*(vi|en|zh|ja|ko|fr|de):", "", s.strip())
+    s = re.sub(r"\s{2,}", " ", s).strip(" ,;·-")
     n = len(s)
     if n > 6 and n % 2 == 0 and s[: n // 2] == s[n // 2:]:
         s = s[: n // 2]
-    return re.sub(r"\s{2,}", " ", s).strip(" ,;")
+    return s
 
 
 def render_credits():
@@ -935,13 +939,29 @@ def render_credits():
         f"<td>{e(clean_artist(art))}</td><td>{e(lic)}</td><td>{e(cap)}</td></tr>"
         for _f, cap, title, art, lic, src in rows)
     schema = breadcrumb_schema(pre, [("圖片授權", None)], None)
+    lic_cnt = {}
+    for _f, _cap, _t, _a, _l, _s in rows:
+        k = "CC0" if (_l or "").startswith("CC0") else ("公眾領域" if "Public" in (_l or "") else "CC BY／CC BY-SA")
+        lic_cnt[k] = lic_cnt.get(k, 0) + 1
+    stat = "、".join(f"{k} {v} 張" for k, v in sorted(lic_cnt.items(), key=lambda kv: -kv[1]))
     h = head("圖片授權與來源", "本站使用的照片來源、作者與授權標示，全部取自 Wikimedia Commons 的可商用授權（CC0、公眾領域、CC BY、CC BY-SA）。", pre, "credits.html", schema) + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
       <main class="page-card">{breadcrumb(pre,[("圖片授權",None)])}
       <h1>圖片授權與來源</h1>
       <p class="lead">本站照片全部取自 Wikimedia Commons，僅採用可商用的授權：CC0、公眾領域（Public domain）、CC BY 與 CC BY-SA。文章配圖依各篇主題逐張挑選（樹種、產區現地、博物館標本、拍賣、香道器具、加工與市場），每張圖均標示原始檔名、作者、授權與本站用途；分類卡圖經過等比裁切，依原授權釋出。若你也想使用這些照片，請依下表回到原始頁面確認授權條款。</p>
+      <div class="card" style="padding:16px 18px;margin:18px 0 6px;background:var(--sub);border:1px solid var(--line);border-radius:12px">
+        <p style="margin:0 0 8px"><b>授權與再利用須知</b>（本站目前共 {len(rows)} 張：{e(stat)}）</p>
+        <ul style="margin:0;padding-left:20px;font-size:.9rem;line-height:1.85">
+          <li><b>CC0／公眾領域</b>：可自由商業使用，無須標示；本站仍主動列出作者與來源。</li>
+          <li><b>CC BY</b>：可商業使用與改作，須標示作者、授權名稱與連結，並註明是否修改。</li>
+          <li><b>CC BY-SA</b>：同上，且改作後的作品須以相同授權釋出（姓名標示－相同方式分享）。</li>
+          <li><b>本站的處理</b>：僅做等比裁切、縮放與轉檔（WebP），未加濾鏡、未合成、未加文字；此屬輕度修改，已於本頁與各文章圖說註明。</li>
+          <li><b>本站產生的版本</b>：經裁切／縮放的圖片若原授權為 CC BY-SA，該版本同樣以原授權（CC BY-SA 3.0 或 4.0）提供，任何人可依相同條款再利用。</li>
+          <li><b>排除項目</b>：本站不使用 NC（禁商業）或 ND（禁改作）授權的圖片。</li>
+        </ul>
+      </div>
       <table style="width:100%;border-collapse:collapse;font-size:.9rem">
-        <thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">原始檔案</th>
+        <thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">原始檔案頁面</th>
         <th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">作者</th>
         <th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">授權</th>
         <th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">本站用途</th></tr></thead>
