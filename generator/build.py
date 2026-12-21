@@ -7,6 +7,7 @@ sitemap.xml、robots.txt。代表文章為全文，其餘為「建置中」骨�
 import os, json, html, math, datetime, re
 from collections import Counter, defaultdict
 import content_data as C
+import titles_new as T
 
 # 站點設定（部署時改成正式網域）
 SITE = {
@@ -84,7 +85,7 @@ def knowledge_table(pre=""):
             f'{drop}{head}<div class="k-body" id="k-rows">{rows}</div></div>')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "20261221C"  # 資源版本：改 CSS/JS 後務必升版，避免瀏覽器吃到舊檔
+VER = "20261221D"  # 資源版本：改 CSS/JS 後務必升版，避免瀏覽器吃到舊檔
 ARTICLES_OUT = os.path.join(ROOT, "articles")
 CATEGORY_OUT = os.path.join(ROOT, "category")
 TAGS_OUT = os.path.join(ROOT, "tags")
@@ -101,6 +102,25 @@ for a in C.A:
     a["catName"] = cat_by_id[a["c"]]["name"]
     a["catSlug"] = cat_by_id[a["c"]]["slug"]
     a["grp"] = C.GROUPS.get(a["g"], a["g"])
+    ov = T.TITLES.get(a["slug"])
+    if ov:
+        if ov.get("h1"):
+            a["t"] = ov["h1"]
+        if ov.get("h2") and a.get("secs"):
+            secs = []
+            used = {}
+            for s in a["secs"]:
+                s = dict(s)
+                nh = ov["h2"].get(s.get("sid"))
+                if isinstance(nh, (list, tuple)):
+                    k = used.get(s["sid"], 0)
+                    if k < len(nh):
+                        s["h"] = nh[k]
+                    used[s["sid"]] = k + 1
+                elif nh:
+                    s["h"] = nh
+                secs.append(s)
+            a["secs"] = secs
     articles.append(a)
 by_slug = {a["slug"]: a for a in articles}
 by_cat = defaultdict(list)
@@ -373,7 +393,7 @@ def article_sections(a):
     if secs_data:
         secs = []
         if a.get("s", "—") != "—":
-            secs.append(("overview", "概述", f"<p class='lead'>{e(a['s'])}</p>"))
+            secs.append(("overview", "", f"<p class='lead'>{e(a['s'])}</p>"))
         for i, sec in enumerate(secs_data):
             sid = "".join(ch for ch in (sec.get("sid") or f"sec{i+1}") if ch.isalnum() or ch in "-_") or f"sec{i+1}"
             title = sec.get("h") or ""
@@ -387,7 +407,7 @@ def article_sections(a):
             secs.append((sid, title, "".join(html_parts)))
         return secs
     if a.get("wip"):
-        return [("overview", "概述", f"<p class='lead'>{e(a['s'])}</p>"),
+        return [("overview", "", f"<p class='lead'>{e(a['s'])}</p>"),
                 ("building", "本條目建置中", (
                     "<p>此條目已納入本站「世界最齊全最詳細」分類樹，詳細內容正在撰寫中，"
                     "將陸續補齊產區特徵、香韻、品香建議、功效保存等章節。</p>"
@@ -395,14 +415,14 @@ def article_sections(a):
                     "<li>標籤：" + "、".join(e(t) for t in a["tags"]) + "</li>"
                     "<li>對應分類：" + e(a["catName"]) + " · " + e(a["grp"]) + "</li></ul>"))]
     secs = []
-    if a["s"] != "—": secs.append(("overview", "概述", f"<p class='lead'>{e(a['s'])}</p>"))
+    if a["s"] != "—": secs.append(("overview", "", f"<p class='lead'>{e(a['s'])}</p>"))
     if a.get("origin") and a["origin"] != "—": secs.append(("origin", "產區／來源", f"<p>{e(a['origin'])}</p>"))
     if a.get("taste") and a["taste"] != "—": secs.append(("taste", "香韻特徵", f"<p>{e(a['taste'])}</p>"))
     if a.get("brew") and a["brew"] != "—": secs.append(("brew", "品香建議", f"<p>{e(a['brew'])}</p>"))
     if a.get("health") and a["health"] != "—": secs.append(("health", "功效與保存", f"<p>{e(a['health'])}</p>"))
     if a.get("form") and a["form"] != "—": secs.append(("form", "香品形式", f"<p>{e(a['form'])}</p>"))
     if not secs:
-        secs.append(("overview", "概述", f"<p class='lead'>{e(a['s'])}</p>"))
+        secs.append(("overview", "", f"<p class='lead'>{e(a['s'])}</p>"))
     return secs
 
 # ===== 授權圖片（Wikimedia Commons：CC0 / CC BY / CC BY-SA）=====
@@ -539,8 +559,8 @@ def render_article(a):
         _fig = stock_figure(a, pre)
         if _fig:
             secs[0] = (secs[0][0], secs[0][1], secs[0][2] + _fig)
-    toc = "".join(f'<li><a href="#{sid}">{e(title)}</a></li>' for sid, title, _ in secs)
-    body = "".join(f'<section id="{sid}"><h2>{e(title)}</h2>{content}</section>' for sid, title, content in secs)
+    toc = "".join(f'<li><a href="#{sid}">{e(title)}</a></li>' for sid, title, _ in secs if title)
+    body = "".join(f'<section id="{sid}">' + (f'<h2>{e(title)}</h2>' if title else "") + f'{content}</section>' for sid, title, content in secs)
     pills = f'<span class="pill grp">{e(a["grp"])}</span>'
     pills += "".join(f'<a class="pill tag" href="{pre}search.html?q={e(t)}">#{e(t)}</a>' for t in a["tags"])
     if a.get("wip"):
@@ -552,14 +572,40 @@ def render_article(a):
     url = SITE["url"] + f"/articles/{a['slug']}.html"
     words = article_word_count(a)
     mins = reading_minutes(a)
-    # meta description：摘要過短時補上章節重點，避免各頁描述過於單薄
+    # meta description：摘要過短時，用正文第一段自然句子補足（不拼章節標題，避免套版感）
+    def _clip(txt, limit):
+        """在句末（次之為逗號）處收尾，避免描述斷在半句話。"""
+        if len(txt) <= limit:
+            return txt if txt[-1:] in "。！？" else txt.rstrip("，、；：") + "。"
+        cut = txt[:limit]
+        epos = max(cut.rfind(x) for x in "。！？")
+        if epos > 20:
+            return cut[:epos + 1]
+        cpos = max(cut.rfind(x) for x in "，、；")
+        if cpos > 20:
+            return cut[:cpos] + "。"
+        return cut.rstrip("，、；：") + "。"
+
     meta_desc = a["s"].strip()
     if len(meta_desc) < 78:
-        extra = [t for _, t, _ in secs[1:4] if t]
+        fill = ""
+        for _, _t, _h in secs[1:]:
+            for pp in re.findall(r"<p[^>]*>(.*?)</p>", _h, re.S):
+                pp = re.sub(r"<[^>]+>", "", pp).strip()
+                if len(pp) >= 24:
+                    fill = pp
+                    break
+            if fill:
+                break
         meta_desc = meta_desc.rstrip("。.") + "。"
-        if extra:
-            meta_desc += "本文整理" + "、".join(extra) + "等重點，"
-        meta_desc += "由 Oudzoo 世界沉香百科彙整，附相關文章與主題標籤。"
+        room = 168 - len(meta_desc)
+        if fill and room > 24:
+            meta_desc += _clip(fill, room)
+        if len(meta_desc) < 78:
+            meta_desc += "Oudzoo 世界沉香百科整理產區、等級、品香與市場的實用知識。"
+    meta_desc = re.sub(r"[ \t\r\n]+", " ", meta_desc).strip()
+    if len(meta_desc) > 156:
+        meta_desc = _clip(meta_desc, 156)
     schema = breadcrumb_schema(pre, [(cat['name'], f"category/{cat['slug']}.html"), (a['t'], None)], [
         {"@type": "Article",
          "headline": a["t"], "description": a["s"],
@@ -586,7 +632,6 @@ def render_article(a):
     <h1>{e(a['t'])}</h1>
     <div class="meta-row">{pills}
       <button class="fav-toggle" data-slug="{a['slug']}" data-title="{e(a['t'])}">☆ 收藏</button>
-      <span class="read-meta">約 {words} 字 · 閱讀約 {mins} 分鐘</span>
     </div>
     {share_html(url, a['t'])}
     {body}
@@ -688,20 +733,18 @@ def render_category_index():
 def render_blog():
     """blog/index.html：BLOG 專欄。以分類分節列出全站文章，SEO 友善（純靜態、無需 JS）。"""
     pre = "../"
-    chips = [f'<a class="blog-chip" href="#all">全部 {len(articles)} 篇</a>']
+    chips = [f'<a class="blog-chip" href="#all">全部條目</a>']
     secs = []
     for i, c in enumerate(C.CATEGORIES):
         arts = sorted(by_cat[c["id"]], key=lambda a: a["t"])
-        chips.append(f'<a class="blog-chip" href="#cat-{c["slug"]}">{e(c["name"])} {len(arts)}</a>')
+        chips.append(f'<a class="blog-chip" href="#cat-{c["slug"]}">{e(c["name"])}</a>')
         cards = "".join(
             f'<a class="blog-card" href="{pre}articles/{a["slug"]}.html">'
             + art_thumb(a, pre)
             + f'<span class="b-cat">{e(a["catName"])} · {e(a["grp"])}</span>'
-            f'<span class="b-title">{e(a["t"])}</span>'
-            f'<span class="b-sum">{e(a["s"][:86])}…</span>'
-            f'<span class="b-meta"><span>{article_word_count(a):,} 字</span>'
-            f'<span>約 {reading_minutes(a)} 分鐘</span>'
-            f'<span>{len(a.get("secs") or [])} 章節</span></span></a>'
+            + f'<span class="b-title">{e(a["t"])}</span>'
+            + f'<span class="b-sum">{e(a["s"][:86])}…</span>'
+            + f'<span class="b-more">閱讀全文 →</span></a>'
             for a in arts)
         secs.append(f"""<section class="blog-sec" id="cat-{c["slug"]}">
       <div class="blog-sec-head"><h2><span class="b-no">CH.{str(i+1).zfill(2)}</span>{e(c["name"])}</h2>
@@ -710,13 +753,13 @@ def render_blog():
       <div class="blog-grid">{cards}</div></section>""")
     schema = breadcrumb_schema(pre, [("BLOG 專欄", None)], None)
     h = head("BLOG 專欄",
-             f"Oudzoo 世界沉香百科 BLOG 專欄：{len(articles)} 篇完整章節，涵蓋沉香基礎、植物樹種、結香形成、產區品系、品級品質、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育與歷史文化。",
+             f"Oudzoo 世界沉香百科 BLOG 專欄：依序整理沉香基礎、植物樹種、結香形成、產區品系、品級品質、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育與歷史文化，每一篇都是可查證的完整說明。",
              pre, "blog/", schema,
              og_image="assets/og/og_articles.jpg", favicon="assets/favicon/articles.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
       <main class="page-card blog-page">{breadcrumb(pre,[("BLOG 專欄",None)])}
       <h1>BLOG 專欄</h1>
-      <p class="lead">沉香不是一款商品，而是一整套從樹、菌、土、時間到火候的知識。這裡依分類整理全站 {len(articles)} 篇完整章節，
+      <p class="lead">沉香不是一款商品，而是一整套從樹、菌、土、時間到火候的知識。這裡依分類整理全站條目，
       每篇都有目錄、段落與可查證的產區與術語說明，適合從第一篇順著讀，也適合帶著問題直接跳進去。</p>
       <div class="blog-chips" id="all">{''.join(chips)}</div>
       {''.join(secs)}

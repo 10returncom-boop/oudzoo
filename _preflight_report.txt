@@ -1,7 +1,7 @@
 ================================================================
 Oudzoo 上線前檢查報告
 ================================================================
-頁面總數：164（含 404 / 首頁 / 分類 / 條目 / BLOG）
+頁面總數：165（含 404 / 首頁 / 分類 / 條目 / BLOG）
 sitemap URL：160
 
 [1] 損壞的內部連結：0
@@ -14,12 +14,12 @@ sitemap URL：160
 [8] 標題重複：0 組
 [9] H1 數量異常（≠1）：1
     shop/index.html h1=12
-[10] 描述長度：最短 58 / 最長 135
+[10] 描述長度：最短 58 / 最長 152
 
-[11] 外部網域：miaoda.feishu.cn(322)、oudzoo.com(163)、line.me(162)、social-plugins.line.me(141)、www.facebook.com(141)、twitter.com(141)、331.today(1)
+[11] 外部網域：miaoda.feishu.cn(324)、commons.wikimedia.org(225)、oudzoo.com(164)、line.me(163)、social-plugins.line.me(141)、www.facebook.com(141)、twitter.com(141)、331.today(1)
 [13] 大小寫不符（部署後會 404）：0
 [14] 孤島頁（無入口）：3 404.html、admin/index.html、shop/index.html
 [15] 短描述（<70字元）：404.html(61)、admin/index.html(58)、articles/index.html(69)、az.html(61)、favorites.html(64)、search.html(63)、shop/index.html(63)、tags/index.html(63)
 
-[12] 內容狀態：條目 141 篇 / 建置中 0 / 無章節 0 / 未達1500字 136
-    未達 1500 字前 20 名：agarwood-zen(249)、oil-judge(267)、curing(280)、burn-test(283)、royal-agarwood(283)、medicine-sink(287)、agarwood-literature(289)、appraiser(292)、smell-identify(293)、storage(293)、incense-civilization(296)、tea-incense(297)、look-grain(299)、water-test(299)、pressed-oil(299)、beginner-guide(299)、agarwood-paste(300)、home-incense(300)、song-incense(302)、agarwood-slice(305)
+[12] 內容狀態：條目 141 篇 / 建置中 0 / 無章節 0 / 未達1500字 135
+    未達 1500 字前 20 名：hainan-agarwood(649)、agarwood-zen(651)、ripe-resin(666)、two-systems(668)、modern-use(670)、royal-agarwood(671)、insect-hole(692)、artificial-resin(693)、vietnam-agarwood(698)、soil-sink(699)、agarwood-tcm(701)、agarwood-cultivation(701)、live-resin(704)、agarwood-literature(704)、aquilaria-filaria(712)、indonesia-agarwood(717)、silk-road(722)、malaysia-east(733)、ilian-papua(734)、aquilaria-hirta(742)
