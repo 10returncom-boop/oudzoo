@@ -708,7 +708,9 @@ def render_category(c, per_page=24):
         for a in page_arts:
             buckets.setdefault(a["g"], []).append(a)
         blocks = []
-        for gid in grp_order + [g for g in buckets if g not in grp_order]:
+        ordered = [g for g in grp_order + [x for x in buckets if x not in grp_order] if buckets.get(g)]
+        # 只有 1 篇的組排到最後，避免右側大片留白（維持原本相對順序）
+        for gid in [g for g in ordered if len(buckets[g]) > 1] + [g for g in ordered if len(buckets[g]) == 1]:
             group_arts = buckets.get(gid) or []
             if not group_arts:
                 continue
