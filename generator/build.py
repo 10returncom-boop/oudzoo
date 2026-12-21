@@ -11,13 +11,14 @@ import titles_new as T
 
 # 站點設定（部署時改成正式網域）
 SITE = {
-    "name": "世界沉香百科",
-    "brand": "Oudzoo 神秘的味道",
-    "full": "Oudzoo 神秘的味道：世界沉香百科",
-    "short": "沉香百科",
+    "name": "世界沉香知識百科",
+    "brand": "Oudzoo",
+    "full": "Oudzoo 世界沉香知識百科",
+    "tagline": "世界最貴的木頭",
+    "short": "沉香知識百科",
     "logo": "🪵",
     "url": "https://oudzoo.com",
-    "desc": "Oudzoo 神秘的味道——世界沉香最齊全最詳細的分類百科：沉香基礎、植物樹種、結香形成、產區品系（惠安系／星洲系）、品級品質（奇楠／沉水）、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育與歷史文化。",
+    "desc": "Oudzoo 世界沉香知識百科——世界最貴的木頭，也是最複雜的香味。全站以「世界最齊全最詳細的分類」為目標：沉香基礎、植物樹種、結香形成、產區品系（惠安系／星洲系）、品級品質（奇楠／沉水）、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育、歷史文化與時事趨勢。",
     "kw": "沉香, 沉香百科, 沉香是什麼, 沉香分類, 奇楠, 惠安系, 星洲系, 沉香產區, 沉香樹種, 沉香結香, 沉香真假鑑別, 沉香品香, 沉香等級, 沉香保存, 沉香文化",
     "themeKey": "oudzoo-agar-theme",
     "favKey": "oudzoo-agar-favs",
@@ -25,8 +26,17 @@ SITE = {
 }
 
 # 分類→圖片資產（產生器自動對應 cat_<slug>.webp）
+CAT_IMG = {
+    "overview": "category-agarwood-basics", "botany": "category-agarwood-tree-species",
+    "formation": "category-agarwood-resin-formation", "origin": "category-agarwood-origin-regions",
+    "quality": "category-agarwood-grade-quality", "form": "category-agarwood-product-forms",
+    "way": "category-agarwood-incense-ceremony", "appraisal": "category-agarwood-appraisal-fake",
+    "industry": "category-agarwood-market-trade", "law": "category-agarwood-cites-law",
+    "culture": "category-agarwood-history-culture", "news": "category-agarwood-news-trend",
+}
+
 def cat_img(c):
-    return f"assets/img/cat_{c['slug']}.webp"
+    return "assets/img/%s.webp" % CAT_IMG.get(c["slug"], "category-agarwood-basics")
 
 BRAND_SVG = """<svg viewBox="0 0 48 48" class="brand-mark" role="img" aria-label="沉香標誌" aria-hidden="true">
   <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.3"/>
@@ -202,9 +212,9 @@ def related(a, n=4):
 def e(s): return html.escape(str(s))
 
 def head(title, desc, pre, path, schema=None, og_image=None, favicon=None):
-    page_title = SITE["full"] if title == "首頁" else f"{title}｜{SITE['full']}"
+    page_title = (SITE["full"] + " ｜" + SITE["tagline"]) if title == "首頁" else f"{title}｜{SITE['full']}"
     canon = SITE["url"] + "/" + path.lstrip("/")
-    og_path = og_image or "assets/img/hero.webp"
+    og_path = og_image or "assets/img/hero-agarwood-forest.webp"
     og_img = og_path if og_path.startswith("http") else SITE["url"] + "/" + og_path.lstrip("/")
     icon = favicon or "assets/favicon.svg"
     # AEO/GEO：統一補 WebPage + speakable 結構資料
@@ -295,7 +305,7 @@ def header_html(pre):
     return f"""
 <header class="site-header">
   <button class="hamburger" aria-label="選單"><span></span><span></span><span></span></button>
-  <a class="brand" href="{pre}index.html">{BRAND_SVG}<span class="brand-text"><span class="brand-name">{e(SITE['brand'])}</span><span class="brand-sub">世界沉香百科 · AGARWOOD</span></span></a>
+  <a class="brand" href="{pre}index.html">{BRAND_SVG}<span class="brand-text"><span class="brand-name">{e(SITE['brand'])}</span><span class="brand-sub">世界沉香知識百科 · AGARWOOD</span></span></a>
   <nav class="main-nav" aria-label="主選單">{''.join(items)}</nav>
   <div class="header-tools">
     <div class="search-box">
@@ -434,74 +444,74 @@ except Exception:
     _CREDITS = {}
 
 _STOCK_BY_SLUG = {
-    "what-is-agarwood": "kyara", "agarwood-not-wood": "resin",
-    "agarwood-vs-sandalwood": "chips-tray", "agarwood-name": "tree-print",
-    "resin-formation": "trunk-split", "injury-resin": "crassna",
-    "fungus-resin": "trunk-cut", "resin-time": "resin",
-    "why-precious": "kyara", "agarwood-status": "museum-tj",
-    "thymelaeaceae": "leaves", "aquilaria-genus": "leaves-plate",
-    "gyrinops-genus": "malaccensis", "aquilaria-malaccensis": "malaccensis",
-    "aquilaria-crassna": "crassna", "aquilaria-sinensis": "sinensis",
-    "aquilaria-filaria": "leaves-plate", "aquilaria-hirta": "id-forest",
-    "aquilaria-beccariana": "fruits", "agarwood-species": "fruits",
-    "tree-habitat": "woods-visit", "endangered-tree": "sapling",
-    "live-resin": "trunk-cut", "ripe-resin": "resin", "fallen-tree": "trunk-split",
-    "water-sink": "thin-slice2", "soil-sink": "trunk-split", "sand-sink": "museum-lot",
-    "resin-kinds": "id-stand", "insect-hole": "trunk-cut", "artificial-resin": "forest-visit",
-    "hui-an-system": "vn-wood", "star-island-system": "my-shop", "two-systems": "my-box",
-    "vietnam-agarwood": "vn-wood", "nha-trang": "vn-lot-a",
-    "fusen-red-soil": "museum-lot", "hue-agarwood": "vn-lot-b",
-    "quang-binh": "nhatrang-tower", "khang-hoa": "vn-museum",
-    "hainan-agarwood": "sinensis", "guangdong-agarwood": "sinensis-plate",
-    "yunnan-agarwood": "leaves-plate", "taiwan-agarwood": "sinensis-plate",
-    "cambodia-agarwood": "crassna", "laos-agarwood": "crassna",
-    "myanmar-agarwood": "malaccensis", "thailand-agarwood": "th-chiangmai",
-    "indonesia-agarwood": "id-forest", "kalimantan": "id-stand",
-    "daraq-agarwood": "auction-lot", "manilau": "chips-tray", "aceh": "id-forest",
-    "ilian-papua": "woods-visit", "malaysia-east": "my-board-a", "malaysia-west": "my-board-b",
-    "brunei": "bn-sign", "india-agarwood": "in-sanchi", "bangladesh-agarwood": "in-kerala",
-    "qi-nan-overview": "kyara", "white-qi-nan": "museum-lot", "green-qi-nan": "grade-board",
-    "purple-qi-nan": "carving", "yellow-qi-nan": "thin-slice", "black-qi-nan": "museum-specimen",
-    "sinking-grade": "thin-slice", "nine-parts-sink": "carving", "floating-grade": "chips-tray",
-    "oil-content": "museum-specimen", "oil-line": "thin-slice2",
-    "raw-wood": "chips-tray", "bead-material": "auction-lot", "fragments": "chips-tray",
-    "agarwood-beads": "beads-mala", "buddha-beads": "beads-workshop",
-    "agarwood-powder": "powder", "incense-stick": "incense-pot",
-    "coil-cone": "incense-mud", "incense-pill": "kodo-tray",
-    "incense-seal": "kodo-set", "incense-brand": "maki-a",
-    "carving-agarwood": "carving", "agarwood-slice": "thin-slice",
-    "agarwood-oil": "distill", "agarwood-paste": "oil-bottle",
-    "appreciation-ways": "kodo-set", "indirect-heating": "kodo-tray",
-    "electric-heating": "kodo-ritual", "direct-burn": "flame", "smell-raw": "chips-tray",
-    "incense-seat": "kodo-seat", "kodo-ritual": "kodo-seat",
-    "song-incense": "kodo-scroll", "japan-kodo": "maki-b",
-    "religious-incense": "rope-incense", "incense-health": "powder",
-    "home-incense": "incense-pot", "tea-incense": "leaves",
-    "how-to-identify": "grade-board", "look-grain": "thin-slice2",
-    "smell-identify": "auction-lot", "water-test": "soak", "burn-test": "flame",
-    "oil-judge": "kyara", "grade-identify": "grade-board",
-    "fake-agarwood": "thin-slice", "pressed-oil": "thin-slice2", "medicine-sink": "museum-specimen",
-    "origin-fake": "auction-lot", "agarwood-price": "auction-lot",
-    "auction-market": "auction-hk", "collection-investment": "carving",
-    "buy-guide": "my-box", "certificate": "grade-board", "beginner-guide": "vn-wood",
-    "storage": "my-box", "curing": "museum-specimen", "appraiser": "auction-hk",
-    "cites-conservation": "forest-visit", "endangered": "sapling", "sustainable": "woods-visit",
-    "trade-regulation": "my-box", "export-rule": "vn-wood",
-    "agarwood-history": "tree-print", "silk-road": "hk-shop", "royal-agarwood": "maki-c",
-    "agarwood-tcm": "museum-specimen", "agarwood-literature": "tree-print",
-    "agarwood-zen": "kodo-seat", "modern-use": "oil-bottle",
-    "incense-civilization": "kodo-scroll", "middle-east-oud": "middle-east",
-    "oud-perfume": "distill", "agarwood-tea": "leaves",
-    "incense-sachet": "kodo-paper", "agarwood-pillow": "powder",
-    "agarwood-cultivation": "woods-visit", "gcms-analysis": "distill",
-    "grading-standards": "grade-board", "bead-size-count": "beads-mala",
-    "trade-contract": "auction-hk",
+    "what-is-agarwood": "agarwood-kyara-resin-macro", "agarwood-not-wood": "agarwood-infected-resin-crosssection",
+    "agarwood-vs-sandalwood": "agarwood-chips-wooden-tray", "agarwood-name": "agarwood-ancient-woodcut-illustration",
+    "resin-formation": "agarwood-trunk-split-resin-band", "injury-resin": "agarwood-crassna-trunk-wound",
+    "fungus-resin": "agarwood-trunk-cross-section-resin", "resin-time": "agarwood-infected-resin-crosssection",
+    "why-precious": "agarwood-kyara-resin-macro", "agarwood-status": "agarwood-tianjin-museum-entrance",
+    "thymelaeaceae": "agarwood-leaf-closeup-veins", "aquilaria-genus": "agarwood-leaf-specimen-plate",
+    "gyrinops-genus": "agarwood-malaccensis-tree-leaves", "aquilaria-malaccensis": "agarwood-malaccensis-tree-leaves",
+    "aquilaria-crassna": "agarwood-crassna-trunk-wound", "aquilaria-sinensis": "agarwood-sinensis-whole-tree",
+    "aquilaria-filaria": "agarwood-leaf-specimen-plate", "aquilaria-hirta": "agarwood-indonesia-forest-search",
+    "aquilaria-beccariana": "agarwood-tree-fruit-pod", "agarwood-species": "agarwood-tree-fruit-pod",
+    "tree-habitat": "agarwood-plantation-guided-tour", "endangered-tree": "agarwood-seedling-planting",
+    "live-resin": "agarwood-trunk-cross-section-resin", "ripe-resin": "agarwood-infected-resin-crosssection", "fallen-tree": "agarwood-trunk-split-resin-band",
+    "water-sink": "agarwood-slice-resin-lines", "soil-sink": "agarwood-trunk-split-resin-band", "sand-sink": "agarwood-museum-specimen-labels",
+    "resin-kinds": "agarwood-indonesia-andaman-display", "insect-hole": "agarwood-trunk-cross-section-resin", "artificial-resin": "agarwood-plantation-researcher-check",
+    "hui-an-system": "agarwood-vietnam-wood-lot", "star-island-system": "agarwood-malaysia-shop-signboard", "two-systems": "agarwood-malaysia-chip-display-box",
+    "vietnam-agarwood": "agarwood-vietnam-wood-lot", "nha-trang": "agarwood-vietnam-display-lot",
+    "fusen-red-soil": "agarwood-museum-specimen-labels", "hue-agarwood": "agarwood-vietnam-resin-cross-section",
+    "quang-binh": "agarwood-nhatrang-tower-landmark", "khang-hoa": "agarwood-vietnam-khanhhoa-museum",
+    "hainan-agarwood": "agarwood-sinensis-whole-tree", "guangdong-agarwood": "agarwood-hongkong-sinensis-sign",
+    "yunnan-agarwood": "agarwood-leaf-specimen-plate", "taiwan-agarwood": "agarwood-hongkong-sinensis-sign",
+    "cambodia-agarwood": "agarwood-crassna-trunk-wound", "laos-agarwood": "agarwood-crassna-trunk-wound",
+    "myanmar-agarwood": "agarwood-malaccensis-tree-leaves", "thailand-agarwood": "agarwood-thailand-chiangmai-tree",
+    "indonesia-agarwood": "agarwood-indonesia-forest-search", "kalimantan": "agarwood-indonesia-andaman-display",
+    "daraq-agarwood": "agarwood-auction-preview-lot", "manilau": "agarwood-chips-wooden-tray", "aceh": "agarwood-indonesia-forest-search",
+    "ilian-papua": "agarwood-plantation-guided-tour", "malaysia-east": "agarwood-malaysia-matang-signboard", "malaysia-west": "agarwood-malaysia-plantation-signboard",
+    "brunei": "agarwood-brunei-arboretum-sign", "india-agarwood": "agarwood-india-assam-sanchi-tree", "bangladesh-agarwood": "agarwood-india-munnar-plant",
+    "qi-nan-overview": "agarwood-kyara-resin-macro", "white-qi-nan": "agarwood-museum-specimen-labels", "green-qi-nan": "agarwood-grading-display-board",
+    "purple-qi-nan": "agarwood-carved-ornament", "yellow-qi-nan": "agarwood-pressed-slice-sheet", "black-qi-nan": "agarwood-museum-wood-specimen",
+    "sinking-grade": "agarwood-pressed-slice-sheet", "nine-parts-sink": "agarwood-carved-ornament", "floating-grade": "agarwood-chips-wooden-tray",
+    "oil-content": "agarwood-museum-wood-specimen", "oil-line": "agarwood-slice-resin-lines",
+    "raw-wood": "agarwood-chips-wooden-tray", "bead-material": "agarwood-auction-preview-lot", "fragments": "agarwood-chips-wooden-tray",
+    "agarwood-beads": "agarwood-beads-mala-necklace", "buddha-beads": "agarwood-bead-workshop-1918",
+    "agarwood-powder": "agarwood-powder-stall-closeup", "incense-stick": "agarwood-incense-stick-holder",
+    "coil-cone": "agarwood-excavated-incense-mud", "incense-pill": "agarwood-kodo-incense-balls-tray",
+    "incense-seal": "agarwood-kodo-tool-set", "incense-brand": "agarwood-makie-incense-box",
+    "carving-agarwood": "agarwood-carved-ornament", "agarwood-slice": "agarwood-pressed-slice-sheet",
+    "agarwood-oil": "agarwood-oil-distillation-craft", "agarwood-paste": "agarwood-essential-oil-bottle",
+    "appreciation-ways": "agarwood-kodo-tool-set", "indirect-heating": "agarwood-kodo-incense-balls-tray",
+    "electric-heating": "agarwood-kodo-censer-tatami", "direct-burn": "agarwood-direct-burning-flame", "smell-raw": "agarwood-chips-wooden-tray",
+    "incense-seat": "agarwood-kodo-seat-tools", "agarwood-kodo-censer-tatami": "agarwood-kodo-seat-tools",
+    "song-incense": "agarwood-kodo-painting-scroll", "japan-kodo": "agarwood-makie-box-pine-pattern",
+    "religious-incense": "agarwood-rope-incense-tibetan", "incense-health": "agarwood-powder-stall-closeup",
+    "home-incense": "agarwood-incense-stick-holder", "tea-incense": "agarwood-leaf-closeup-veins",
+    "how-to-identify": "agarwood-grading-display-board", "look-grain": "agarwood-slice-resin-lines",
+    "smell-identify": "agarwood-auction-preview-lot", "water-test": "agarwood-soak-water-test", "burn-test": "agarwood-direct-burning-flame",
+    "oil-judge": "agarwood-kyara-resin-macro", "grade-identify": "agarwood-grading-display-board",
+    "fake-agarwood": "agarwood-pressed-slice-sheet", "pressed-oil": "agarwood-slice-resin-lines", "medicine-sink": "agarwood-museum-wood-specimen",
+    "origin-fake": "agarwood-auction-preview-lot", "agarwood-price": "agarwood-auction-preview-lot",
+    "auction-market": "agarwood-hongkong-auction-preview", "collection-investment": "agarwood-carved-ornament",
+    "buy-guide": "agarwood-malaysia-chip-display-box", "certificate": "agarwood-grading-display-board", "beginner-guide": "agarwood-vietnam-wood-lot",
+    "storage": "agarwood-malaysia-chip-display-box", "curing": "agarwood-museum-wood-specimen", "appraiser": "agarwood-hongkong-auction-preview",
+    "cites-conservation": "agarwood-plantation-researcher-check", "endangered": "agarwood-seedling-planting", "sustainable": "agarwood-plantation-guided-tour",
+    "trade-regulation": "agarwood-malaysia-chip-display-box", "export-rule": "agarwood-vietnam-wood-lot",
+    "agarwood-history": "agarwood-ancient-woodcut-illustration", "silk-road": "agarwood-hongkong-sheungwan-shop", "royal-agarwood": "agarwood-makie-box-full-set",
+    "agarwood-tcm": "agarwood-museum-wood-specimen", "agarwood-literature": "agarwood-ancient-woodcut-illustration",
+    "agarwood-zen": "agarwood-kodo-seat-tools", "modern-use": "agarwood-essential-oil-bottle",
+    "incense-civilization": "agarwood-kodo-painting-scroll", "middle-east-oud": "agarwood-middleeast-incense-stall",
+    "oud-perfume": "agarwood-oil-distillation-craft", "agarwood-tea": "agarwood-leaf-closeup-veins",
+    "incense-sachet": "agarwood-kodo-folded-paper", "agarwood-pillow": "agarwood-powder-stall-closeup",
+    "agarwood-cultivation": "agarwood-plantation-guided-tour", "gcms-analysis": "agarwood-oil-distillation-craft",
+    "grading-standards": "agarwood-grading-display-board", "bead-size-count": "agarwood-beads-mala-necklace",
+    "trade-contract": "agarwood-hongkong-auction-preview",
     # 2026 時事衍生文章
-    "customs-seizures-2026": "beads-mala", "qinan-auction-2026": "auction-lot",
-    "hainan-plantation-2026": "woods-visit", "guangdong-cites-export-2026": "sinensis",
-    "india-agarwood-2026": "in-sanchi", "philippines-agarwood-2026": "sapling",
-    "malaysia-mycites-2026": "my-shop", "science-sinking-density-2026": "grade-board",
-    "fungal-induction-2026": "resin", "gcms-origin-2026": "powder",
+    "customs-seizures-2026": "agarwood-beads-mala-necklace", "qinan-auction-2026": "agarwood-auction-preview-lot",
+    "hainan-plantation-2026": "agarwood-plantation-guided-tour", "guangdong-cites-export-2026": "agarwood-sinensis-whole-tree",
+    "india-agarwood-2026": "agarwood-india-assam-sanchi-tree", "philippines-agarwood-2026": "agarwood-seedling-planting",
+    "malaysia-mycites-2026": "agarwood-malaysia-shop-signboard", "science-sinking-density-2026": "agarwood-grading-display-board",
+    "fungal-induction-2026": "agarwood-infected-resin-crosssection", "gcms-origin-2026": "agarwood-powder-stall-closeup",
 }
 
 try:
@@ -511,18 +521,18 @@ except Exception:
     _CRED2 = {}
 
 _STOCK_BY_GROUP = {
-    "base": "resin-infected", "resin": "resin-infected", "state": "resin-infected",
-    "bury": "kyara", "special": "resin-infected", "system": "wood-specimen",
-    "thymel": "tree-sinensis", "species": "tree-malaccensis", "habitat": "sapling",
-    "value": "kyara", "qinan": "kyara", "sinking": "kyara", "oil": "oil",
-    "raw": "wood-specimen", "beads": "wood-specimen", "keep": "wood-specimen",
-    "vietnam": "tree-crassna", "china": "tree-sinensis", "indochina": "tree-crassna",
-    "indonesia": "tree-malaccensis", "malaysia": "tree-malaccensis", "others": "tree-leaves",
-    "incense": "burn", "method": "burn", "kodo": "burn", "craft": "wood-specimen",
-    "apply": "burn", "fake": "resin-infected", "identify": "tree-leaves",
-    "buy": "wood-specimen", "market": "kyara", "industry": "wood-specimen",
-    "law": "tree-sinensis", "conserve": "sapling",
-    "history": "wood-specimen", "culture": "burn", "culture2": "burn",
+    "base": "agarwood-resin-infection-cut", "agarwood-infected-resin-crosssection": "agarwood-resin-infection-cut", "state": "agarwood-resin-infection-cut",
+    "bury": "agarwood-kyara-resin-macro", "special": "agarwood-resin-infection-cut", "system": "agarwood-wood-specimen-board",
+    "thymel": "agarwood-sinensis-tree-stand", "species": "agarwood-malaccensis-tree-stand", "habitat": "agarwood-seedling-planting",
+    "value": "agarwood-kyara-resin-macro", "qinan": "agarwood-kyara-resin-macro", "sinking": "agarwood-kyara-resin-macro", "agarwood-oil-extraction-closeup": "agarwood-oil-extraction-closeup",
+    "raw": "agarwood-wood-specimen-board", "beads": "agarwood-wood-specimen-board", "keep": "agarwood-wood-specimen-board",
+    "vietnam": "agarwood-crassna-tree-stand", "china": "agarwood-sinensis-tree-stand", "indochina": "agarwood-crassna-tree-stand",
+    "indonesia": "agarwood-malaccensis-tree-stand", "malaysia": "agarwood-malaccensis-tree-stand", "others": "agarwood-leaves-macro",
+    "incense": "agarwood-burning-flame-test", "method": "agarwood-burning-flame-test", "kodo": "agarwood-burning-flame-test", "craft": "agarwood-wood-specimen-board",
+    "apply": "agarwood-burning-flame-test", "fake": "agarwood-resin-infection-cut", "identify": "agarwood-leaves-macro",
+    "buy": "agarwood-wood-specimen-board", "market": "agarwood-kyara-resin-macro", "industry": "agarwood-wood-specimen-board",
+    "law": "agarwood-sinensis-tree-stand", "conserve": "agarwood-seedling-planting",
+    "history": "agarwood-wood-specimen-board", "culture": "agarwood-burning-flame-test", "culture2": "agarwood-burning-flame-test",
 }
 
 def art_credit(a):
@@ -620,7 +630,7 @@ def render_article(a):
          "articleSection": [cat["name"], a["grp"]],
          "keywords": ", ".join(a["tags"]),
          "wordCount": words,
-         "image": SITE["url"] + "/assets/img/hero.webp",
+         "image": SITE["url"] + "/assets/img/hero-agarwood-forest.webp",
          "author": {"@type": "Organization", "name": SITE["name"]},
          "publisher": {"@type": "Organization", "name": SITE["name"]},
          "datePublished": datetime.date.today().isoformat(),
@@ -628,7 +638,7 @@ def render_article(a):
     ])
     crumb = [(cat['name'], pre+'category/'+cat['slug']+'.html'), (a['t'], None)]
     h = head(a["t"], meta_desc, pre, f"articles/{a['slug']}.html", schema,
-             og_image=f"assets/og/og_cat_{cat['slug']}.jpg",
+             og_image=f"assets/og/og-agarwood-category-{cat['slug']}.jpg",
              favicon=f"assets/favicon/cat_{cat['slug']}.svg") + header_html(pre)
     h += '<div class="layout">'
     h += sidebar_html(pre, a["c"], a["slug"])
@@ -699,7 +709,7 @@ def render_category(c, per_page=24):
                     f"由 Oudzoo 世界沉香百科系統整理，附主題標籤與相關文章。")
         h = head(f"{c['name']}（第 {pg+1}/{pages} 頁）" if pages > 1 else c["name"], cat_desc, pre,
                  f"category/{c['slug']}.html" if pg == 0 else f"category/{c['slug']}-p{pg+1}.html", schema,
-                 og_image=f"assets/og/og_cat_{c['slug']}.jpg",
+                 og_image=f"assets/og/og-agarwood-category-{c['slug']}.jpg",
                  favicon=f"assets/favicon/cat_{c['slug']}.svg") + header_html(pre)
         h += '<div class="layout">' + sidebar_html(pre, c["id"])
         h += f"""<main class="page-card">
@@ -726,7 +736,7 @@ def render_category_index():
     schema = breadcrumb_schema(pre, [("分類總覽", None)], None)
     h = head("分類總覽", "沉香 11 大分類總覽：基礎、植物樹種、結香形成、產區品系、品級品質、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育與歷史文化，共 141 篇條目。",
              pre, "category/index.html", schema,
-             og_image="assets/og/og_category.jpg", favicon="assets/favicon/category.svg") + header_html(pre)
+             og_image="assets/og/og-agarwood-category.jpg", favicon="assets/favicon/category.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
       <main class="page-card">{breadcrumb(pre,[("分類總覽",None)])}
       <h1>全部分類</h1>
@@ -761,7 +771,7 @@ def render_blog():
     h = head("BLOG 專欄",
              f"Oudzoo 世界沉香百科 BLOG 專欄：依序整理沉香基礎、植物樹種、結香形成、產區品系、品級品質、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育與歷史文化，每一篇都是可查證的完整說明。",
              pre, "blog/", schema,
-             og_image="assets/og/og_articles.jpg", favicon="assets/favicon/articles.svg") + header_html(pre)
+             og_image="assets/og/og-agarwood-articles.jpg", favicon="assets/favicon/articles.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
       <main class="page-card blog-page">{breadcrumb(pre,[("BLOG 專欄",None)])}
       <h1>BLOG 專欄</h1>
@@ -785,7 +795,7 @@ def render_articles_index():
     schema = breadcrumb_schema(pre, [("全部條目", None)], None)
     h = head("全部條目", "世界沉香百科全部條目 A–Z 一覽，共 141 篇：依首字排序、標示分類與子主題，可快速跳轉沉香基礎、樹種、產區、品級、香品與辨偽等內容。",
              pre, "articles/index.html", schema,
-             og_image="assets/og/og_articles.jpg", favicon="assets/favicon/articles.svg") + header_html(pre)
+             og_image="assets/og/og-agarwood-articles.jpg", favicon="assets/favicon/articles.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
       <main class="page-card">{breadcrumb(pre,[("全部條目",None)])}
       <h1>📚 全部條目</h1>
@@ -837,12 +847,12 @@ def render_index():
                  "query-input": "required name=search_term_string"}},
               {"@type": "Organization", "name": SITE["name"], "url": SITE["url"]}]
     h = head("首頁", SITE["desc"], pre, "", schema,
-             og_image="assets/og/og_home.jpg", favicon="assets/favicon/home.svg") + header_html(pre)
-    extra_head = (f'<link rel="preload" as="image" href="assets/img/hero-full-20261220.webp" fetchpriority="high">'
+             og_image="assets/og/og-agarwood-home.jpg", favicon="assets/favicon/home.svg") + header_html(pre)
+    extra_head = (f'<link rel="preload" as="image" href="assets/img/hero-agarwood-tree-full.webp" fetchpriority="high">'
                   f'<link rel="stylesheet" href="assets/css/home.css?v={VER}">')
     h = h.replace('</head>', extra_head + '</head>')
     h += f"""<section class="hero-full" aria-label="{e(SITE['name'])}">
-      <div class="hero-full-bg" style="background-image:url('assets/img/hero-full-20261220.webp')"></div>
+      <div class="hero-full-bg" style="background-image:url('assets/img/hero-agarwood-tree-full.webp')"></div>
       <div class="hero-full-shade"></div>
       <div class="smoke" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="hero-full-inner">
@@ -898,7 +908,7 @@ def render_az():
     schema = breadcrumb_schema(pre, [("A–Z 索引", None)], None)
     h = head("A–Z 索引", f"世界沉香百科條目 A–Z 索引：{len(articles)} 篇條目依首字排序並標示分類與子主題，適合已知關鍵詞、想快速跳轉特定沉香條目時使用。",
              pre, "az.html", schema,
-             og_image="assets/og/og_az.jpg", favicon="assets/favicon/az.svg") + header_html(pre)
+             og_image="assets/og/og-agarwood-az.jpg", favicon="assets/favicon/az.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
       <main class="page-card">{breadcrumb(pre,[("A–Z 索引",None)])}
       <h1>🔤 條目索引</h1><div class="az-index">{body}</div></main></div>"""
@@ -914,7 +924,7 @@ def render_tags():
     schema = breadcrumb_schema(pre, [("標籤", None)], None)
     h = head("標籤總覽", "以標籤跨分類瀏覽沉香條目：奇楠、沉水、惠安系、星洲系、產區、辨偽、香道等 30 多組熱門主題一次串起，適合依興趣主題延伸閱讀。",
              pre, "tags/index.html", schema,
-             og_image="assets/og/og_tags.jpg", favicon="assets/favicon/tags.svg") + header_html(pre)
+             og_image="assets/og/og-agarwood-tags.jpg", favicon="assets/favicon/tags.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
       <main class="page-card">{breadcrumb(pre,[("標籤",None)])}
       <h1>🏷️ 標籤系統</h1><div class="tag-cloud">{cloud}</div></main></div>"""
@@ -932,7 +942,7 @@ def render_search():
     schema = breadcrumb_schema(pre, [("搜尋", None)], None)
     h = head("進階搜尋", "沉香知識進階搜尋：關鍵字可加空白同時比對多組詞，並可依 11 大分類與子主題交叉篩選，快速找到產區、品級、香品或辨偽相關條目。",
              pre, "search.html", schema,
-             og_image="assets/og/og_search.jpg", favicon="assets/favicon/search.svg") + header_html(pre)
+             og_image="assets/og/og-agarwood-search.jpg", favicon="assets/favicon/search.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
       <main class="page-card">{breadcrumb(pre,[("搜尋",None)])}
       <h1>🔍 進階搜尋</h1>
@@ -954,7 +964,7 @@ def render_favorites():
     schema = breadcrumb_schema(pre, [("我的收藏", None)], None)
     h = head("我的收藏清單", "收藏想讀的沉香條目，清單只儲存在此瀏覽器本機、不需登入也不上傳伺服器；想比較的條目先收藏，之後再回來細讀，可隨時取消或一次清空。",
              pre, "favorites.html", schema,
-             og_image="assets/og/og_favorites.jpg", favicon="assets/favicon/favorites.svg") + header_html(pre)
+             og_image="assets/og/og-agarwood-favorites.jpg", favicon="assets/favicon/favorites.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
       <main class="page-card">{breadcrumb(pre,[("我的收藏",None)])}
       <h1>⭐ 我的收藏清單</h1>

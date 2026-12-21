@@ -16,7 +16,7 @@ sitemap URL：171
     shop/index.html h1=12
 [10] 描述長度：最短 58 / 最長 152
 
-[11] 外部網域：miaoda.feishu.cn(346)、commons.wikimedia.org(236)、oudzoo.com(175)、line.me(174)、social-plugins.line.me(151)、www.facebook.com(151)、twitter.com(151)、331.today(1)
+[11] 外部網域：miaoda.feishu.cn(346)、commons.wikimedia.org(234)、oudzoo.com(175)、line.me(174)、social-plugins.line.me(151)、www.facebook.com(151)、twitter.com(151)、331.today(1)
 [13] 大小寫不符（部署後會 404）：0
 [14] 孤島頁（無入口）：3 404.html、admin/index.html、shop/index.html
 [15] 短描述（<70字元）：404.html(61)、admin/index.html(58)、articles/index.html(69)、az.html(61)、favorites.html(64)、search.html(63)、shop/index.html(63)、tags/index.html(63)
