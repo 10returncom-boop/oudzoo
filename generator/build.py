@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""build.py — 世界沉香知識百科 靜態站產生器（oudzoo.com 根目錄）。
+"""build.py — 沉香知識百科 靜態站產生器（oudzoo.com 根目錄）。
 改 content_data.py 後重跑：python build.py
 架構：三層 Dropdown MegaMenu、Sidebar Tree、右下 FAB、中間 Frame 版面、
 麵包屑(BreadcrumbList)、TOC、日夜主題、Tag、全站搜尋、收藏、JSON-LD/SEO、
@@ -11,16 +11,16 @@ import titles_new as T
 
 # 站點設定（部署時改成正式網域）
 SITE = {
-    "name": "世界沉香知識百科",
+    "name": "沉香知識百科",
     "brand": "Oudzoo",
-    "full": "Oudzoo 世界沉香知識百科",
+    "full": "Oudzoo 沉香知識百科",
     "tagline": "最貴的木頭",
     "slogan": "最神秘的味道",
-    "home_title": "Oudzoo 世界沉香知識百科｜最神秘的味道｜最貴的木頭",
+    "home_title": "Oudzoo 沉香知識百科｜最神秘的味道｜最貴的木頭",
     "short": "沉香知識百科",
     "logo": "🪵",
     "url": "https://oudzoo.com",
-    "desc": "Oudzoo 世界沉香知識百科｜最神秘的味道｜最貴的木頭。從樹脂到香韻，全站以「世界最齊全最詳細的分類」整理：沉香基礎、植物樹種、結香形成、產區品系（惠安系／星洲系）、品級品質（奇楠／沉水）、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育、歷史文化與時事趨勢。",
+    "desc": "Oudzoo 沉香知識百科｜最神秘的味道｜最貴的木頭。從樹脂到香韻，全站以「世界最齊全最詳細的分類」整理：沉香基礎、植物樹種、結香形成、產區品系（惠安系／星洲系）、品級品質（奇楠／沉水）、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育、歷史文化與時事趨勢。",
     "kw": "沉香, 沉香百科, 沉香是什麼, 沉香分類, 奇楠, 惠安系, 星洲系, 沉香產區, 沉香樹種, 沉香結香, 沉香真假鑑別, 沉香品香, 沉香等級, 沉香味道, 沉香香氣, 最貴的木頭, 最神秘的味道, 沉香保存, 沉香文化",
     "appName": "Oudzoo 沉香百科",
     "themeKey": "oudzoo-agar-theme",
@@ -312,7 +312,7 @@ def header_html(pre):
     return f"""
 <header class="site-header">
   <button class="hamburger" aria-label="選單"><span></span><span></span><span></span></button>
-  <a class="brand" href="{pre}index.html">{BRAND_SVG}<span class="brand-text"><span class="brand-name">{e(SITE['brand'])}</span><span class="brand-sub">世界沉香知識百科 · AGARWOOD</span></span></a>
+  <a class="brand" href="{pre}index.html">{BRAND_SVG}<span class="brand-text"><span class="brand-name">{e(SITE['brand'])}</span><span class="brand-sub">沉香知識百科 · AGARWOOD</span></span></a>
   <nav class="main-nav" aria-label="主選單">{''.join(items)}</nav>
   <div class="header-tools">
     <div class="search-box">
@@ -330,7 +330,7 @@ def header_html(pre):
 <nav class="drawer" aria-label="行動選單"><div class="drawer-inner"></div></nav>"""
 
 def sidebar_html(pre, active_cat=None, active_slug=None):
-    out = ['<aside class="sidebar"><h4>分類導覽</h4><ul class="tree">']
+    out = ['<aside class="sidebar"><h4>Oudzoo 分類導覽</h4><ul class="tree">']
     for c in C.CATEGORIES:
         open_cls = " open" if c["id"] == active_cat else ""
         sub = ""
@@ -395,7 +395,7 @@ FOOTER_TEXT = """<div class="foot-credit">規劃 ｜ 設計 ｜ 開發 ｜ 整�
     <span>10return.com@gmail.com</span></a>
 </div>
 <div class="foot-disc">免責聲明：本站內容僅供參考與資訊交流之用，不構成任何投資建議，亦不作為醫療、法律或專業判斷之依據。</div>
-<div class="foot-meta">世界沉香百科 · 資料驅動靜態站 · <a href="sitemap.xml">網站地圖</a></div>"""
+<div class="foot-meta">沉香知識百科 · 資料驅動靜態站 · <a href="sitemap.xml">網站地圖</a></div>"""
 
 def site_footer(pre="", extra=""):
     # 頁尾的 sitemap 連結需依頁面深度補相對路徑（子目錄頁曾誤指 sitemap.xml）
@@ -529,6 +529,17 @@ try:
 except Exception:
     _CRED2 = {}
 
+# ===== 2026-12 新圖庫：Wikimedia Commons 器物／文化 + iNaturalist 現地植株（皆為可商用授權）=====
+try:
+    _CRED3 = {c["key"]: c for c in
+              _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_credits.json"), encoding="utf-8"))}
+except Exception:
+    _CRED3 = {}
+# 新圖庫逐篇覆蓋既有對應，解掉「同一張圖被多篇文章共用」
+for _c3 in _CRED3.values():
+    if _c3.get("slug"):
+        _STOCK_BY_SLUG[_c3["slug"]] = _c3["key"]
+
 _STOCK_BY_GROUP = {
     "base": "agarwood-resin-infection-cut", "resin": "agarwood-resin-infection-cut", "state": "agarwood-resin-infection-cut",
     "bury": "agarwood-kyara-resin-macro", "special": "agarwood-resin-infection-cut", "system": "agarwood-wood-specimen-board",
@@ -549,8 +560,10 @@ _STOCK_BY_GROUP = {
 def art_credit(a):
     """回傳某篇文章對應的圖片授權資料（先查逐篇對應，再退回分類對應）。"""
     k2 = _STOCK_BY_SLUG.get(a.get("slug"))
-    if k2 and k2 in _CRED2:
-        return _CRED2[k2]
+    if k2:
+        for _d in (_CRED3, _CRED2, _CREDITS):
+            if k2 in _d:
+                return _d[k2]
     key = _STOCK_BY_GROUP.get(a.get("g"), "agarwood-wood-specimen-board")
     c = _CREDITS.get(key)
     if c:
@@ -575,11 +588,12 @@ def stock_figure(a, pre="../"):
     artist = clean_artist(c.get("artist") or "") or "Wikimedia Commons 貢獻者"
     if len(artist) > 46:
         artist = artist[:44] + "…"
+    src_name = "iNaturalist" if "inaturalist" in (c.get("source") or "") else "Wikimedia Commons"
     return (f'<figure class="stock-fig"><img src="{pre}{c["file"].lstrip("/")}" alt="{e(c["caption"])}" loading="lazy" '
             f'width="1400" height="933">'
             f'<figcaption>{e(c["caption"])}<span class="credit">圖／{e(artist)}，'
             f'<a href="{c["source"]}" target="_blank" rel="noopener nofollow">{e(lic)}</a>，'
-            f'經 Wikimedia Commons（本站僅裁切與縮放，未另加改作）</span></figcaption></figure>')
+            f'經 {src_name}（本站僅裁切與縮放，未另加改作）</span></figcaption></figure>')
 
 def render_article(a):
     pre = "../"
@@ -637,7 +651,7 @@ def render_article(a):
         if fill and room > 24:
             meta_desc += _clip(fill, room)
         if len(meta_desc) < 78:
-            meta_desc += "Oudzoo 世界沉香百科整理產區、等級、品香與市場的實用知識。"
+            meta_desc += "Oudzoo 沉香知識百科整理產區、等級、品香與市場的實用知識。"
     meta_desc = re.sub(r"[ \t\r\n]+", " ", meta_desc).strip()
     if len(meta_desc) > 156:
         meta_desc = _clip(meta_desc, 156)
@@ -745,7 +759,7 @@ def render_category(c, per_page=24):
                  "url": SITE["url"] + f"/articles/{a['slug']}.html"} for i, a in enumerate(arts)]}}
         ])
         cat_desc = (f"{c['name']}分類共收錄 {len(arts)} 篇沉香知識：{c['desc']}"
-                    f"由 Oudzoo 世界沉香百科系統整理，附主題標籤與相關文章。")
+                    f"由 Oudzoo 沉香知識百科系統整理，附主題標籤與相關文章。")
         h = head(f"{c['name']}（第 {pg+1}/{pages} 頁）" if pages > 1 else c["name"], cat_desc, pre,
                  f"category/{c['slug']}.html" if pg == 0 else f"category/{c['slug']}-p{pg+1}.html", schema,
                  og_image=f"assets/og/og-agarwood-category-{c['slug']}.jpg",
@@ -808,7 +822,7 @@ def render_blog():
       <div class="blog-grid">{cards}</div></section>""")
     schema = breadcrumb_schema(pre, [("BLOG 專欄", None)], None)
     h = head("BLOG 專欄",
-             f"Oudzoo 世界沉香百科 BLOG 專欄：依序整理沉香基礎、植物樹種、結香形成、產區品系、品級品質、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育與歷史文化，每一篇都是可查證的完整說明。",
+             f"Oudzoo 沉香知識百科 BLOG 專欄：依序整理沉香基礎、植物樹種、結香形成、產區品系、品級品質、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育與歷史文化，每一篇都是可查證的完整說明。",
              pre, "blog/", schema,
              og_image="assets/og/og-agarwood-articles.jpg", favicon="assets/favicon/articles.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
@@ -832,7 +846,7 @@ def render_articles_index():
         f'<a class="az-item" href="{pre}articles/{a["slug"]}.html"><span class="az-t">{e(a["t"])}</span>'
         f'<span class="az-c">{e(a["catName"])} · {e(a["grp"])}</span></a>' for a in sorted(articles, key=lambda x: x["t"]))
     schema = breadcrumb_schema(pre, [("全部條目", None)], None)
-    h = head("全部條目", "世界沉香百科全部條目 A–Z 一覽，共 141 篇：依首字排序、標示分類與子主題，可快速跳轉沉香基礎、樹種、產區、品級、香品與辨偽等內容。",
+    h = head("全部條目", "沉香知識百科全部條目 A–Z 一覽，共 141 篇：依首字排序、標示分類與子主題，可快速跳轉沉香基礎、樹種、產區、品級、香品與辨偽等內容。",
              pre, "articles/index.html", schema,
              og_image="assets/og/og-agarwood-articles.jpg", favicon="assets/favicon/articles.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
@@ -899,8 +913,8 @@ def render_index():
       <div class="hero-full-shade"></div>
       <div class="smoke" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="hero-full-inner">
-        <div class="hero-kicker">{SITE['short']} · 世界最齊全最詳細的分類</div>
-        <h1>{SITE['name']}</h1>
+        <div class="hero-kicker">世界最齊全最詳細的沉香分類</div>
+        <h1>Oudzoo 沉香知識百科</h1>
         <p class="lead">從樹脂到香韻——本站以「世界最齊全最詳細的分類」為目標，系統整理沉香基礎、植物樹種、結香形成、
         產區品系、品級品質、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育、歷史文化與時事趨勢。</p>
         <div class="hero-rotator"><span class="dot-live" aria-hidden="true"></span>
@@ -914,17 +928,17 @@ def render_index():
     <div class="layout layout--home">
     {sidebar_html(pre)}
     <main>
-      <h2 id="cats" data-reveal>沉香知識百科</h2>
-      <div class="cat-grid">{cat_cards}</div>
-      <p class="fig-note">分類卡照片取自 Wikimedia Commons（CC0／公眾領域／CC BY／CC BY-SA），作者與授權詳見 <a href="credits.html">圖片授權與來源</a>。</p>
       <div class="sec-head home-latest-head">
-        <h2 id="latest">最新文章</h2>
+        <h2 id="latest">Oudzoo 最新文章</h2>
         <a class="latest-more" href="articles/index.html">看全部文章 →</a>
       </div>
       <div class="latest-grid">{latest_html}</div>
+      <h2 id="cats" data-reveal>{len(C.CATEGORIES)} 大分類總覽</h2>
+      <div class="cat-grid">{cat_cards}</div>
+      <p class="fig-note">分類卡照片取自 Wikimedia Commons（CC0／公眾領域／CC BY／CC BY-SA），作者與授權詳見 <a href="credits.html">圖片授權與來源</a>。</p>
       <section class="daily" id="dailyBox" data-reveal>
         <div class="d-kicker">今日一香 · 隨機推薦</div>
-        <h3 id="dailyTitle">在世界沉香百科裡，隨機挑一篇開始讀</h3>
+        <h3 id="dailyTitle">在沉香知識百科裡，隨機挑一篇開始讀</h3>
         <p id="dailySum">按「換一篇」會從全站文章隨機抽一篇；每一篇都是完整章節，不是摘要。</p>
         <div class="d-actions"><a class="btn" id="dailyLink" href="articles/index.html">看全部文章 →</a>
           <button class="btn ghost" id="dailyShuffle" type="button">換一篇</button></div>
@@ -949,7 +963,7 @@ def render_az():
         items = "".join(f'<a href="articles/{a["slug"]}.html">{e(a["t"])} <small style="color:var(--text-soft)">（{e(a["catName"])}）</small></a>' for a in sorted(groups[k], key=lambda x:x["t"]))
         body += f'<section class="az-group"><div class="az-letter">{e(k)}</div>{items}</section>'
     schema = breadcrumb_schema(pre, [("A–Z 索引", None)], None)
-    h = head("A–Z 索引", f"世界沉香百科條目 A–Z 索引：{len(articles)} 篇條目依首字排序並標示分類與子主題，適合已知關鍵詞、想快速跳轉特定沉香條目時使用。",
+    h = head("A–Z 索引", f"沉香知識百科條目 A–Z 索引：{len(articles)} 篇條目依首字排序並標示分類與子主題，適合已知關鍵詞、想快速跳轉特定沉香條目時使用。",
              pre, "az.html", schema,
              og_image="assets/og/og-agarwood-az.jpg", favicon="assets/favicon/az.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
@@ -1050,10 +1064,16 @@ def render_credits():
         figs = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stock2_credits.json"), encoding="utf-8"))
     except Exception:
         figs = []
+    try:
+        gen = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_credits.json"), encoding="utf-8"))
+    except Exception:
+        gen = []
     rows = []
     for c in cats:
         rows.append((c.get("file", ""), c.get("caption", ""), c.get("title", ""), c.get("artist", ""), c.get("license", ""), c.get("source", "")))
     for c in figs:
+        rows.append((c.get("file", ""), c.get("caption", ""), c.get("title", ""), c.get("artist", ""), c.get("license", ""), c.get("source", "")))
+    for c in gen:
         rows.append((c.get("file", ""), c.get("caption", ""), c.get("title", ""), c.get("artist", ""), c.get("license", ""), c.get("source", "")))
     for c in stocks:
         rows.append((c.get("file", ""), c.get("caption", ""), c.get("title", ""), c.get("artist", ""), c.get("license", ""), c.get("source", "")))
@@ -1071,7 +1091,7 @@ def render_credits():
     h += f"""<div class="layout" style="grid-template-columns:1fr">
       <main class="page-card">{breadcrumb(pre,[("圖片授權",None)])}
       <h1>圖片授權與來源</h1>
-      <p class="lead">本站照片全部取自 Wikimedia Commons，僅採用可商用的授權：CC0、公眾領域（Public domain）、CC BY 與 CC BY-SA。文章配圖依各篇主題逐張挑選（樹種、產區現地、博物館標本、拍賣、香道器具、加工與市場），每張圖均標示原始檔名、作者、授權與本站用途；分類卡圖經過等比裁切，依原授權釋出。若你也想使用這些照片，請依下表回到原始頁面確認授權條款。</p>
+      <p class="lead">本站照片取自 Wikimedia Commons 與 iNaturalist，僅採用可商用的授權：CC0、公眾領域（Public domain）、CC BY 與 CC BY-SA。文章配圖依各篇主題逐張挑選（樹種、產區現地、博物館標本、拍賣、香道器具、加工與市場），每張圖均標示原始檔名、作者、授權與本站用途；分類卡圖經過等比裁切，依原授權釋出。若你也想使用這些照片，請依下表回到原始頁面確認授權條款。</p>
       <div class="card" style="padding:16px 18px;margin:18px 0 6px;background:var(--sub);border:1px solid var(--line);border-radius:12px">
         <p style="margin:0 0 8px"><b>授權與再利用須知</b>（本站目前共 {len(rows)} 張：{e(stat)}）</p>
         <ul style="margin:0;padding-left:20px;font-size:.9rem;line-height:1.85">
@@ -1090,7 +1110,7 @@ def render_credits():
         <th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">本站用途</th></tr></thead>
         <tbody>{trs}</tbody>
       </table>
-      <p style="margin-top:18px;font-size:.85rem;color:var(--text-soft)">本站文字内容為 Oudzoo 世界沉香百科整理，圖片權利歸原作者；如有標示錯誤，請來信更正。</p>
+      <p style="margin-top:18px;font-size:.85rem;color:var(--text-soft)">本站文字内容為 Oudzoo 沉香知識百科整理，圖片權利歸原作者；如有標示錯誤，請來信更正。</p>
       </main></div>"""
     h += site_footer(pre) + fab_html(pre) + scripts(pre)
     with open(os.path.join(ROOT, "credits.html"), "w", encoding="utf-8") as f:

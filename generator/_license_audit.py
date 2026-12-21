@@ -17,7 +17,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "articles", "*.html"))):
     cap = m.group(1)
     has_artist = "圖／" in cap and len(re.sub(r"<[^>]+>", "", cap)) > 8
     has_lic = bool(re.search(r"(CC0|CC BY|Public domain)", cap))
-    has_link = "commons.wikimedia.org" in cap
+    has_link = ("commons.wikimedia.org" in cap) or ("inaturalist.org" in cap)
     if has_artist and has_lic and has_link:
         ok += 1
     else:

@@ -91,7 +91,7 @@
     document.addEventListener("copy", function (e) {
       const sel = window.getSelection && window.getSelection().toString();
       if (sel && !e.target.closest("textarea,input")) {
-        e.clipboardData.setData("text/plain", sel + "\n\n—— 摘自 世界沉香知識百科");
+        e.clipboardData.setData("text/plain", sel + "\n\n—— 摘自 沉香知識百科");
         e.preventDefault();
       }
     });

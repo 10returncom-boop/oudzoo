@@ -113,7 +113,7 @@ def make_og(fname, kicker, title, desc, base, color="#c9a35f"):
     fb = font(SANS, 24, "Medium")
     d.text((112, 70), "OUDZOO", font=fb, fill=GOLD)
     fs = font(SANS, 17)
-    d.text((112, 100), "世界沉香知識百科 · AGARWOOD ENCYCLOPEDIA", font=fs, fill=(214, 196, 166))
+    d.text((112, 100), "沉香知識百科 · AGARWOOD ENCYCLOPEDIA", font=fs, fill=(214, 196, 166))
 
     # kicker
     fk = font(SANS, 22, "Medium")
@@ -246,7 +246,7 @@ def main():
     made = []
     made += make_app_icons()
     # 首頁
-    made.append(make_og("og-agarwood-home.jpg", "世界沉香知識百科 · 最神秘的味道 · 151 篇",
+    made.append(make_og("og-agarwood-home.jpg", "沉香知識百科 · 最神秘的味道 · 151 篇",
                         "OUDZOO\n沉香", "世上最貴的木頭，也是最神秘的味道。",
                         "hero-agarwood-forest.webp", BLOCK_COLORS["home"]))
     make_favicon("home.svg", "home", BLOCK_COLORS["home"])

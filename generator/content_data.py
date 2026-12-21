@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""content_data.py — 世界沉香知識百科 單一資料來源（oudzoo.com）。
+"""content_data.py — 沉香知識百科 單一資料來源（oudzoo.com）。
 分類樹：11 大分類 / 子主題 / 條目。代表文章含全文欄位，其餘 wip=True 為建置中骨架頁。
 改完本檔後執行：python build.py 重新產生全站。"""
 
