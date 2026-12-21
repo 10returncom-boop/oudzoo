@@ -326,8 +326,8 @@ code { background:var(--sub); padding:.15em .4em; border-radius:6px; font-size:.
 .comment .who { color:var(--gold-deep); font-weight:600; }
 
 .tag-cloud { display:flex; flex-wrap:wrap; gap:10px; }
-.az-index { columns:6 120px; column-gap:26px; }
-.az-index a { display:block; padding:3px 0; color:var(--text); }
+.az-index { columns:3 260px; column-gap:34px; }
+.az-index a { display:block; padding:5px 0; color:var(--text); break-inside:avoid; }
 .az-index a small { }
 .az-index .az-letter { font-weight:700; color:var(--gold-deep); margin-top:12px; break-after:avoid; font-family:var(--serif);}
 .az-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; }
