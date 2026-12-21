@@ -85,7 +85,7 @@ def knowledge_table(pre=""):
             f'{drop}{head}<div class="k-body" id="k-rows">{rows}</div></div>')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "20261221E"  # 資源版本：改 CSS/JS 後務必升版，避免瀏覽器吃到舊檔
+VER = "20261221F"  # 資源版本：改 CSS/JS 後務必升版，避免瀏覽器吃到舊檔
 ARTICLES_OUT = os.path.join(ROOT, "articles")
 CATEGORY_OUT = os.path.join(ROOT, "category")
 TAGS_OUT = os.path.join(ROOT, "tags")
@@ -496,6 +496,12 @@ _STOCK_BY_SLUG = {
     "agarwood-cultivation": "woods-visit", "gcms-analysis": "distill",
     "grading-standards": "grade-board", "bead-size-count": "beads-mala",
     "trade-contract": "auction-hk",
+    # 2026 時事衍生文章
+    "customs-seizures-2026": "beads-mala", "qinan-auction-2026": "auction-lot",
+    "hainan-plantation-2026": "woods-visit", "guangdong-cites-export-2026": "sinensis",
+    "india-agarwood-2026": "in-sanchi", "philippines-agarwood-2026": "sapling",
+    "malaysia-mycites-2026": "my-shop", "science-sinking-density-2026": "grade-board",
+    "fungal-induction-2026": "resin", "gcms-origin-2026": "powder",
 }
 
 try:
@@ -809,13 +815,17 @@ def render_index():
         f'<div class="c-body"><div class="c-kicker">分類 CH.{e(str(C.CATEGORIES.index(c)+1).zfill(2))}</div>'
         f'<div class="c-title">{e(c["name"])}</div></div></a>'
         for i, c in enumerate(C.CATEGORIES))
-    latest = sorted(articles, key=lambda a: a["slug"])[-6:]
+    # 最新文章：有 date 的（時事文）優先，日期新→舊；同日依寫作順序（穩定排序）
+    dated = sorted([a for a in articles if a.get("date")], key=lambda a: a["date"], reverse=True)
+    rest = sorted([a for a in articles if not a.get("date")], key=lambda a: a["slug"], reverse=True)
+    latest = (dated + rest)[:10]
     latest_html = "".join(
         f'<a class="lg-card" href="articles/{a["slug"]}.html" data-reveal data-delay="{i % 3}">'
         + art_thumb(a)
-        + f'<div class="c-cat">{e(a["catName"])}</div>'
-        f'<div class="c-title">{e(a["t"])}</div><div class="c-sum">{e(a["s"][:72])}…</div>'
-        f'<span class="car-more">閱讀全文 →</span></a>' for i, a in enumerate(reversed(latest)))
+        + f'<div class="c-cat">{e(a["catName"])}'
+        + (f' · {e(a["date"])}' if a.get("date") else "")
+        + f'</div><div class="c-title">{e(a["t"])}</div><div class="c-sum">{e(a["s"][:72])}…</div>'
+        f'<span class="car-more">閱讀全文 →</span></a>' for i, a in enumerate(latest))
     tag_cnt = Counter(t for a in articles for t in a["tags"])
     rot_words = [{"q": t} for t, _ in tag_cnt.most_common(8)]
     rot_json = json.dumps(rot_words, ensure_ascii=False).replace("'", "&#39;")
@@ -839,7 +849,7 @@ def render_index():
         <div class="hero-kicker">{SITE['short']} · 世界最齊全最詳細的分類</div>
         <h1>{SITE['name']}</h1>
         <p class="lead">從樹脂到香韻——本站以「世界最齊全最詳細的分類」為目標，系統整理沉香基礎、植物樹種、結香形成、
-        產區品系、品級品質、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育與歷史文化。</p>
+        產區品系、品級品質、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育、歷史文化與時事趨勢。</p>
         <div class="hero-rotator"><span class="dot-live" aria-hidden="true"></span>
           <span class="rot-label">此刻最多人查</span>
           <a id="rotWord" href="search.html?q={_q(rot_first)}" data-words='{rot_json}'>{e(rot_first)}</a></div>
@@ -883,10 +893,10 @@ def render_az():
         groups[a["t"][0]].append(a)
     body = ""
     for k in sorted(groups.keys()):
-        body += f'<div class="az-letter">{e(k)}</div>'
-        body += "".join(f'<a href="articles/{a["slug"]}.html">{e(a["t"])} <small style="color:var(--text-soft)">（{e(a["catName"])}）</small></a>' for a in sorted(groups[k], key=lambda x:x["t"]))
+        items = "".join(f'<a href="articles/{a["slug"]}.html">{e(a["t"])} <small style="color:var(--text-soft)">（{e(a["catName"])}）</small></a>' for a in sorted(groups[k], key=lambda x:x["t"]))
+        body += f'<section class="az-group"><div class="az-letter">{e(k)}</div>{items}</section>'
     schema = breadcrumb_schema(pre, [("A–Z 索引", None)], None)
-    h = head("A–Z 索引", "世界沉香百科條目 A–Z 索引：141 篇條目依首字排序並標示分類與子主題，適合已知關鍵詞、想快速跳轉特定沉香條目時使用。",
+    h = head("A–Z 索引", f"世界沉香百科條目 A–Z 索引：{len(articles)} 篇條目依首字排序並標示分類與子主題，適合已知關鍵詞、想快速跳轉特定沉香條目時使用。",
              pre, "az.html", schema,
              og_image="assets/og/og_az.jpg", favicon="assets/favicon/az.svg") + header_html(pre)
     h += f"""<div class="layout" style="grid-template-columns:1fr">
