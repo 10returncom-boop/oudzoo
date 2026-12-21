@@ -525,3 +525,21 @@ a[href*="/shop/"],a[href$="/shop"],[href*="shop/index.html"]{display:none!import
 .blog-card .card-thumb { aspect-ratio:16/9; margin-bottom:9px; }
 .lg-card .card-thumb { aspect-ratio:16/9; }
 .art-card { display:block; }
+
+/* ---- 分類頁：主題分區（側欄／mega 子分類的錨點落點） ---- */
+.grp-sec { margin: 0 0 34px; scroll-margin-top: calc(var(--header-h) + 20px); }
+.grp-sec:last-child { margin-bottom: 6px; }
+.grp-h {
+  display: flex; align-items: baseline; gap: 10px;
+  font-family: var(--serif); font-size: 19px; font-weight: 700; letter-spacing: .03em;
+  color: var(--ink); margin: 0 0 14px; padding: 0 0 9px;
+  border-bottom: 1px solid var(--line);
+}
+.grp-h::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: var(--gold); transform: translateY(1px); }
+.grp-n { margin-left: auto; font-family: var(--sans); font-size: 12px; font-weight: 400; color: var(--mute); letter-spacing: .04em; }
+/* 側欄子分類：可點連結 */
+.tree .grp-link { color: var(--ink-2); font-size: 12.5px; letter-spacing: .03em; }
+.tree .grp-link:hover { color: var(--gold-2); text-decoration: underline; text-underline-offset: 3px; }
+/* mega 子分類標題：可點 */
+a.mega-grp { display: block; color: var(--ink); text-decoration: none; }
+a.mega-grp:hover { color: var(--gold-2); text-decoration: underline; text-underline-offset: 3px; }

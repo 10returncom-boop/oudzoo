@@ -111,9 +111,9 @@ def make_og(fname, kicker, title, desc, base, color="#c9a35f"):
     # 左上品牌
     brand_mark(d, 74, 84, 22)
     fb = font(SANS, 24, "Medium")
-    d.text((112, 70), "OUDZOO 神秘的味道", font=fb, fill=GOLD)
+    d.text((112, 70), "OUDZOO", font=fb, fill=GOLD)
     fs = font(SANS, 17)
-    d.text((112, 100), "世界沉香百科 · AGARWOOD ENCYCLOPEDIA", font=fs, fill=(214, 196, 166))
+    d.text((112, 100), "世界沉香知識百科 · AGARWOOD ENCYCLOPEDIA", font=fs, fill=(214, 196, 166))
 
     # kicker
     fk = font(SANS, 22, "Medium")
@@ -161,6 +161,7 @@ ICON_PATHS = {
     "industry": '<path d="M3 18 L9 12 L13 15 L21 7 M21 7 h-4 M21 7 v4"/>',
     "law": '<path d="M12 3 l7 3 v6 c0 5-3 8-7 9-4-1-7-4-7-9 V6z"/>',
     "culture": '<path d="M12 6 c-2-2-6-2-8 0 v12 c2-2 6-2 8 0 c2-2 6-2 8 0 V6 c-2-2-6-2-8 0z"/>',
+    "news": '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M8 9 h5 M8 12.4 h5 M8 15.8 h5 M16 9 h1.5 M16 12.4 h1.5 M16 15.8 h1.5"/>',
     # 區塊用
     "articles": '<path d="M6 4 h9 l4 4 v12 H6z M15 4 v4 h4"/><path d="M9 12 h6 M9 16 h6"/>',
     "category": '<path d="M4 4 h7 v7 H4z M13 4 h7 v7 h-7z M4 13 h7 v7 H4z M13 13 h7 v7 h-7z"/>',
@@ -182,7 +183,17 @@ BLOCK_COLORS = {
 CAT_COLORS = {
     "overview": "#7a9b57", "botany": "#5f8d4e", "formation": "#b07a3c", "origin": "#3f7fa6",
     "quality": "#c9a35f", "form": "#a8743f", "way": "#c47b3e", "appraisal": "#8b6bb1",
-    "industry": "#4f8a6b", "law": "#6b7fa6", "culture": "#a4523f",
+    "industry": "#4f8a6b", "law": "#6b7fa6", "culture": "#a4523f", "news": "#c2762a",
+}
+
+# 分類 slug → 分類卡圖檔名（3seo）
+CAT_IMG_REF = {
+    "overview": "category-agarwood-basics", "botany": "category-agarwood-tree-species",
+    "formation": "category-agarwood-resin-formation", "origin": "category-agarwood-origin-regions",
+    "quality": "category-agarwood-grade-quality", "form": "category-agarwood-product-forms",
+    "way": "category-agarwood-incense-ceremony", "appraisal": "category-agarwood-appraisal-fake",
+    "industry": "category-agarwood-market-trade", "law": "category-agarwood-cites-law",
+    "culture": "category-agarwood-history-culture", "news": "category-agarwood-news-trend",
 }
 
 
@@ -202,36 +213,36 @@ def make_favicon(fname, icon_key, color):
 def main():
     made = []
     # 首頁
-    made.append(make_og("og_home.jpg", "世界沉香百科 · 11 大分類 · 141 篇",
-                        "Oudzoo 神秘的味道", "從樹脂到香韻：沉香基礎、樹種、結香、產區、品級、香品、香道、辨偽、市場、法規與文化。",
-                        "hero.webp", BLOCK_COLORS["home"]))
+    made.append(make_og("og-agarwood-home.jpg", "世界沉香知識百科 · 12 大分類 · 151 篇",
+                        "世界最貴的木頭，也是最複雜的香味", "從樹脂到香韻：沉香基礎、樹種、結香、產區、品級、香品、香道、辨偽、市場、法規、文化與時事趨勢。",
+                        "hero-agarwood-forest.webp", BLOCK_COLORS["home"]))
     make_favicon("home.svg", "home", BLOCK_COLORS["home"])
-    # 11 分類
+    # 分類（含時事與趨勢）
     for i, c in enumerate(C.CATEGORIES):
         made.append(make_og(
-            f"og_cat_{c['slug']}.jpg",
+            f"og-agarwood-category-{c['slug']}.jpg",
             f"分類 CH.{str(i+1).zfill(2)} · AGARWOOD",
             c["name"],
             c["desc"],
-            f"cat_{c['slug']}.webp",
+            CAT_IMG_REF.get(c["slug"], "category-agarwood-basics") + ".webp",
             CAT_COLORS.get(c["slug"], "#c9a35f"),
         ))
         make_favicon(f"cat_{c['slug']}.svg", c["slug"], CAT_COLORS.get(c["slug"], "#c9a35f"))
 
     # 資料夾／區塊頁
     blocks = [
-        ("articles", "全部條目 · A–Z", "全部條目", "全站沉香知識條目 A–Z 一覽，依分類與子主題快速跳轉。", "cat_overview.webp"),
-        ("category", "分類總覽 · 11 大類", "全部分類", "沉香基礎、樹種、結香、產區、品級、香品、香道、辨偽、市場、法規、文化。", "hero.webp"),
-        ("tags", "標籤系統 · 跨分類", "標籤總覽", "以標籤跨分類瀏覽沉香條目，從奇楠、沉水到惠安系一次串起。", "cat_quality.webp"),
-        ("search", "進階搜尋 · 多面向", "搜尋沉香知識", "關鍵字＋分類＋子主題多面向篩選，支援多關鍵字同時比對。", "cat_appraisal.webp"),
-        ("az", "A–Z 索引 · 141 篇", "條目索引", "依首字 A–Z 排列全站沉香條目，標示分類與子主題，快速定位。", "cat_overview.webp"),
-        ("favorites", "本機收藏 · 免登入", "我的收藏清單", "一鍵收藏想讀的沉香條目，清單存在此瀏覽器，不經伺服器。", "cat_form.webp"),
-        ("shop", "沉香專門 · 線上選物", "Oudzoo 沉香專門", "沉香商品分類、購物車、詢價單與訂單查詢，一次在同一頁完成。", "cat_form.webp"),
+        ("articles", "全部條目 · A–Z", "全部條目", "全站沉香知識條目 A–Z 一覽，依分類與子主題快速跳轉。", "category-agarwood-basics.webp"),
+        ("category", "分類總覽 · 12 大類", "全部分類", "沉香基礎、樹種、結香、產區、品級、香品、香道、辨偽、市場、法規、文化與時事。", "hero-agarwood-forest.webp"),
+        ("tags", "標籤系統 · 跨分類", "標籤總覽", "以標籤跨分類瀏覽沉香條目，從奇楠、沉水到惠安系一次串起。", "category-agarwood-grade-quality.webp"),
+        ("search", "進階搜尋 · 多面向", "搜尋沉香知識", "關鍵字＋分類＋子主題多面向篩選，支援多關鍵字同時比對。", "category-agarwood-appraisal-fake.webp"),
+        ("az", "A–Z 索引 · 全站條目", "條目索引", "依首字 A–Z 排列全站沉香條目，標示分類與子主題，快速定位。", "category-agarwood-basics.webp"),
+        ("favorites", "本機收藏 · 免登入", "我的收藏清單", "一鍵收藏想讀的沉香條目，清單存在此瀏覽器，不經伺服器。", "category-agarwood-product-forms.webp"),
+        ("shop", "沉香專門 · 線上選物", "Oudzoo 沉香專門", "沉香商品分類、購物車、詢價單與訂單查詢，一次在同一頁完成。", "category-agarwood-product-forms.webp"),
         ("admin", "營運後台 · 僅供管理", "商店後台管理", "訂單查詢、金流開關、物流出貨、逾期清理與 CSV 對帳匯出。", None),
-        ("404", "找不到頁面 · 404", "這條香路沒有盡頭", "網址不存在、已移動或已下架，回首頁或用網站地圖重新找起。", "hero.webp"),
+        ("404", "找不到頁面 · 404", "這條香路沒有盡頭", "網址不存在、已移動或已下架，回首頁或用網站地圖重新找起。", "hero-agarwood-forest.webp"),
     ]
     for key, kicker, title, desc, base in blocks:
-        made.append(make_og(f"og_{key}.jpg", kicker, title, desc, base or "", BLOCK_COLORS.get(key, "#c9a35f")))
+        made.append(make_og(f"og-agarwood-{key}.jpg", kicker, title, desc, base or "", BLOCK_COLORS.get(key, "#c9a35f")))
         make_favicon(f"{key}.svg", key, BLOCK_COLORS.get(key, "#c9a35f"))
 
     print(f"完成：{len(made)} 張 OG 圖 / {len(os.listdir(FAVD))} 個 favicon")

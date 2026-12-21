@@ -95,7 +95,7 @@ def knowledge_table(pre=""):
             f'{drop}{head}<div class="k-body" id="k-rows">{rows}</div></div>')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "20261221F"  # 資源版本：改 CSS/JS 後務必升版，避免瀏覽器吃到舊檔
+VER = "20261221G"  # 資源版本：改 CSS/JS 後務必升版，避免瀏覽器吃到舊檔
 ARTICLES_OUT = os.path.join(ROOT, "articles")
 CATEGORY_OUT = os.path.join(ROOT, "category")
 TAGS_OUT = os.path.join(ROOT, "tags")
@@ -282,7 +282,9 @@ def header_html(pre):
         groups_html = ""
         for gid, arts in cat_groups(c["id"]):
             art_links = "".join(f'<li><a href="{pre}articles/{a["slug"]}.html">{e(a["t"])}</a></li>' for a in arts[:8])
-            groups_html += f'<div class="mega-group"><div class="mega-grp">{e(C.GROUPS.get(gid,gid))}</div><ul>{art_links}</ul></div>'
+            groups_html += (f'<div class="mega-group"><a class="mega-grp" '
+                            f'href="{pre}category/{c["slug"]}.html#g-{gid}">{e(C.GROUPS.get(gid,gid))}</a>'
+                            f'<ul>{art_links}</ul></div>')
         items.append(f"""
 <div class="nav-item">
   <span class="nav-label"><span>{e(c["name"])}</span><span class="carat">▾</span></span>
@@ -332,7 +334,9 @@ def sidebar_html(pre, active_cat=None, active_slug=None):
             links = "".join(
                 f'<li><a href="{pre}articles/{a["slug"]}.html" class="{"current" if a["slug"]==active_slug else ""}">{e(a["t"])}</a></li>'
                 for a in arts)
-            sub += f'<li class="tree-grp{grp_open}"><span class="tree-row">{e(C.GROUPS.get(gid,gid))}</span><ul>{links}</ul></li>'
+            sub += (f'<li class="tree-grp{grp_open}"><a class="tree-row grp-link" '
+                    f'href="{pre}category/{c["slug"]}.html#g-{gid}">{e(C.GROUPS.get(gid,gid))}</a>'
+                    f'<ul>{links}</ul></li>')
         out.append(f"""<li class="tree-item{open_cls}">
   <a class="tree-row" href="{pre}category/{c["slug"]}.html"><span class="twisty">▶</span>{e(c["name"])}</a>
   <ul>{sub}</ul></li>""")
@@ -444,17 +448,17 @@ except Exception:
     _CREDITS = {}
 
 _STOCK_BY_SLUG = {
-    "what-is-agarwood": "agarwood-kyara-resin-macro", "agarwood-not-wood": "agarwood-infected-resin-crosssection",
+    "what-is-agarwood": "agarwood-kyara-highresin-closeup", "agarwood-not-wood": "agarwood-infected-resin-crosssection",
     "agarwood-vs-sandalwood": "agarwood-chips-wooden-tray", "agarwood-name": "agarwood-ancient-woodcut-illustration",
     "resin-formation": "agarwood-trunk-split-resin-band", "injury-resin": "agarwood-crassna-trunk-wound",
     "fungus-resin": "agarwood-trunk-cross-section-resin", "resin-time": "agarwood-infected-resin-crosssection",
-    "why-precious": "agarwood-kyara-resin-macro", "agarwood-status": "agarwood-tianjin-museum-entrance",
+    "why-precious": "agarwood-kyara-highresin-closeup", "agarwood-status": "agarwood-tianjin-museum-entrance",
     "thymelaeaceae": "agarwood-leaf-closeup-veins", "aquilaria-genus": "agarwood-leaf-specimen-plate",
     "gyrinops-genus": "agarwood-malaccensis-tree-leaves", "aquilaria-malaccensis": "agarwood-malaccensis-tree-leaves",
     "aquilaria-crassna": "agarwood-crassna-trunk-wound", "aquilaria-sinensis": "agarwood-sinensis-whole-tree",
     "aquilaria-filaria": "agarwood-leaf-specimen-plate", "aquilaria-hirta": "agarwood-indonesia-forest-search",
     "aquilaria-beccariana": "agarwood-tree-fruit-pod", "agarwood-species": "agarwood-tree-fruit-pod",
-    "tree-habitat": "agarwood-plantation-guided-tour", "endangered-tree": "agarwood-seedling-planting",
+    "tree-habitat": "agarwood-plantation-guided-tour", "endangered-tree": "agarwood-seedling-nursery",
     "live-resin": "agarwood-trunk-cross-section-resin", "ripe-resin": "agarwood-infected-resin-crosssection", "fallen-tree": "agarwood-trunk-split-resin-band",
     "water-sink": "agarwood-slice-resin-lines", "soil-sink": "agarwood-trunk-split-resin-band", "sand-sink": "agarwood-museum-specimen-labels",
     "resin-kinds": "agarwood-indonesia-andaman-display", "insect-hole": "agarwood-trunk-cross-section-resin", "artificial-resin": "agarwood-plantation-researcher-check",
@@ -470,7 +474,7 @@ _STOCK_BY_SLUG = {
     "daraq-agarwood": "agarwood-auction-preview-lot", "manilau": "agarwood-chips-wooden-tray", "aceh": "agarwood-indonesia-forest-search",
     "ilian-papua": "agarwood-plantation-guided-tour", "malaysia-east": "agarwood-malaysia-matang-signboard", "malaysia-west": "agarwood-malaysia-plantation-signboard",
     "brunei": "agarwood-brunei-arboretum-sign", "india-agarwood": "agarwood-india-assam-sanchi-tree", "bangladesh-agarwood": "agarwood-india-munnar-plant",
-    "qi-nan-overview": "agarwood-kyara-resin-macro", "white-qi-nan": "agarwood-museum-specimen-labels", "green-qi-nan": "agarwood-grading-display-board",
+    "qi-nan-overview": "agarwood-kyara-highresin-closeup", "white-qi-nan": "agarwood-museum-specimen-labels", "green-qi-nan": "agarwood-grading-display-board",
     "purple-qi-nan": "agarwood-carved-ornament", "yellow-qi-nan": "agarwood-pressed-slice-sheet", "black-qi-nan": "agarwood-museum-wood-specimen",
     "sinking-grade": "agarwood-pressed-slice-sheet", "nine-parts-sink": "agarwood-carved-ornament", "floating-grade": "agarwood-chips-wooden-tray",
     "oil-content": "agarwood-museum-wood-specimen", "oil-line": "agarwood-slice-resin-lines",
@@ -489,13 +493,13 @@ _STOCK_BY_SLUG = {
     "home-incense": "agarwood-incense-stick-holder", "tea-incense": "agarwood-leaf-closeup-veins",
     "how-to-identify": "agarwood-grading-display-board", "look-grain": "agarwood-slice-resin-lines",
     "smell-identify": "agarwood-auction-preview-lot", "water-test": "agarwood-soak-water-test", "burn-test": "agarwood-direct-burning-flame",
-    "oil-judge": "agarwood-kyara-resin-macro", "grade-identify": "agarwood-grading-display-board",
+    "oil-judge": "agarwood-kyara-highresin-closeup", "grade-identify": "agarwood-grading-display-board",
     "fake-agarwood": "agarwood-pressed-slice-sheet", "pressed-oil": "agarwood-slice-resin-lines", "medicine-sink": "agarwood-museum-wood-specimen",
     "origin-fake": "agarwood-auction-preview-lot", "agarwood-price": "agarwood-auction-preview-lot",
     "auction-market": "agarwood-hongkong-auction-preview", "collection-investment": "agarwood-carved-ornament",
     "buy-guide": "agarwood-malaysia-chip-display-box", "certificate": "agarwood-grading-display-board", "beginner-guide": "agarwood-vietnam-wood-lot",
     "storage": "agarwood-malaysia-chip-display-box", "curing": "agarwood-museum-wood-specimen", "appraiser": "agarwood-hongkong-auction-preview",
-    "cites-conservation": "agarwood-plantation-researcher-check", "endangered": "agarwood-seedling-planting", "sustainable": "agarwood-plantation-guided-tour",
+    "cites-conservation": "agarwood-plantation-researcher-check", "endangered": "agarwood-seedling-nursery", "sustainable": "agarwood-plantation-guided-tour",
     "trade-regulation": "agarwood-malaysia-chip-display-box", "export-rule": "agarwood-vietnam-wood-lot",
     "agarwood-history": "agarwood-ancient-woodcut-illustration", "silk-road": "agarwood-hongkong-sheungwan-shop", "royal-agarwood": "agarwood-makie-box-full-set",
     "agarwood-tcm": "agarwood-museum-wood-specimen", "agarwood-literature": "agarwood-ancient-woodcut-illustration",
@@ -509,7 +513,7 @@ _STOCK_BY_SLUG = {
     # 2026 時事衍生文章
     "customs-seizures-2026": "agarwood-beads-mala-necklace", "qinan-auction-2026": "agarwood-auction-preview-lot",
     "hainan-plantation-2026": "agarwood-plantation-guided-tour", "guangdong-cites-export-2026": "agarwood-sinensis-whole-tree",
-    "india-agarwood-2026": "agarwood-india-assam-sanchi-tree", "philippines-agarwood-2026": "agarwood-seedling-planting",
+    "india-agarwood-2026": "agarwood-india-assam-sanchi-tree", "philippines-agarwood-2026": "agarwood-seedling-nursery",
     "malaysia-mycites-2026": "agarwood-malaysia-shop-signboard", "science-sinking-density-2026": "agarwood-grading-display-board",
     "fungal-induction-2026": "agarwood-infected-resin-crosssection", "gcms-origin-2026": "agarwood-powder-stall-closeup",
 }
@@ -521,18 +525,20 @@ except Exception:
     _CRED2 = {}
 
 _STOCK_BY_GROUP = {
-    "base": "agarwood-resin-infection-cut", "agarwood-infected-resin-crosssection": "agarwood-resin-infection-cut", "state": "agarwood-resin-infection-cut",
+    "base": "agarwood-resin-infection-cut", "resin": "agarwood-resin-infection-cut", "state": "agarwood-resin-infection-cut",
     "bury": "agarwood-kyara-resin-macro", "special": "agarwood-resin-infection-cut", "system": "agarwood-wood-specimen-board",
     "thymel": "agarwood-sinensis-tree-stand", "species": "agarwood-malaccensis-tree-stand", "habitat": "agarwood-seedling-planting",
-    "value": "agarwood-kyara-resin-macro", "qinan": "agarwood-kyara-resin-macro", "sinking": "agarwood-kyara-resin-macro", "agarwood-oil-extraction-closeup": "agarwood-oil-extraction-closeup",
-    "raw": "agarwood-wood-specimen-board", "beads": "agarwood-wood-specimen-board", "keep": "agarwood-wood-specimen-board",
-    "vietnam": "agarwood-crassna-tree-stand", "china": "agarwood-sinensis-tree-stand", "indochina": "agarwood-crassna-tree-stand",
-    "indonesia": "agarwood-malaccensis-tree-stand", "malaysia": "agarwood-malaccensis-tree-stand", "others": "agarwood-leaves-macro",
-    "incense": "agarwood-burning-flame-test", "method": "agarwood-burning-flame-test", "kodo": "agarwood-burning-flame-test", "craft": "agarwood-wood-specimen-board",
-    "apply": "agarwood-burning-flame-test", "fake": "agarwood-resin-infection-cut", "identify": "agarwood-leaves-macro",
-    "buy": "agarwood-wood-specimen-board", "market": "agarwood-kyara-resin-macro", "industry": "agarwood-wood-specimen-board",
-    "law": "agarwood-sinensis-tree-stand", "conserve": "agarwood-seedling-planting",
-    "history": "agarwood-wood-specimen-board", "culture": "agarwood-burning-flame-test", "culture2": "agarwood-burning-flame-test",
+    "value": "agarwood-kyara-resin-macro", "qinan": "agarwood-kyara-resin-macro", "sinking": "agarwood-kyara-resin-macro",
+    "oil": "agarwood-oil-extraction-closeup", "raw": "agarwood-wood-specimen-board", "beads": "agarwood-wood-specimen-board",
+    "keep": "agarwood-wood-specimen-board", "vietnam": "agarwood-crassna-tree-stand", "china": "agarwood-sinensis-tree-stand",
+    "indochina": "agarwood-crassna-tree-stand", "indonesia": "agarwood-malaccensis-tree-stand", "malaysia": "agarwood-malaccensis-tree-stand",
+    "others": "agarwood-leaves-macro", "incense": "agarwood-burning-flame-test", "method": "agarwood-burning-flame-test",
+    "kodo": "agarwood-burning-flame-test", "craft": "agarwood-wood-specimen-board", "apply": "agarwood-burning-flame-test",
+    "fake": "agarwood-resin-infection-cut", "identify": "agarwood-leaves-macro", "buy": "agarwood-wood-specimen-board",
+    "market": "agarwood-kyara-resin-macro", "industry": "agarwood-wood-specimen-board", "law": "agarwood-sinensis-tree-stand",
+    "conserve": "agarwood-seedling-planting", "history": "agarwood-wood-specimen-board", "culture": "agarwood-burning-flame-test",
+    "culture2": "agarwood-burning-flame-test", "policy": "agarwood-malaysia-shop-signboard", "market2": "agarwood-hongkong-auction-preview",
+    "science": "agarwood-grading-display-board", "supply": "agarwood-seedling-nursery",
 }
 
 def art_credit(a):
@@ -540,8 +546,11 @@ def art_credit(a):
     k2 = _STOCK_BY_SLUG.get(a.get("slug"))
     if k2 and k2 in _CRED2:
         return _CRED2[k2]
-    key = _STOCK_BY_GROUP.get(a.get("g"), "wood-specimen")
-    return _CREDITS.get(key)
+    key = _STOCK_BY_GROUP.get(a.get("g"), "agarwood-wood-specimen-board")
+    c = _CREDITS.get(key)
+    if c:
+        return c
+    return next(iter(_CREDITS.values()), None)
 
 
 def art_thumb(a, pre=""):
@@ -575,6 +584,11 @@ def render_article(a):
         _fig = stock_figure(a, pre)
         if _fig:
             secs[0] = (secs[0][0], secs[0][1], secs[0][2] + _fig)
+    elif secs:
+        # 首節不是 overview 的文章，圖片放在正文最前面（不另設標題，避免套版感）
+        _fig = stock_figure(a, pre)
+        if _fig:
+            secs.insert(0, ("figure-lead", "", _fig))
     toc = "".join(f'<li><a href="#{sid}">{e(title)}</a></li>' for sid, title, _ in secs if title)
     body = "".join(f'<section id="{sid}">' + (f'<h2>{e(title)}</h2>' if title else "") + f'{content}</section>' for sid, title, content in secs)
     pills = f'<span class="pill grp">{e(a["grp"])}</span>'
@@ -679,14 +693,32 @@ def render_category(c, per_page=24):
     pages = max(1, math.ceil(len(arts) / per_page))
     for pg in range(pages):
         page_arts = arts[pg*per_page:(pg+1)*per_page]
-        cards = "".join(
-            f'<a class="card art-card" href="{pre}articles/{a["slug"]}.html">'
-            + art_thumb(a, pre)
-            + f'<div class="c-cat">{e(a["grp"])}</div>'
-            f'<div class="c-title">{e(a["t"])}</div><div class="c-sum">{e(a["s"][:56])}…</div>'
-            + ('<span class="wip-mark">建置中</span>' if a.get("wip") else '')
-            + f'<button class="fav-btn-card" data-slug="{a["slug"]}" data-title="{e(a["t"])}">☆</button></a>'
-            for a in page_arts)
+
+        def _card(a):
+            return (f'<a class="card art-card" href="{pre}articles/{a["slug"]}.html">'
+                    + art_thumb(a, pre)
+                    + f'<div class="c-cat">{e(a["grp"])}</div>'
+                    f'<div class="c-title">{e(a["t"])}</div><div class="c-sum">{e(a["s"][:56])}…</div>'
+                    + ('<span class="wip-mark">建置中</span>' if a.get("wip") else '')
+                    + f'<button class="fav-btn-card" data-slug="{a["slug"]}" data-title="{e(a["t"])}">☆</button></a>')
+
+        # 依主題分組呈現：側欄／mega 選單的子分類可直接跳到對應區塊
+        grp_order = [gid for gid, _ in cat_groups(c["id"])]
+        buckets = {gid: [] for gid in grp_order}
+        for a in page_arts:
+            buckets.setdefault(a["g"], []).append(a)
+        blocks = []
+        for gid in grp_order + [g for g in buckets if g not in grp_order]:
+            group_arts = buckets.get(gid) or []
+            if not group_arts:
+                continue
+            inner = "".join(_card(a) for a in group_arts)
+            blocks.append(
+                f'<section class="grp-sec" id="g-{gid}">'
+                f'<h2 class="grp-h">{e(C.GROUPS.get(gid, gid))}'
+                f'<span class="grp-n">{len(group_arts)} 篇</span></h2>'
+                f'<div class="card-grid">{inner}</div></section>')
+        cards = "".join(blocks)
         if pages > 1:
             page_links = []
             for i in range(pages):
