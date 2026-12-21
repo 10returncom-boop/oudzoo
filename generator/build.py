@@ -14,12 +14,15 @@ SITE = {
     "name": "世界沉香知識百科",
     "brand": "Oudzoo",
     "full": "Oudzoo 世界沉香知識百科",
-    "tagline": "世界最貴的木頭",
+    "tagline": "最貴的木頭",
+    "slogan": "最神秘的味道",
+    "home_title": "Oudzoo 世界沉香知識百科｜最神秘的味道｜最貴的木頭",
     "short": "沉香知識百科",
     "logo": "🪵",
     "url": "https://oudzoo.com",
-    "desc": "Oudzoo 世界沉香知識百科——世界最貴的木頭，也是最複雜的香味。全站以「世界最齊全最詳細的分類」為目標：沉香基礎、植物樹種、結香形成、產區品系（惠安系／星洲系）、品級品質（奇楠／沉水）、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育、歷史文化與時事趨勢。",
-    "kw": "沉香, 沉香百科, 沉香是什麼, 沉香分類, 奇楠, 惠安系, 星洲系, 沉香產區, 沉香樹種, 沉香結香, 沉香真假鑑別, 沉香品香, 沉香等級, 沉香保存, 沉香文化",
+    "desc": "Oudzoo 世界沉香知識百科｜最神秘的味道｜最貴的木頭。從樹脂到香韻，全站以「世界最齊全最詳細的分類」整理：沉香基礎、植物樹種、結香形成、產區品系（惠安系／星洲系）、品級品質（奇楠／沉水）、香品形式、品香香道、鑑賞辨偽、產業市場、法規保育、歷史文化與時事趨勢。",
+    "kw": "沉香, 沉香百科, 沉香是什麼, 沉香分類, 奇楠, 惠安系, 星洲系, 沉香產區, 沉香樹種, 沉香結香, 沉香真假鑑別, 沉香品香, 沉香等級, 沉香味道, 沉香香氣, 最貴的木頭, 最神秘的味道, 沉香保存, 沉香文化",
+    "appName": "Oudzoo 沉香百科",
     "themeKey": "oudzoo-agar-theme",
     "favKey": "oudzoo-agar-favs",
     "commentKey": "oudzoo-agar-comments",
@@ -212,7 +215,7 @@ def related(a, n=4):
 def e(s): return html.escape(str(s))
 
 def head(title, desc, pre, path, schema=None, og_image=None, favicon=None):
-    page_title = (SITE["full"] + " ｜" + SITE["tagline"]) if title == "首頁" else f"{title}｜{SITE['full']}"
+    page_title = SITE["home_title"] if title == "首頁" else f"{title}｜{SITE['full']}"
     canon = SITE["url"] + "/" + path.lstrip("/")
     og_path = og_image or "assets/img/hero-agarwood-forest.webp"
     og_img = og_path if og_path.startswith("http") else SITE["url"] + "/" + og_path.lstrip("/")
@@ -236,7 +239,9 @@ def head(title, desc, pre, path, schema=None, og_image=None, favicon=None):
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{e(canon)}">
 <link rel="icon" type="image/svg+xml" href="{pre}{icon}">
-<meta name="apple-mobile-web-app-title" content="{e(title)}">
+<link rel="alternate icon" type="image/x-icon" href="{pre}assets/favicon/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="{pre}assets/favicon/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="{e(SITE['appName'])}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{e(SITE['full'])}">
 <meta property="og:title" content="{e(page_title)}">
@@ -245,7 +250,7 @@ def head(title, desc, pre, path, schema=None, og_image=None, favicon=None):
 <meta property="og:image" content="{e(og_img)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(title)}｜{e(SITE['name'])}">
+<meta property="og:image:alt" content="{e(SITE['full'] + '｜' + SITE['slogan']) if title == '首頁' else e(title + '｜' + SITE['name'])}">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(page_title)}">
@@ -875,11 +880,15 @@ def render_index():
     rot_json = json.dumps(rot_words, ensure_ascii=False).replace("'", "&#39;")
     rot_first = rot_words[0]["q"] if rot_words else "沉香"
     from urllib.parse import quote as _q
-    schema = [{"@type": "WebSite", "name": SITE["name"], "url": SITE["url"],
+    schema = [{"@type": "WebSite", "name": SITE["full"], "alternateName": [SITE["name"], SITE["brand"]],
+               "slogan": SITE["slogan"], "description": SITE["desc"],
+               "url": SITE["url"],
                "potentialAction": {"@type": "SearchAction",
                  "target": SITE["url"] + "/search.html?q={search_term_string}",
                  "query-input": "required name=search_term_string"}},
-              {"@type": "Organization", "name": SITE["name"], "url": SITE["url"]}]
+              {"@type": "Organization", "name": SITE["full"], "alternateName": SITE["brand"],
+               "slogan": SITE["slogan"], "url": SITE["url"],
+               "logo": SITE["url"] + "/assets/og/og-agarwood-home.jpg"}]
     h = head("首頁", SITE["desc"], pre, "", schema,
              og_image="assets/og/og-agarwood-home.jpg", favicon="assets/favicon/home.svg") + header_html(pre)
     extra_head = (f'<link rel="preload" as="image" href="assets/img/hero-agarwood-tree-full.webp" fetchpriority="high">'

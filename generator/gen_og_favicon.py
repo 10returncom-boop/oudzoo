@@ -127,8 +127,11 @@ def make_og(fname, kicker, title, desc, base, color="#c9a35f"):
         lines = wrap(d, title, ft, 940)[:3]
     y = 224
     for ln in lines[:2]:
-        d.text((70, y), ln, font=ft, fill=CREAM)
-        y += int(ft.size * 1.32)
+        f_line = ft
+        if ln.strip() and all(ord(ch) > 0x2E80 for ch in ln.strip()):
+            f_line = font(SERIF, 104, "Bold")   # 純中文行放大，與拉丁大字等量齊觀
+        d.text((70, y), ln, font=f_line, fill=CREAM)
+        y += int(f_line.size * 1.30)
 
     # 分隔線
     d.line([72, y + 12, 232, y + 12], fill=color, width=3)
@@ -210,11 +213,41 @@ def make_favicon(fname, icon_key, color):
         f.write(svg)
 
 
+def make_app_icons():
+    """apple-touch-icon（180）＋ favicon.ico（16/32/48），造型對齊 SVG favicon：深底、金雙環、香爐香煙。"""
+    S = 180
+    im = Image.new("RGB", (S, S), "#1d1710")
+    d = ImageDraw.Draw(im)
+    k = S / 64.0
+
+    def P(v):
+        return v * k
+
+    # 外框（圓角，iOS 會再自己裁圓）
+    d.rounded_rectangle([P(1.2), P(1.2), P(62.8), P(62.8)], radius=P(14),
+                        outline=GOLD_D, width=max(2, round(P(1.1))))
+    # 金雙環
+    d.ellipse([P(6), P(6), P(58), P(58)], outline=GOLD_D, width=max(3, round(P(1.7))))
+    d.ellipse([P(11.5), P(11.5), P(52.5), P(52.5)], outline=(201, 163, 95), width=max(1, round(P(0.8))))
+    # 香柱
+    d.line([P(32), P(45), P(32), P(27)], fill=GOLD, width=max(3, round(P(2.0))))
+    # 香灰頂
+    d.ellipse([P(30.2), P(23.4), P(33.8), P(27.0)], fill=GOLD)
+    # 兩道香煙
+    d.arc([P(19), P(11), P(30.5), P(25)], 200, 338, fill=GOLD, width=max(2, round(P(1.5))))
+    d.arc([P(33.5), P(11), P(45), P(25)], 202, 340, fill=GOLD, width=max(2, round(P(1.5))))
+    im.save(os.path.join(FAVD, "apple-touch-icon.png"), "PNG")
+    im.resize((512, 512), Image.LANCZOS).save(os.path.join(FAVD, "icon-512.png"), "PNG")
+    im.save(os.path.join(FAVD, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
+    return ["apple-touch-icon.png", "icon-512.png", "favicon.ico"]
+
+
 def main():
     made = []
+    made += make_app_icons()
     # 首頁
-    made.append(make_og("og-agarwood-home.jpg", "世界沉香知識百科 · 12 大分類 · 151 篇",
-                        "世界最貴的木頭，也是最複雜的香味", "從樹脂到香韻：沉香基礎、樹種、結香、產區、品級、香品、香道、辨偽、市場、法規、文化與時事趨勢。",
+    made.append(make_og("og-agarwood-home.jpg", "世界沉香知識百科 · 最神秘的味道 · 151 篇",
+                        "OUDZOO\n沉香", "世上最貴的木頭，也是最神秘的味道。",
                         "hero-agarwood-forest.webp", BLOCK_COLORS["home"]))
     make_favicon("home.svg", "home", BLOCK_COLORS["home"])
     # 分類（含時事與趨勢）
