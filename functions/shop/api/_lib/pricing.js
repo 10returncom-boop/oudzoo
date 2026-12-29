@@ -1,5 +1,5 @@
 // 由 _tools_gen_shop_pricing.mjs 自動產生，請勿手改。
-// 來源：331.today/shop/index.html 內嵌 DB，產生時間 2026-11-12T14:46:31.471Z
+// 來源：三三藝_331.today_20261227shop/index.html 內嵌 DB，產生時間 2026-11-12T14:46:31.471Z
 // 商品數 30、運費方式 2、優惠券 4
 
 export const PRICES = {

@@ -1,0 +1,1105 @@
+[
+  {
+    "id": "overview",
+    "name": "Agarwood Basics",
+    "slug": "overview",
+    "icon": "🌱",
+    "desc": "What is agarwood, its essence, the principle and value of agarwood, and establish a basic understanding of agarwood.",
+    "groups": [
+      {
+        "id": "base",
+        "name": "Get to know agarwood",
+        "children": [
+          {
+            "slug": "what-is-agarwood",
+            "title": "Agarwood is not a tree, it is the balsam that grows after the tree is injured.",
+            "wip": false
+          },
+          {
+            "slug": "agarwood-not-wood",
+            "title": "What is the difference between agarwood and agarwood? The price difference for one kilogram can be hundreds of times",
+            "wip": false
+          },
+          {
+            "slug": "agarwood-vs-sandalwood",
+            "title": "Agarwood and sandalwood are not the same thing from species to price",
+            "wip": false
+          },
+          {
+            "slug": "agarwood-name",
+            "title": "Why is agarwood called agarwood? The ancient classification standards are hidden in the name",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "resin",
+        "name": "The principle of knotty fragrance",
+        "children": [
+          {
+            "slug": "resin-formation",
+            "title": "How is agarwood produced? From a wound to a balm",
+            "wip": false
+          },
+          {
+            "slug": "injury-resin",
+            "title": "How much incense can a knife mark exchange for? The principle and identification of traumatic incense",
+            "wip": false
+          },
+          {
+            "slug": "fungus-resin",
+            "title": "What do fungi do in agarwood? Evidence for microbial involvement in aroma formation",
+            "wip": false
+          },
+          {
+            "slug": "resin-time",
+            "title": "How long does Yuka have to wait? How time determines the value of agarwood",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "value",
+        "name": "value position",
+        "children": [
+          {
+            "slug": "why-precious",
+            "title": "Why is agarwood expensive? Five real reasons for the price",
+            "wip": false
+          },
+          {
+            "slug": "agarwood-status",
+            "title": "Where does agarwood stand in today's fragrance market?",
+            "wip": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "botany",
+    "name": "Plants and Tree Species",
+    "slug": "botany",
+    "icon": "🌳",
+    "desc": "Daphneaceae, Aquilaria and Gyrinops genera and various fragrant tree species, distribution and endangered conservation.",
+    "groups": [
+      {
+        "id": "thymel",
+        "name": "Daphne family and genera",
+        "children": [
+          {
+            "slug": "thymelaeaceae",
+            "title": "What kind of family is Aphrodisiacae? Agarwood is just one of them",
+            "wip": false
+          },
+          {
+            "slug": "aquilaria-genus",
+            "title": "",
+            "wip": false
+          },
+          {
+            "slug": "gyrinops-genus",
+            "title": "Gyrinops: a great fragrance that has been missed by the market",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "species",
+        "name": "Main tree species",
+        "children": [
+          {
+            "slug": "aquilaria-malaccensis",
+            "title": "A. malaccensis: the most widely distributed and the earliest regulated species",
+            "wip": false
+          },
+          {
+            "slug": "aquilaria-crassna",
+            "title": "Vietnamese agarwood tree A. crassna: the standard answer for sweet and cool fragrance",
+            "wip": false
+          },
+          {
+            "slug": "aquilaria-sinensis",
+            "title": "A. sinensis: Agarwood tree native to China",
+            "wip": false
+          },
+          {
+            "slug": "aquilaria-filaria",
+            "title": "A. filaria: a rich sweet pie from eastern Indonesia",
+            "wip": false
+          },
+          {
+            "slug": "aquilaria-hirta",
+            "title": "A. hirta: Indonesian agarwood tree with hairy undersides of leaves",
+            "wip": false
+          },
+          {
+            "slug": "aquilaria-beccariana",
+            "title": "A. beccariana: Borneo’s hidden supplier",
+            "wip": false
+          },
+          {
+            "slug": "agarwood-species",
+            "title": "How many types of agarwood trees are there? How to distinguish two genera and more than twenty species?",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "habitat",
+        "name": "Distribution and conservation",
+        "children": [
+          {
+            "slug": "tree-habitat",
+            "title": "Where do agarwood trees grow? Climate, soil and microhabitat",
+            "wip": false
+          },
+          {
+            "slug": "endangered-tree",
+            "title": "Why are agarwood trees endangered? The rate of harvesting has long exceeded that of regeneration",
+            "wip": false
+          },
+          {
+            "slug": "agarwood-cultivation",
+            "title": "How to grow agarwood trees: From seedlings to harvesting, it takes at least five years",
+            "wip": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "formation",
+    "name": "Fragrance and formation",
+    "slug": "formation",
+    "icon": "🔬",
+    "desc": "The types and formation mechanisms of knot aroma include raw knots, mature knots falling over, water sinking and soil sinking, insect leakage and artificial inoculation.",
+    "groups": [
+      {
+        "id": "state",
+        "name": "Fragrance state",
+        "children": [
+          {
+            "slug": "live-resin",
+            "title": "Raw agarwood: the incense produced when the tree is still alive",
+            "wip": false
+          },
+          {
+            "slug": "ripe-resin",
+            "title": "Ripe Agarwood: Time has rounded out the aroma for you",
+            "wip": false
+          },
+          {
+            "slug": "fallen-tree",
+            "title": "Fallen Agarwood: After the tree falls, it begins to mature",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "bury",
+        "name": "Burial environment",
+        "children": [
+          {
+            "slug": "water-sink",
+            "title": "Agarwood: What will its aroma become after being soaked in water for decades?",
+            "wip": false
+          },
+          {
+            "slug": "soil-sink",
+            "title": "Agarwood in the soil: buried in the soil for decades, in exchange for a quiet warmth",
+            "wip": false
+          },
+          {
+            "slug": "sand-sink",
+            "title": "Sand-sinking agarwood: the middle-of-the-road between earth-sinking and water-sinking",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "special",
+        "name": "",
+        "children": [
+          {
+            "slug": "resin-kinds",
+            "title": "How is agarwood formed? The six ways of creating fragrance are clearly distinguished at once",
+            "wip": false
+          },
+          {
+            "slug": "insect-hole",
+            "title": "Insect-eaten Agarwood: The holes eaten by insects are where the value lies",
+            "wip": false
+          },
+          {
+            "slug": "artificial-resin",
+            "title": "Can artificially inoculated agarwood be considered real agarwood?",
+            "wip": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "origin",
+    "name": "Production area strains",
+    "slug": "origin",
+    "icon": "🗺️",
+    "desc": "There are two major systems: Hui'an system and Xingzhou system, and the terroir of major producing areas such as Vietnam, China, Indochina, Indonesia, and Malaysia.",
+    "groups": [
+      {
+        "id": "system",
+        "name": "strain system",
+        "children": [
+          {
+            "slug": "hui-an-system",
+            "title": "Hui'an agarwood: the mainstream Chinese aesthetic of freshness, elegance and coolness",
+            "wip": false
+          },
+          {
+            "slug": "star-island-system",
+            "title": "Xingzhou series agarwood: sweet, thick and rich, the main supplier in the global market",
+            "wip": false
+          },
+          {
+            "slug": "two-systems",
+            "title": "Hui'an system and Xingzhou system are actually the flavors of two ports.",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "vietnam",
+        "name": "Vietnam",
+        "children": [
+          {
+            "slug": "vietnam-agarwood",
+            "title": "",
+            "wip": false
+          },
+          {
+            "slug": "nha-trang",
+            "title": "Nha Trang Agarwood: A place name that supports the market of Vietnamese incense",
+            "wip": false
+          },
+          {
+            "slug": "fusen-red-soil",
+            "title": "Fusen Red Clay: Rare Agarwood Buried by Red Clay",
+            "wip": false
+          },
+          {
+            "slug": "hue-agarwood",
+            "title": "Hue Agarwood: A calm fragrance left over from the Nguyen Dynasty court",
+            "wip": false
+          },
+          {
+            "slug": "quang-binh",
+            "title": "Quang Binh Agarwood: sweet, thick and cool grown in limestone mountains",
+            "wip": false
+          },
+          {
+            "slug": "khang-hoa",
+            "title": "Khanh Hoa Agarwood: The essence of Nha Trang Agarwood, the representative of sweetness and coolness",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "china",
+        "name": "China",
+        "children": [
+          {
+            "slug": "hainan-agarwood",
+            "title": "Hainan agarwood: the top incense in ancient books, now almost only afforestation materials remain",
+            "wip": false
+          },
+          {
+            "slug": "guangdong-agarwood",
+            "title": "Wanxiang: Agarwood from Dongguan, Guangdong, was once a major export",
+            "wip": false
+          },
+          {
+            "slug": "yunnan-agarwood",
+            "title": "Yunnan agarwood: a production area on the edge of distribution, with the most obvious wildness",
+            "wip": false
+          },
+          {
+            "slug": "taiwan-agarwood",
+            "title": "Taiwan does not produce agarwood, but it is one of the most incense-savvy markets in the Chinese world.",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "indochina",
+        "name": "Indochina",
+        "children": [
+          {
+            "slug": "cambodia-agarwood",
+            "title": "Cambodian Agarwood: Honey-sweetness raised in the Cardamom Mountains",
+            "wip": false
+          },
+          {
+            "slug": "laos-agarwood",
+            "title": "Agarwood from Laos: The fragrance is not inferior to that of neighboring countries, but its reputation is much less",
+            "wip": false
+          },
+          {
+            "slug": "myanmar-agarwood",
+            "title": "",
+            "wip": false
+          },
+          {
+            "slug": "thailand-agarwood",
+            "title": "Thai agarwood: the most mature technology, mild and sweet aroma",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "indonesia",
+        "name": "Indonesia",
+        "children": [
+          {
+            "slug": "indonesia-agarwood",
+            "title": "Indonesian agarwood: the cornerstone of global supply, ranging from thick and sweet to earthy",
+            "wip": false
+          },
+          {
+            "slug": "kalimantan",
+            "title": "Kalimantan agarwood: the largest output and the largest quality gap",
+            "wip": false
+          },
+          {
+            "slug": "daraq-agarwood",
+            "title": "",
+            "wip": false
+          },
+          {
+            "slug": "manilau",
+            "title": "Manilao: Old name for West Kalimantan, a thick sweet",
+            "wip": false
+          },
+          {
+            "slug": "aceh",
+            "title": "Aceh Agarwood: Strong, sweet, medicinal aroma, the name of the northern tip of Sumatra",
+            "wip": false
+          },
+          {
+            "slug": "ilian-papua",
+            "title": "Papua Agarwood: Another genus, another fragrance",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "malaysia",
+        "name": "Malaysia",
+        "children": [
+          {
+            "slug": "malaysia-east",
+            "title": "East Malaysia Agarwood: Sarawak and Sabah, the production areas in northern Borneo",
+            "wip": false
+          },
+          {
+            "slug": "malaysia-west",
+            "title": "West Malaysian Agarwood: sweet yet cool, the homeland of Malay Agarwood",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "others",
+        "name": "Other producing areas",
+        "children": [
+          {
+            "slug": "brunei",
+            "title": "Brunei Agarwood: The country is small but the forest is very old",
+            "wip": false
+          },
+          {
+            "slug": "india-agarwood",
+            "title": "Indian agarwood: one of the starting points of agarwood civilization",
+            "wip": false
+          },
+          {
+            "slug": "bangladesh-agarwood",
+            "title": "Bengal Agarwood: The sweet, thick soil of the South Asian rainforest",
+            "wip": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quality",
+    "name": "Grade and quality",
+    "slug": "quality",
+    "icon": "🏆",
+    "desc": "Qinan classification, submersible grade, oil content and oil line texture and other grade judgments.",
+    "groups": [
+      {
+        "id": "qinan",
+        "name": "Qinan classification",
+        "children": [
+          {
+            "slug": "qi-nan-overview",
+            "title": "What is Qinan? It's not a tree species, it's a fragrant state",
+            "wip": false
+          },
+          {
+            "slug": "white-qi-nan",
+            "title": "Bai Qinan: The first of Qinan and the most difficult one to test",
+            "wip": false
+          },
+          {
+            "slug": "green-qi-nan",
+            "title": "Green Qinan: the most balanced one between coolness and sweetness",
+            "wip": false
+          },
+          {
+            "slug": "purple-qi-nan",
+            "title": "Purple Qinan: pungent and anesthetic aroma, the rarest color",
+            "wip": false
+          },
+          {
+            "slug": "yellow-qi-nan",
+            "title": "Huang Qinan: The sweetest, the least pungent, the best color to get started with",
+            "wip": false
+          },
+          {
+            "slug": "black-qi-nan",
+            "title": "Hei Qinan: The oil is the darkest and has the most imitations.",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "sinking",
+        "name": "Submersible level",
+        "children": [
+          {
+            "slug": "sinking-grade",
+            "title": "Agarwood: the physical result of oil filling the pores",
+            "wip": false
+          },
+          {
+            "slug": "nine-parts-sink",
+            "title": "Jiufen Shen: The difference is only one dime, and the price difference is two or three times.",
+            "wip": false
+          },
+          {
+            "slug": "floating-grade",
+            "title": "Floating and semi-sinking: more than 80% of daily materials in the market",
+            "wip": false
+          },
+          {
+            "slug": "grading-standards",
+            "title": "Agarwood classification: no international standards, only three sets of local languages",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "oil",
+        "name": "Grease and Texture",
+        "children": [
+          {
+            "slug": "oil-content",
+            "title": "How to estimate fat content? Three evidences: density, oil line, and combustion",
+            "wip": false
+          },
+          {
+            "slug": "oil-line",
+            "title": "What is the oil line saying? Those are the traces of resin passing through",
+            "wip": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "form",
+    "name": "",
+    "slug": "form",
+    "icon": "🧴",
+    "desc": "Different agarwood products and usage forms including logs, beads, powder, incense sticks, carvings, essential oils, etc.",
+    "groups": [
+      {
+        "id": "raw",
+        "name": "Raw materials",
+        "children": [
+          {
+            "slug": "raw-wood",
+            "title": "Agarwood logs: the largest amount of information and the most difficult to bid",
+            "wip": false
+          },
+          {
+            "slug": "bead-material",
+            "title": "",
+            "wip": false
+          },
+          {
+            "slug": "fragments",
+            "title": "Agarwood scraps: leftovers, actually an affordable daily ration",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "beads",
+        "name": "string of beads",
+        "children": [
+          {
+            "slug": "agarwood-beads",
+            "title": "Agarwood Bracelet: A form that combines wearing and tasting incense",
+            "wip": false
+          },
+          {
+            "slug": "buddha-beads",
+            "title": "Agarwood Buddha Beads: The Attention and Daily Care of One Hundred and Eight Agarwood Buddha Beads",
+            "wip": false
+          },
+          {
+            "slug": "bead-size-count",
+            "title": "How many agarwood bracelets are right? Calculate the geometry first, then talk about the meaning.",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "incense",
+        "name": "",
+        "children": [
+          {
+            "slug": "agarwood-powder",
+            "title": "How to use agarwood powder? Number of items, authenticity and preservation are explained clearly at once",
+            "wip": false
+          },
+          {
+            "slug": "incense-stick",
+            "title": "How to choose agarwood incense? Look at the ashes, see the smoke, smell the cold incense",
+            "wip": false
+          },
+          {
+            "slug": "coil-cone",
+            "title": "Coiled incense and tower incense: exchange burning time for a whole period of silence",
+            "wip": false
+          },
+          {
+            "slug": "incense-pill",
+            "title": "Agarwood incense pills: The ancients’ method of kneading incense into a ball",
+            "wip": false
+          },
+          {
+            "slug": "incense-seal",
+            "title": "Xiangzhuan: spread the fragrant powder into a character and burn it slowly",
+            "wip": false
+          },
+          {
+            "slug": "incense-brand",
+            "title": "Agarwood incense brand: a quiet way to wear incense on your body",
+            "wip": false
+          },
+          {
+            "slug": "incense-sachet",
+            "title": "Agarwood sachet: a gentle method that uses body temperature to diffuse fragrance without burning or fumigating it.",
+            "wip": false
+          },
+          {
+            "slug": "agarwood-pillow",
+            "title": "Agarwood Pillow: What it sells is smell and support, not curative effect",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "craft",
+        "name": "Process and Extraction",
+        "children": [
+          {
+            "slug": "carving-agarwood",
+            "title": "Agarwood carvings: what you buy is an ensemble of materials and workmanship",
+            "wip": false
+          },
+          {
+            "slug": "agarwood-slice",
+            "title": "Agarwood slices: spread out the logs, the information is the most transparent",
+            "wip": false
+          },
+          {
+            "slug": "agarwood-oil",
+            "title": "Agarwood essential oil: The oil yield is less than 1%, so it is expensive",
+            "wip": false
+          },
+          {
+            "slug": "agarwood-paste",
+            "title": "Agarwood Ointment: One drop of concentrated fragrance that lasts all day",
+            "wip": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "way",
+    "name": "Scents and scents",
+    "slug": "way",
+    "icon": "🕯️",
+    "desc": "",
+    "groups": [
+      {
+        "id": "method",
+        "name": "How to taste fragrance",
+        "children": [
+          {
+            "slug": "appreciation-ways",
+            "title": "The same piece of agarwood, if you change the way, you will have a different face",
+            "wip": false
+          },
+          {
+            "slug": "indirect-heating",
+            "title": "",
+            "wip": false
+          },
+          {
+            "slug": "electric-heating",
+            "title": "Electric incense: turning scent tasting into a repeatable experiment",
+            "wip": false
+          },
+          {
+            "slug": "direct-burn",
+            "title": "Burning incense in an open fire: Thirty seconds to get the answer, thirty seconds to burn the details",
+            "wip": false
+          },
+          {
+            "slug": "smell-raw",
+            "title": "Raw and wet smells: Don’t light the fire, listen to what it says first",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "kodo",
+        "name": "Incense culture",
+        "children": [
+          {
+            "slug": "incense-seat",
+            "title": "Fragrance Feast: A group of people are willing to be quiet for twenty minutes for a fragrance",
+            "wip": false
+          },
+          {
+            "slug": "kodo-ritual",
+            "title": "",
+            "wip": false
+          },
+          {
+            "slug": "song-incense",
+            "title": "How did literati in the Song Dynasty use incense? Burning incense, ordering tea, hanging pictures, arranging flowers",
+            "wip": false
+          },
+          {
+            "slug": "japan-kodo",
+            "title": "Japanese Incense Path: Turn scenting into a lifelong practice",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "apply",
+        "name": "Incense application",
+        "children": [
+          {
+            "slug": "religious-incense",
+            "title": "Why Buddhism and Taoism use agarwood",
+            "wip": false
+          },
+          {
+            "slug": "incense-health",
+            "title": "Savor fragrance and maintain health: Let me make it clear first, fragrance is not medicine",
+            "wip": false
+          },
+          {
+            "slug": "home-incense",
+            "title": "Home fragrance: lighter, shorter, and more airy",
+            "wip": false
+          },
+          {
+            "slug": "tea-incense",
+            "title": "Tea and fragrance: two slow arts, how to pair them without overshadowing each other",
+            "wip": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "appraisal",
+    "name": "Appreciation and identification of forgeries",
+    "slug": "appraisal",
+    "icon": "🔍",
+    "desc": "Look at the texture, smell the fragrance, submerge test, burn test and other identification methods to identify true and false agarwood.",
+    "groups": [
+      {
+        "id": "identify",
+        "name": "Identification method",
+        "children": [
+          {
+            "slug": "how-to-identify",
+            "title": "Agarwood identification: five levels, most of the fakes can be screened out in one hour",
+            "wip": false
+          },
+          {
+            "slug": "look-grain",
+            "title": "Identify agarwood by its texture: the oil line is an anatomical record, not a decoration",
+            "wip": false
+          },
+          {
+            "slug": "smell-identify",
+            "title": "",
+            "wip": false
+          },
+          {
+            "slug": "water-test",
+            "title": "Submersible test: can screen out half of the fakes and can also deceive yourself",
+            "wip": false
+          },
+          {
+            "slug": "burn-test",
+            "title": "Burn test method: What burns is the burning behavior, not the whole truth",
+            "wip": false
+          },
+          {
+            "slug": "gcms-analysis",
+            "title": "Analysis of agarwood components: What can the instrument prove and what cannot",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "judge",
+        "name": "quality judgment",
+        "children": [
+          {
+            "slug": "oil-judge",
+            "title": "Grease judgment: no single number, only three estimation methods",
+            "wip": false
+          },
+          {
+            "slug": "grade-identify",
+            "title": "How to grade agarwood? There are three sets of languages ​​on the market, and if you mix them, you will get into quarrels.",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "fake",
+        "name": "",
+        "children": [
+          {
+            "slug": "fake-agarwood",
+            "title": "Fake agarwood is not one thing, but five industrial chains",
+            "wip": false
+          },
+          {
+            "slug": "pressed-oil",
+            "title": "Pressed oil fragrance: full weight, jet black, maybe just poured in",
+            "wip": false
+          },
+          {
+            "slug": "medicine-sink",
+            "title": "",
+            "wip": false
+          },
+          {
+            "slug": "origin-fake",
+            "title": "Counterfeit origin: For the same grade, the price difference can be three times",
+            "wip": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "industry",
+    "name": "Industry and Market",
+    "slug": "industry",
+    "icon": "🛒",
+    "desc": "Price quotes, purchasing guides, certificates, preservation collections, auction markets and professional appraisals.",
+    "groups": [
+      {
+        "id": "market",
+        "name": "Quote market",
+        "children": [
+          {
+            "slug": "agarwood-price",
+            "title": "How to calculate the price of agarwood: five variables determine everything",
+            "wip": false
+          },
+          {
+            "slug": "auction-market",
+            "title": "Agarwood Auction: How did the sky-high price come about, and where is the premium hidden?",
+            "wip": false
+          },
+          {
+            "slug": "collection-investment",
+            "title": "Agarwood Collection: Buy what you like first, then talk about adding value",
+            "wip": false
+          },
+          {
+            "slug": "oud-perfume",
+            "title": "Oud perfume: fragrance, trade name, or real agarwood",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "buy",
+        "name": "Buying guide",
+        "children": [
+          {
+            "slug": "buy-guide",
+            "title": "How to buy agarwood: a process that can be completed in five minutes",
+            "wip": false
+          },
+          {
+            "slug": "certificate",
+            "title": "Is the agarwood certificate credible? What does it prove and what it cannot prove?",
+            "wip": false
+          },
+          {
+            "slug": "beginner-guide",
+            "title": "A beginner’s guide to agarwood: first build your nose, then open your wallet",
+            "wip": false
+          },
+          {
+            "slug": "trade-contract",
+            "title": "Agarwood Sales Contract: Write down the consensus and the transaction will be easy",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "keep",
+        "name": "Save favorites",
+        "children": [
+          {
+            "slug": "storage",
+            "title": "Agarwood preservation: stability is more important than anything else",
+            "wip": false
+          },
+          {
+            "slug": "curing",
+            "title": "Agarwood care: maturation does not mean leaving it alone",
+            "wip": false
+          },
+          {
+            "slug": "appraiser",
+            "title": "Agarwood Appraisal: Divide it into comparable elements to determine the price",
+            "wip": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "law",
+    "name": "Regulations and Conservation",
+    "slug": "law",
+    "icon": "⚖️",
+    "desc": "CITES international convention, endangered status, sustainable incense harvesting and agarwood import and export regulations.",
+    "groups": [
+      {
+        "id": "conserve",
+        "name": "Conservation and sustainability",
+        "children": [
+          {
+            "slug": "cites-conservation",
+            "title": "CITES and Agarwood: Why do you need to read the documents when buying an incense stick?",
+            "wip": false
+          },
+          {
+            "slug": "endangered",
+            "title": "Agarwood trees are endangered: the harvesting rate has long exceeded the generation rate",
+            "wip": false
+          },
+          {
+            "slug": "sustainable",
+            "title": "Sustainable incense picking: not a slogan, but a supply chain issue",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "regulation",
+        "name": "regulations",
+        "children": [
+          {
+            "slug": "trade-regulation",
+            "title": "A map of regulations for agarwood trading: What needs to be licensed and what cannot be said",
+            "wip": false
+          },
+          {
+            "slug": "export-rule",
+            "title": "Import and export of agarwood: whether it can be sold depends on whether the source can be proven",
+            "wip": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "culture",
+    "name": "History and Culture",
+    "slug": "culture",
+    "icon": "📜",
+    "desc": "The thousand-year history of agarwood, spice trade, traditional Chinese medicine, literary allusions and the beauty of oriental incense culture.",
+    "groups": [
+      {
+        "id": "history",
+        "name": "Historical origin",
+        "children": [
+          {
+            "slug": "agarwood-history",
+            "title": "The history of agarwood: a two-thousand-year-old incense road",
+            "wip": false
+          },
+          {
+            "slug": "silk-road",
+            "title": "Agarwood and the Spice Trade: Two Incense Routes by Sea and Land",
+            "wip": false
+          },
+          {
+            "slug": "royal-agarwood",
+            "title": "Royalty and Agarwood: Why the Court Must Use It",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "culture2",
+        "name": "cultural connotation",
+        "children": [
+          {
+            "slug": "agarwood-tcm",
+            "title": "The position of agarwood in traditional Chinese medicine: medicine is medicine, fragrance is fragrance",
+            "wip": false
+          },
+          {
+            "slug": "agarwood-literature",
+            "title": "Agarwood literature and allusions: the incense in poetry",
+            "wip": false
+          },
+          {
+            "slug": "agarwood-zen",
+            "title": "Agarwood and Zen Meditation: One Incense, Ten Minutes of Concentration",
+            "wip": false
+          },
+          {
+            "slug": "modern-use",
+            "title": "Modern uses of agarwood: from temples to living rooms and yoga mats",
+            "wip": false
+          },
+          {
+            "slug": "incense-civilization",
+            "title": "Incense culture and civilization: why every ancient civilization burned incense",
+            "wip": false
+          },
+          {
+            "slug": "middle-east-oud",
+            "title": "Oud in the Middle East and Islam: Not a Luxury, but an Everyday Life",
+            "wip": false
+          },
+          {
+            "slug": "agarwood-tea",
+            "title": "Agarwood tea: leaf tea, boiled water, flavored tea, first find out which one you are drinking",
+            "wip": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "news",
+    "name": "Current Affairs and Trends",
+    "slug": "news",
+    "icon": "📰",
+    "desc": "Agarwood news interpretation of 2026 seizures, auctions, origin policies, export licenses and latest research.",
+    "groups": [
+      {
+        "id": "policy",
+        "name": "Policy supervision",
+        "children": [
+          {
+            "slug": "customs-seizures-2026",
+            "title": "Record of the Agarwood Investigation in 2026: If you bring a bracelet back to China, it may be confiscated and you may be punished",
+            "wip": false
+          },
+          {
+            "slug": "guangdong-cites-export-2026",
+            "title": "Artificial white wood incense obtained the CITES certificate for the first time: How did the first order exported to the United Arab Emirates come about?",
+            "wip": false
+          },
+          {
+            "slug": "malaysia-mycites-2026",
+            "title": "Malaysia CITES fully online from 2026: Exporters need to make up for their mistakes",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "market2",
+        "name": "Market auction",
+        "children": [
+          {
+            "slug": "qinan-auction-2026",
+            "title": "One gram HKD 6,188: What does the 2.5 kilogram Qinanshan in the 2026 autumn auction mean?",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "science",
+        "name": "",
+        "children": [
+          {
+            "slug": "science-sinking-density-2026",
+            "title": "",
+            "wip": false
+          },
+          {
+            "slug": "fungal-induction-2026",
+            "title": "Day 14 after inoculation is key: a new timetable for fungal induction of incense",
+            "wip": false
+          },
+          {
+            "slug": "gcms-origin-2026",
+            "title": "Does GC-MS verify origin: nine markers and its limits in 2026",
+            "wip": false
+          }
+        ]
+      },
+      {
+        "id": "supply",
+        "name": "Origin and supply",
+        "children": [
+          {
+            "slug": "hainan-plantation-2026",
+            "title": "Hainan cuts the fragrant growth period from 7 years to 3 years: the real problem after 150,000 acres",
+            "wip": false
+          },
+          {
+            "slug": "india-agarwood-2026",
+            "title": "India’s 150 million agarwood trees: the next big supplier, or the next bubble",
+            "wip": false
+          },
+          {
+            "slug": "philippines-agarwood-2026",
+            "title": "The Philippines regards agarwood as a rural industry: a tripartite struggle between provincial governors, farmers and foreign investment",
+            "wip": false
+          }
+        ]
+      }
+    ]
+  }
+]

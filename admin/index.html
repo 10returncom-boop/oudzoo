@@ -13,7 +13,7 @@
 <meta property="og:title" content="商店後台管理系統｜訂單・金流・物流・對帳">
 <meta property="og:description" content="331 站群商店後台：訂單查詢、金流開關、物流出貨、逾期清理與 CSV 對帳匯出，僅限授權人員使用。">
 <meta property="og:url" content="https://oudzoo.com/admin/">
-<meta property="og:image" content="https://oudzoo.com/assets/og/og-agarwood-admin.jpg">
+<meta property="og:image" content="https://oudzoo.com/assets/img/og/og-home-hero-shot-1200x630-01.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="商店後台管理系統">
@@ -139,8 +139,20 @@ tr.row:hover{background:#f7faff}
   th:nth-child(3),td:nth-child(3),th:nth-child(5),td:nth-child(5){display:none}
 }
 </style>
+<!-- LANGPAIR:S -->
+<link rel="alternate" hreflang="zh-Hant" href="https://oudzoo.com/admin/">
+<link rel="alternate" hreflang="en" href="https://oudzoo.com/en/admin/">
+<link rel="alternate" hreflang="x-default" href="https://oudzoo.com/admin/">
+<!-- LANGPAIR:E -->
+<style id='lx-switch-css'>.lx-switch{display:inline-flex;align-items:center;align-self:center;flex:0 0 auto;order:9999;height:1.9em;margin-left:10px;padding-left:10px;border-left:1px solid rgba(128,128,128,.42);color:inherit;opacity:.82;font-family:inherit;font-size:12px;font-weight:inherit;letter-spacing:.1em;line-height:1;text-decoration:none;white-space:nowrap}.lx-switch:hover,.lx-switch:focus-visible{opacity:1}@media(max-width:640px){.lx-switch{margin-left:6px;padding-left:6px;font-size:12px}}</style>
 </head>
 <body>
+
+
+
+
+
+
 
 <!-- 登入層：只有輸入管理權杖才進得去；權杖存在 sessionStorage，關掉瀏覽器即失效 -->
 <div id="gate">
@@ -158,6 +170,10 @@ tr.row:hover{background:#f7faff}
 </div>
 
 <header class="top">
+<!-- LANGSW:S --><a class="lx-switch" href="../en/admin/" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English">EN</a><!-- LANGSW:E -->
+
+
+
   <div class="top-inner">
     <div class="logo"><span class="dot"></span> 商店後台</div>
     <span class="site mono" id="siteLabel">—</span>
@@ -166,6 +182,8 @@ tr.row:hover{background:#f7faff}
     <button class="btn btn-sm" id="refreshBtn">重新整理</button>
     <button class="btn btn-sm" id="logoutBtn">登出</button>
   </div>
+
+
 </header>
 
 <main>
@@ -762,5 +780,7 @@ tr.row:hover{background:#f7faff}
 
 <!-- PA-ENTRY:START -->
 <!-- PA-ENTRY:END -->
+
+
 </body>
 </html>

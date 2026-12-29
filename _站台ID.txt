@@ -1,0 +1,4 @@
+id: oudzoo.com
+folder: oudzoo.com
+root: EN21
+note: 這個代號固定不變，資料夾改名或搬移都不要改它。

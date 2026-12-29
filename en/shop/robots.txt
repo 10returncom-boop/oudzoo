@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /shop/api/
+
+# This site is a single-file SPA (#/category/... is a hash route and cannot be seen on the server side).
+# Shopping cart/checkout/query pages and category pages without products are changed to the meta robots tag noindex in the page.

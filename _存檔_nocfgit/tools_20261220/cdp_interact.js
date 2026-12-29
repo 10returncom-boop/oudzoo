@@ -1,0 +1,25 @@
+const http=require("http");
+const req=(p,m="PUT")=>new Promise((res,rej)=>{const r=http.request({host:"127.0.0.1",port:9222,path:p,method:m},s=>{let d="";s.on("data",c=>d+=c);s.on("end",()=>res(d));});r.on("error",rej);r.end();});
+(async()=>{
+ const t=JSON.parse(await req("/json/new?about:blank"));
+ const ws=new WebSocket(t.webSocketDebuggerUrl); let id=0; const w=new Map(); const errs=[];
+ ws.onmessage=e=>{const m=JSON.parse(e.data); if(m.id&&w.has(m.id)){w.get(m.id)(m);w.delete(m.id);} if(m.method==="Runtime.exceptionThrown") errs.push(m.params.exceptionDetails.text);};
+ const send=(me,pa={})=>new Promise(r=>{const i=++id;w.set(i,r);ws.send(JSON.stringify({id:i,method:me,params:pa}));});
+ await new Promise(r=>ws.onopen=r);
+ await send("Runtime.enable");await send("Page.enable");await send("Network.enable");
+ await send("Network.setCacheDisabled",{cacheDisabled:true});
+ await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ await send("Page.navigate",{url:"http://127.0.0.1:8099/index.html?nc="+Date.now()}); await new Promise(r=>setTimeout(r,3000));
+ const ev=async e=>(await send("Runtime.evaluate",{expression:e,returnByValue:true,awaitPromise:true})).result?.result?.value;
+ const step1=await ev(`(()=>{const t=document.getElementById('latestCarousel');return {before:t.scrollLeft, dots:document.querySelectorAll('.car-dots button').length, on:document.querySelector('.car-dots button.on')?.dataset.p};})()`);
+ await ev(`document.querySelector('[data-car="next"]').click()`); await new Promise(r=>setTimeout(r,900));
+ const step2=await ev(`(()=>{const t=document.getElementById('latestCarousel');return {afterNext:t.scrollLeft, on:document.querySelector('.car-dots button.on')?.dataset.p};})()`);
+ await ev(`document.querySelectorAll('.car-dots button')[3].click()`); await new Promise(r=>setTimeout(r,900));
+ const step3=await ev(`document.querySelector('.car-dots button.on')?.dataset.p`);
+ const d1=await ev(`document.getElementById('dailyTitle').textContent`);
+ await ev(`document.getElementById('dailyShuffle').click()`); await new Promise(r=>setTimeout(r,700));
+ const d2=await ev(`({t:document.getElementById('dailyTitle').textContent, href:document.getElementById('dailyLink').getAttribute('href')})`);
+ const anchor=await ev(`(()=>{document.querySelector('a[href="#latest"]').click(); return Math.round(document.getElementById('latest').getBoundingClientRect().top);})()`);
+ console.log(JSON.stringify({step1,step2,step3,d1,d2,anchorTopAfterClick:anchor,errs},null,2));
+ ws.close();process.exit(0);
+})();

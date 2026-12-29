@@ -15,3 +15,37 @@ sitemap.xml.bak-*
 *.md
 *.ps1
 *.py
+
+# ---- 325 標準不上傳清單（20261229 統一補上）----
+_*/
+**/_*/
+_*.txt
+_*.md
+_*.py
+_*.zip
+_*.7z
+_*.rar
+_*.out
+_*.ps1
+_pay-inline.js
+.bak*
+.gitignore
+.gitignore.*
+.git/
+.github/
+.wrangler/
+node_modules/
+*.docx
+*.csv
+*.xlsx
+*.zip
+*.7z
+*.rar
+*.bat
+*.log
+*.bak
+*.bak-*
+
+# nocfgit 資料夾與任意層 _ 資料夾
+**/*_nocfgit*/
+**/*_nocfgit*
