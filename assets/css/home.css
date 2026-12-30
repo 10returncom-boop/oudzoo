@@ -569,3 +569,15 @@ html[lang="en"] .hero-full h1 .hz-line{font-size:clamp(24px,3vw,40px)!important}
 @media (max-width:720px){
   .hero-full .hero-full-inner{padding-top:28px!important}
 }
+
+/* 20261231 hero 副標縮小（只改手機，桌機不動） */
+@media (max-width:720px){
+  .hero-full h1 .hz-brand{font-size:clamp(50px,14.4vw,64px)!important}
+  .hero-full h1 .hz-line{
+    font-size:clamp(17px,5.4vw,22px)!important;
+    letter-spacing:.08em!important;text-indent:.08em!important;
+    margin-top:.46em!important;line-height:1.45!important;
+  }
+  html[lang="en"] .hero-full h1 .hz-brand{font-size:clamp(44px,12.6vw,56px)!important}
+  html[lang="en"] .hero-full h1 .hz-line{font-size:clamp(14px,4.4vw,18px)!important;letter-spacing:.05em!important;text-indent:.05em!important}
+}
