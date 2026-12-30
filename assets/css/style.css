@@ -825,3 +825,11 @@ body.has-hero .site-header,body.has-hero .site-footer{padding-inline:clamp(16px,
 .fab-stack:not(.is-open):not(:hover){max-height:44px!important;overflow:hidden!important}
 .fab-stack.is-open,.fab-stack:hover{max-height:none!important}
 .fab-stack:not(.is-open):not(:hover)>.fab:not(.fab-toggle){display:none!important}
+
+/* 20261231 頁首品牌字改黃色 */
+body .site-header .brand-name{
+  color:#f6cf79!important;
+  -webkit-text-fill-color:#f6cf79!important;
+  text-shadow:0 1px 0 rgba(60,36,10,.85),0 2px 5px rgba(0,0,0,.55)!important;
+}
+body .site-header a:hover .brand-name{color:#ffe6a8!important;-webkit-text-fill-color:#ffe6a8!important}
