@@ -543,3 +543,74 @@ a[href*="/shop/"],a[href$="/shop"],[href*="shop/index.html"]{display:none!import
 /* mega 子分類標題：可點 */
 a.mega-grp { display: block; color: var(--ink); text-decoration: none; }
 a.mega-grp:hover { color: var(--gold-2); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== 20261230 全站圓體字（Huninn 粉圓體 + 系統圓體後備） ===== */
+:root{
+  --font-round:'Huninn','jf open 粉圓','jf-openhuninn','GenJyuuGothic','源柔ゴシック',
+    'Yuanti TC','圓體-繁','微軟正黑體','Microsoft JhengHei','Noto Sans TC',system-ui,sans-serif;
+}
+html,body,body *:not(code):not(pre):not(kbd):not(samp):not(i):not(.material-symbols-outlined){
+  font-family:var(--font-round)!important;
+}
+code,pre,kbd,samp{font-family:ui-monospace,SFMono-Regular,Menlo,monospace!important}
+h1,h2,h3,h4,h5,h6,.brand,.site-title,.hero-full h1,.section-title{letter-spacing:.02em}
+
+/* ===== 20261230 頁首搜尋框收成圖示（不顯示文字，聚焦才展開） ===== */
+.header-tools .search-box{position:relative;display:flex;align-items:center}
+.header-tools .search-box input[type="search"]{
+  width:40px;height:40px;padding:0 0 0 38px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--hairline);background-color:var(--card);
+  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a7250' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.2'/%3E%3Cpath d='M15.6 15.6 21 21'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:11px center;background-size:18px 18px;
+  color:transparent;caret-color:var(--text);
+  transition:width .22s ease,padding .22s ease,box-shadow .16s ease,border-color .16s ease;
+}
+.header-tools .search-box input[type="search"]::placeholder{color:transparent;opacity:0}
+.header-tools .search-box input[type="search"]:focus{
+  width:clamp(190px,24vw,280px);padding:8px 16px 8px 38px;cursor:text;
+  color:var(--text);outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft);
+}
+.header-tools .search-box input[type="search"]:focus::placeholder{opacity:0}
+.header-tools .search-box .autocomplete{left:0}
+
+/* 20261230 浮動鈕：三顆真正合併成一顆膠囊（單一外框、內部分隔線，header/sidebar 不動） */
+.fab-stack{position:fixed!important;right:20px!important;bottom:18px!important;z-index:1080!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;
+  width:46px!important;padding:0!important;border-radius:23px!important;overflow:hidden!important;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold))!important;
+  border:1px solid rgba(150,120,60,.35)!important;
+  box-shadow:0 8px 20px rgba(70,52,24,.26)!important}
+.fab{width:46px!important;height:44px!important;border-radius:0!important;border:0!important;
+  display:grid!important;place-items:center!important;font-size:17px!important;line-height:1!important;
+  background:transparent!important;color:#241a11!important;box-shadow:none!important;cursor:pointer!important;
+  transition:background .15s!important}
+.fab + .fab{border-top:1px solid rgba(120,90,40,.25)!important}
+.fab:hover{background:rgba(255,255,255,.22)!important;transform:none!important;filter:none!important}
+.fab:first-child{border-top:0!important}
+.fab.hidden{display:none!important}
+@media(max-width:720px){
+  .fab-stack{right:14px!important;bottom:14px!important;width:44px!important;border-radius:22px!important}
+  .fab{width:44px!important;height:42px!important;font-size:16px!important}
+}
+
+/* 20261230 手機頁首品牌字：Oudzoo 奧的族沉香 完整顯示（不省略號） */
+@media(max-width:720px){
+  .site-header .brand-name{
+    font-size:clamp(13px,3.5vw,15px)!important;
+    letter-spacing:.01em!important;
+    white-space:nowrap!important;
+    overflow:visible!important;
+    text-overflow:clip!important;
+    max-width:none!important;
+  }
+  .site-header .brand{gap:6px!important;min-width:0!important}
+  .site-header .brand-mark{width:24px!important;height:24px!important}
+}
+
+/* 20261230 首頁 hero 全版不留邊（外框拉到滿版，消除左右米色邊） */
+body.has-hero .frame{
+  max-width:none!important;margin:0!important;border-left:0!important;border-right:0!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+body.has-hero .hero-full{width:100%!important;margin-inline:0!important}
+body.has-hero .site-header,body.has-hero .site-footer{padding-inline:clamp(16px,3.4vw,54px)}
