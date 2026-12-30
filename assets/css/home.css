@@ -543,3 +543,29 @@ html[lang="en"] .hero-full h1 .hz-line{font-size:clamp(24px,3vw,40px)!important}
   html[lang="en"] .hero-full h1 .hz-brand{font-size:clamp(52px,14vw,72px)!important}
   html[lang="en"] .hero-full h1 .hz-line{font-size:clamp(18px,5.4vw,26px)!important}
 }
+
+/* 20261230 hero 文字往下移（避免被 sticky 頁首遮住） */
+.hero-full .hero-full-inner{padding-top:44px!important}
+@media (max-width:720px){
+  .hero-full .hero-full-inner{padding-top:78px!important}
+}
+
+/* 20261230 手機：搜尋鈕從頁首搬到「最新文章」標題列 */
+.sec-search{display:none}
+@media (max-width:720px){
+  .site-header .header-tools .search-box{display:none!important}
+  .site-header .lx-switch{margin-left:auto!important}
+  .home-latest-head{align-items:center!important;gap:10px!important}
+  .home-latest-head .latest-more{margin-left:auto!important}
+  .sec-search{display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:50%!important;
+    background:linear-gradient(180deg,#fffdf6 0%,#f7e8ca 55%,#ecd4a8 100%)!important;
+    border:1px solid rgba(180,140,70,.55)!important;color:#6b4a18!important;text-decoration:none!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 6px rgba(120,90,40,.2)!important}
+  .sec-search svg{width:19px!important;height:19px!important}
+}
+
+/* 20261230 hero 文字再上移 50px（手機 78 → 28） */
+@media (max-width:720px){
+  .hero-full .hero-full-inner{padding-top:28px!important}
+}

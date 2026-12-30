@@ -621,3 +621,198 @@ body.has-hero .frame{
 }
 body.has-hero .hero-full{width:100%!important;margin-inline:0!important}
 body.has-hero .site-header,body.has-hero .site-footer{padding-inline:clamp(16px,3.4vw,54px)}
+
+
+
+
+
+/* 20261230 頁首 v5：全咖啡色立體＋白色字＋按鈕底色統一＋手機加高 */
+.site-header{
+  background:
+    radial-gradient(130% 150% at 50% -25%, rgba(255,231,183,.28) 0%, rgba(255,231,183,0) 62%),
+    linear-gradient(180deg,#63401f 0%,#57371b 16%,#4a2c13 48%,#3f2410 76%,#361f0d 100%)!important;
+  backdrop-filter:none!important;
+  border-top:0!important;
+  border-bottom:1px solid #2a1709!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,240,210,.5),
+    inset 0 3px 6px rgba(255,226,170,.18),
+    inset 0 -4px 9px rgba(0,0,0,.55),
+    inset 0 -1px 0 rgba(255,214,150,.22),
+    0 3px 0 #241407,
+    0 12px 24px rgba(28,16,4,.38)!important;
+}
+/* 文字一律白 */
+.site-header .brand-name{color:#fff!important;-webkit-text-fill-color:#fff!important;
+  text-shadow:0 2px 0 rgba(24,12,3,.65),0 4px 6px rgba(0,0,0,.4)!important}
+.site-header .brand-sub{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:.92;
+  text-shadow:0 1px 0 rgba(20,10,2,.75)!important}
+.site-header .brand-mark{color:#fff!important;
+  filter:drop-shadow(0 1px 2px rgba(18,9,2,.7))!important}
+.site-header .main-nav{border-top:1px solid rgba(255,255,255,.22)!important}
+.site-header .nav-item>.nav-label{color:#fff!important;
+  text-shadow:0 1px 0 rgba(20,10,2,.8),0 2px 5px rgba(0,0,0,.45)!important}
+.site-header .nav-item>.nav-label .carat{color:#fff!important}
+.site-header .nav-item:hover>.nav-label,
+.site-header .nav-item:focus-within>.nav-label{
+  color:#3a2408!important;
+  background:linear-gradient(180deg,#ffe9b6 0%,#f0cd8c 60%,#dcb271 100%)!important;
+  text-shadow:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(140,95,30,.35),0 2px 5px rgba(0,0,0,.4)!important;
+}
+.site-header .nav-item:hover>.nav-label .carat,
+.site-header .nav-item:focus-within>.nav-label .carat{color:#7a5418!important}
+
+/* 按鈕底色統一：漢堡／搜尋／語言鈕同一套奶白漸層＋金框＋同款投影 */
+.site-header .hamburger,
+.site-header .lx-switch,
+.site-header .header-tools .search-box input[type=search]{
+  background-image:linear-gradient(180deg,#fffdf6 0%,#f7e8ca 55%,#ecd4a8 100%)!important;
+  background-color:#f7e8ca!important;
+  border:1px solid rgba(255,242,210,.85)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(150,105,40,.3),0 3px 7px rgba(10,6,2,.5)!important;
+}
+.site-header .hamburger{border-radius:10px!important}
+.site-header .lx-switch{color:#42300a!important;-webkit-text-fill-color:#42300a!important}
+.site-header .header-tools .search-box input[type=search]{color:transparent!important}
+.site-header .header-tools .search-box input[type=search]:focus{color:#3a2610!important}
+.site-header .hamburger span{background:#4a3208!important;box-shadow:none!important}
+.site-header .header-tools .search-box input[type=search]::placeholder{color:transparent!important}
+
+/* 手機：頁首加高 */
+@media (max-width:720px){
+  .site-header{min-height:64px!important;padding:11px clamp(10px,3vw,16px)!important;align-content:center!important}
+  .site-header .brand-mark{width:36px!important;height:36px!important}
+  .site-header .hamburger{width:42px!important;height:42px!important;padding:10px!important}
+  .site-header .lx-switch{padding:8px 15px!important;font-size:.8rem!important;line-height:1.5!important}
+  .site-header .header-tools .search-box input[type=search]{width:42px!important;height:42px!important;
+    background-position:12px center!important}
+}
+
+/* 20261230 浮動鈕：home 改線條圖示 */
+.fab svg{width:20px!important;height:20px!important;display:block!important;margin:0 auto!important;
+  stroke:currentColor!important;pointer-events:none}
+.fab{display:flex!important;align-items:center!important;justify-content:center!important;
+  font-size:17px!important;line-height:1!important}
+
+/* 20261230 搜尋鈕：圖示與奶白漸層疊在一起（補回放大鏡） */
+.site-header .header-tools .search-box input[type=search]{
+  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a3208' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.2'/%3E%3Cpath d='M15.6 15.6 21 21'/%3E%3C/svg%3E"),linear-gradient(180deg,#fffdf6 0%,#f7e8ca 55%,#ecd4a8 100%)!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-position:11px center,0 0!important;
+  background-size:18px 18px,auto!important;
+}
+@media (max-width:720px){
+  .site-header .header-tools .search-box input[type=search]{
+    background-position:11px center,0 0!important;
+  }
+}
+
+/* 20261230 浮動鈕：每顆固定 44px 高，圖示不擠 */
+.fab-stack .fab{flex:0 0 44px!important;min-height:44px!important;height:44px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important}
+
+/* 20261230 頁首 v6：桌機間距收緊（手機不動）＋陰影收斂 */
+.site-header{
+  box-shadow:
+    inset 0 1px 0 rgba(255,240,210,.42),
+    inset 0 3px 6px rgba(255,226,170,.12),
+    inset 0 -3px 8px rgba(0,0,0,.45),
+    inset 0 -1px 0 rgba(255,214,150,.16),
+    0 6px 16px rgba(28,16,4,.3)!important;
+}
+@media (min-width:721px){
+  .site-header{padding-top:6px!important;padding-bottom:6px!important;gap:2px 14px!important}
+  .site-header .brand{gap:11px!important}
+  .site-header .brand-mark{width:40px!important;height:40px!important}
+  .site-header .brand-text{line-height:1.08!important}
+  .site-header .main-nav{padding-top:1px!important;margin-top:0!important}
+  .site-header .nav-item>.nav-label{padding:6px 9px!important}
+  .site-header .header-tools{gap:8px!important}
+}
+
+/* 20261230 頁首品牌：只留大標，刪除小標（副標） */
+.site-header .brand-sub{display:none!important}
+.site-header .brand-text{justify-content:center!important;line-height:1!important}
+
+/* 20261230 手機頁首：logo 最左、漢堡縮小並移到最後 */
+@media (max-width:720px){
+  .site-header{padding-left:clamp(8px,2.6vw,14px)!important}
+  .site-header .brand{order:-1!important;margin-left:0!important;gap:9px!important}
+  .site-header .brand-mark{width:40px!important;height:40px!important}
+  .site-header .brand-name{font-size:clamp(14px,3.9vw,16px)!important}
+  .site-header .header-tools{margin-left:auto!important;order:2!important;gap:8px!important}
+  .site-header .hamburger{
+    order:9!important;margin-left:2px!important;
+    width:34px!important;height:34px!important;padding:7px!important;
+    background-image:none!important;background-color:transparent!important;
+    border:0!important;box-shadow:none!important;border-radius:8px!important}
+  .site-header .hamburger span{background:#fff!important;height:2px!important;border-radius:2px!important;
+    box-shadow:0 1px 1px rgba(20,10,2,.5)!important}
+}
+
+/* 20261230 手機頁首：單列不換行（logo 左／工具中／漢堡右） */
+@media (max-width:720px){
+  .site-header{flex-wrap:nowrap!important;gap:6px!important;min-height:60px!important;padding-block:9px!important}
+  .site-header .main-nav{display:none!important}
+  .site-header .brand{flex:0 1 auto!important;min-width:0!important}
+  .site-header .brand-text{min-width:0!important;overflow:hidden!important}
+  .site-header .brand-name{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  .site-header .header-tools{flex:0 0 auto!important;margin-left:auto!important;gap:6px!important}
+  .site-header .lx-switch{padding:7px 12px!important;font-size:.76rem!important}
+  .site-header .header-tools .search-box input[type=search]{width:38px!important;height:38px!important}
+  .site-header .hamburger{flex:0 0 auto!important;width:32px!important;height:32px!important;padding:6px!important}
+}
+
+/* 20261230 手機頁首：搜尋鈕移到左邊（跟著 logo） */
+@media (max-width:720px){
+  .site-header .header-tools{display:contents!important}
+  .site-header .header-tools .search-box{order:0!important;margin-left:4px!important;margin-right:auto!important}
+  .site-header .lx-switch{order:8!important;margin-left:auto!important}
+  .site-header .hamburger{order:9!important;margin-left:6px!important}
+}
+
+/* 20261230 手機頁首定版：logo → 搜尋 → English → 漢堡，單列不截字 */
+@media (max-width:720px){
+  .site-header{flex-wrap:nowrap!important;gap:4px!important;min-height:60px!important;
+    padding:9px 10px!important;align-content:center!important}
+  .site-header .main-nav{display:none!important}
+  .site-header .brand{order:-1!important;flex:0 0 auto!important;margin-left:0!important;gap:8px!important}
+  .site-header .brand-mark{width:38px!important;height:38px!important;flex:0 0 38px!important}
+  .site-header .brand-text{min-width:0!important;overflow:visible!important}
+  .site-header .brand-name{font-size:13.5px!important;letter-spacing:0!important;white-space:nowrap!important;
+    overflow:visible!important;text-overflow:clip!important}
+  .site-header .header-tools{display:contents!important}
+  .site-header .header-tools .search-box{order:0!important;margin-left:2px!important;margin-right:auto!important;
+    flex:0 0 auto!important}
+  .site-header .header-tools .search-box input[type=search]{width:36px!important;height:36px!important}
+  .site-header .lx-switch{order:9999!important;margin-left:auto!important;flex:0 0 auto!important;
+    padding:7px 11px!important;font-size:.72rem!important}
+  .site-header .hamburger{order:10000!important;flex:0 0 auto!important;margin-left:4px!important;
+    width:30px!important;height:30px!important;padding:6px!important}
+}
+
+/* 20261230 手機頁首：English 鈕改黃底並貼齊右邊（緊鄰漢堡） */
+@media (max-width:720px){
+  .site-header .lx-switch{
+    margin-left:auto!important;margin-right:2px!important;
+    background-image:linear-gradient(180deg,#ffeab4 0%,#f7cf74 52%,#e6ad3f 100%)!important;
+    background-color:#f7cf74!important;
+    color:#3d2708!important;-webkit-text-fill-color:#3d2708!important;
+    border:1px solid rgba(255,236,190,.95)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(150,100,25,.35),0 2px 6px rgba(20,10,2,.45)!important;
+  }
+}
+
+/* 20261230 手機 English 鈕：黃底＋靠右（壓過頁面 head 的 inline !important） */
+@media (max-width:720px){
+  body .site-header a.lx-switch{
+    background:linear-gradient(180deg,#ffeab4 0%,#f7cf74 52%,#e6ad3f 100%)!important;
+    color:#3d2708!important;
+    -webkit-text-fill-color:#3d2708!important;
+    border:1px solid rgba(255,236,190,.95)!important;
+    margin:0 2px 0 auto!important;
+    height:30px!important;padding:0 12px!important;font-size:12px!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(150,100,25,.35),0 2px 6px rgba(20,10,2,.45)!important;
+  }
+}
