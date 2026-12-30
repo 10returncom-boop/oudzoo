@@ -218,3 +218,25 @@
     if (sortSel) sortSel.addEventListener("change", render);
   }
 })();
+/* 20261231 浮動鈕收起／展開 */
+(function(){
+  var stacks=document.querySelectorAll('.fab-stack');
+  if(!stacks.length) return;
+  stacks.forEach(function(st){
+    var tg=st.querySelector('.fab-toggle');
+    if(!tg) return;
+    var timer=null;
+    function open(){ st.classList.add('is-open'); tg.setAttribute('aria-expanded','true'); }
+    function close(){ st.classList.remove('is-open'); tg.setAttribute('aria-expanded','false'); }
+    tg.addEventListener('click',function(e){
+      e.preventDefault(); e.stopPropagation();
+      if(st.classList.contains('is-open')) close(); else open();
+    });
+    st.addEventListener('mouseenter',function(){ clearTimeout(timer); open(); });
+    st.addEventListener('mouseleave',function(){ clearTimeout(timer); timer=setTimeout(close,700); });
+    st.addEventListener('focusin',function(){ clearTimeout(timer); open(); });
+    st.addEventListener('focusout',function(){ clearTimeout(timer); timer=setTimeout(close,700); });
+    document.addEventListener('click',function(e){ if(!st.contains(e.target)) close(); });
+    st.querySelectorAll('.fab:not(.fab-toggle)').forEach(function(b){ b.addEventListener('click',function(){ setTimeout(close,120); }); });
+  });
+})();

@@ -809,3 +809,19 @@ body.has-hero .site-header,body.has-hero .site-footer{padding-inline:clamp(16px,
     box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(150,100,25,.35),0 2px 6px rgba(20,10,2,.45)!important;
   }
 }
+
+/* 20261231 浮動鈕：預設收起一顆，滑到／點擊才展開（三顆豎排） */
+.fab-stack{width:44px!important;max-width:44px!important;padding:0!important;border-radius:22px!important;overflow:hidden!important;
+  box-shadow:0 6px 16px rgba(18,10,2,.42)!important;transition:box-shadow .2s ease!important}
+.fab-stack .fab.fab-toggle{display:flex!important;height:44px!important;font-size:0!important}
+.fab-stack:not(.is-open) .fab:not(.fab-toggle):not(.hidden){display:none!important}
+.fab-stack:not(.is-open):hover .fab.fab-toggle{display:none!important}
+.fab-stack:not(.is-open):hover .fab:not(.fab-toggle):not(.hidden){display:flex!important}
+.fab-stack.is-open .fab.fab-toggle{display:none!important}
+.fab-stack.is-open{box-shadow:0 10px 24px rgba(18,10,2,.5)!important}
+.fab-stack:not(.is-open):hover{border-radius:22px!important}
+
+/* 20261231 浮動鈕收合高度鎖定（確保收起時只有一顆） */
+.fab-stack:not(.is-open):not(:hover){max-height:44px!important;overflow:hidden!important}
+.fab-stack.is-open,.fab-stack:hover{max-height:none!important}
+.fab-stack:not(.is-open):not(:hover)>.fab:not(.fab-toggle){display:none!important}
